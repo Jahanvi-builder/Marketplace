@@ -43,6 +43,7 @@ import ChargebackSetup from './ChargebackSetup'
 import RecommendationFeedback from './RecommendationFeedback'
 import { DeviceConfiguration } from './MyProducts'
 import MyProductsOptionTwo from './MyProductsOptionTwo'
+import LessIsMoreStore from './LessIsMoreStore'
 import AgentWorkspace from '../agent-flows/AgentWorkspace'
 import './marketplace.css'
 import './discover.css'
@@ -51,12 +52,9 @@ import './guide.css'
 import './guide-composer.css'
 import './recommendation-widget.css'
 
-const goals = [
-  { id: 'payments', title: 'Accept payments', desc: 'Make every payment easy', icon: CreditCard, tone: 'blue' },
-  { id: 'growth', title: 'Grow my business', desc: 'Reach more customers', icon: Megaphone, tone: 'peach' },
-  { id: 'operations', title: 'Manage operations', desc: 'Keep business running smoothly', icon: LayoutGrid, tone: 'lavender' },
-  { id: 'delivery', title: 'Deliver orders', desc: 'Simplify shipping and delivery', icon: Truck, tone: 'mint' },
-]
+import { goals, additionalCategories } from './MarketplaceLayouts'
+import VisualStore, { sampleOffers, shareStoreCategory, sharedStoreCategories, visualObjectives } from './VisualStore'
+
 const products = [
   { id:'smart-pos', title:'Pine Labs Mini Pro', provider:'Pine Labs', type:'Pine Labs device', goal:'payments', category:'Accept payments', desc:'Accept card, UPI and contactless payments with one smart device.', price:'From ₹120/month', setup:'Callback required', action:'Request callback', icon:CreditCard, tone:'blue', why:'For in-store businesses like yours', benefits:['Accept multiple payment methods','Get a device suited to your business','Get help with installation'], data:'No business data is shared when you request a callback.', steps:['Share your requirements','An advisor contacts you','Review your quote and arrange installation'] },
   { id:'google-ads', title:'Google Ads for business', provider:'Google', type:'Partner solution', goal:'growth', category:'Grow my business', desc:'Reach more customers with campaigns tailored to your business.', price:'Custom pricing', setup:'Partner setup', action:'Explore plans', icon:Megaphone, tone:'peach', why:'Popular for businesses looking to grow', benefits:['Reach customers searching for your business','Set a budget that works for you','See campaign performance in one place'], data:'Business details are shared with Google only after you review and consent.', steps:['Review your plan','Review data sharing','Continue to partner setup'] },
@@ -77,12 +75,6 @@ const discoverProducts = [
   { ...products[1], id:'meta-ads', title:'Meta Ads', provider:'Meta', logo:metaAdsLogo },
   { ...products[1], id:'intercom', title:'Intercom', provider:'Intercom', desc:'Understand how your marketing campaigns are performing.', logo:intercomLogo },
 ]
-const additionalCategories = [
-  { id:'accounting', title:'Accounting', productIds:['zoho-books'] },
-  { id:'risk-management', title:'Risk management', productIds:['chargeback-agent'] },
-  { id:'marketing', title:'Marketing', productIds:['google-ads','campaign-agent','meta-ads'] },
-  { id:'customer-support', title:'Customer support', productIds:['intercom'] },
-]
 const iconSize = 19
 function IconTile({product, small=false}) { const Icon=product.icon; return <span className={`mp-icon ${product.tone} ${small?'small':''}`}>{product.logo&&product.type?.includes('agent')?<img src={product.logo} alt="" style={{width:small?24:32,height:small?24:32}}/>:<Icon size={small?18:23} strokeWidth={1.7}/>}</span> }
 function Pill({children, tone=''}) { return <span className={`mp-pill ${tone}`}>{children}</span> }
@@ -99,7 +91,7 @@ const suggestions = [
   { label: 'Improve my campaigns', goal: 'growth', icon: suggestionChart },
   { label: 'Save time on operations', goal: 'operations', icon: suggestionOperations },
 ]
-function CompactListing({p,onOpen,onCompare,compared,showCompare=true}) {
+export function CompactListing({p,onOpen,onCompare,compared,showCompare=true,compareDisabled=false}) {
   const Icon=p.icon
   // Illustrative values for the prototype, not actual merchant ratings or pricing.
   const exampleMeta = {
@@ -123,23 +115,27 @@ function CompactListing({p,onOpen,onCompare,compared,showCompare=true}) {
       {p.provider==='Pine Labs'&&p.id!=='apple-tap-to-pay'&&<span className="discover-pine-tag">Built by Pine Labs</span>}</div>
     </div>
     <img className="discover-hover-arrow" src={cardHoverArrow} alt="" aria-hidden="true"/>
-    {showCompare&&<button className="discover-compare" onClick={()=>onCompare(p)} aria-pressed={compared}><span className="discover-compare-indicator">{compared&&<Check size={11}/>}</span>{compared?'Added to compare':'Add to compare'}</button>}
+    {showCompare&&<button className="discover-compare" aria-disabled={compareDisabled} onClick={()=>onCompare(p)} aria-pressed={compared}><span className="discover-compare-indicator">{compared&&<Check size={11}/>}</span>{compared?'Added to compare':'Add to compare'}</button>}
   </article>
 }
-function Discover({onOpen,compare,onCompare,onGuide}) {
-  const [goal,setGoal]=useState('all'),[query,setQuery]=useState(''),[filter,setFilter]=useState('all'),[extraCategory,setExtraCategory]=useState('')
+export function Discover({onOpen,compare,onCompare,onGuide,visual=false,separatePages=false,category,onCategoryChange,categoryNavigation}) {
+  const [localGoal,setLocalGoal]=useState('all'),[query,setQuery]=useState(''),[filter,setFilter]=useState('all')
+  const goal=category ?? localGoal
+  const setGoal=onCategoryChange ?? setLocalGoal
   const selectedExtra=additionalCategories.find(category=>category.id===goal)
   const filtered=useMemo(()=>discoverProducts.filter(p=>(goal==='all'||p.goal===goal||selectedExtra?.productIds.includes(p.id))&&(filter==='all'||p.type===filter)),[goal,filter,selectedExtra])
+  if (visual) return <VisualStore compare={compare} onCompare={onCompare} separatePages={separatePages} category={goal} products={discoverProducts} extraCategories={additionalCategories}
+    categoryNavigation={categoryNavigation} onActiveCategory={onCategoryChange} onOpen={onOpen} onGuide={onGuide}/>
   const selecting=goal!=='all'||filter!=='all'
-  const clear=()=>{setGoal('all');setFilter('all');setExtraCategory('');setQuery('')}
-  const renderList=list=><div className="discover-list-grid">{list.map(p=><CompactListing key={p.id} p={p} onOpen={onOpen} onCompare={onCompare} compared={compare.includes(p.id)}/>)}</div>
+  const clear=()=>{setGoal('all');setFilter('all');setQuery('')}
+  const renderList=list=><div className="discover-list-grid">{list.map(p=><CompactListing key={p.id} p={p} onOpen={onOpen} onCompare={onCompare} compared={compare.includes(p.id)} compareDisabled={!compare.includes(p.id)&&(compare.length>=3||!shareStoreCategory([...compare,p.id]))}/>)}</div>
   return <div className="mp-content discover-page">
     <section className="discover-assist">
       <div className="discover-assist-copy"><h2>How can we help your business?</h2></div>
       <form className="discover-search" onSubmit={e=>{e.preventDefault();if(query.trim())onGuide(query.trim())}}><label className="sr-only" htmlFor="guide-search">Search solutions</label><textarea id="guide-search" value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();if(query.trim())onGuide(query.trim())}}} placeholder="What kind of a solution are you looking for?"/><div className="discover-composer-actions"><button type="button" className="discover-add" aria-label="Add attachment (not available)" disabled><img src={discoverPlus} alt=""/></button><div><button type="button" className="discover-mic" aria-label="Voice input (not available)" disabled><img src={discoverMic} alt=""/></button><button className="discover-send" type="submit" aria-label="Ask Guide" disabled={!query.trim()}><img src={discoverSend} alt=""/></button></div></div></form>
       <div className="discover-suggestions">{suggestions.map((s,i)=><Fragment key={`${s.label}-${i}`}>{i===5&&<span className="discover-row-break" aria-hidden="true"/>}<button onClick={()=>onGuide(`Suggest offerings that can help me ${s.label.toLowerCase()}.`,s.goal)}><img className="suggestion-icon" src={s.icon} alt=""/><span>{s.label}</span><img className="suggestion-arrow" src={suggestionArrow} alt=""/></button></Fragment>)}</div>
     </section>
-    <div className="discover-toolbar"><div className="discover-category-tabs"><button className={goal==='all'?'active':''} onClick={()=>{setGoal('all');setExtraCategory('')}}>All</button>{goals.map(g=><button key={g.id} className={goal===g.id?'active':''} onClick={()=>{setGoal(g.id);setExtraCategory('')}}>{g.title}</button>)}<label className={`discover-other-category ${selectedExtra?'active':''}`}><span className="sr-only">Other categories</span><select value={extraCategory} onChange={e=>{setExtraCategory(e.target.value);setGoal(e.target.value||'all')}}><option value="">Others</option>{additionalCategories.map(category=><option key={category.id} value={category.id}>{category.title}</option>)}</select><ChevronDown size={15} aria-hidden="true"/></label></div><label className="mp-select"><span className="sr-only">Filter by offering type</span><select value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All types</option><option>Pine Labs device</option><option>Partner solution</option><option>Pine Labs agent</option></select><ChevronDown size={15}/></label></div>
+    <div className="discover-toolbar"><div className="discover-category-tabs"><button className={goal==='all'?'active':''} onClick={()=>setGoal('all')}>All</button>{goals.map(g=><button key={g.id} className={goal===g.id?'active':''} onClick={()=>setGoal(g.id)}>{g.title}</button>)}<label className={`discover-other-category ${selectedExtra?'active':''}`}><span className="sr-only">Other categories</span><select value={selectedExtra?.id ?? ''} onChange={e=>setGoal(e.target.value||'all')}><option value="">Others</option>{additionalCategories.map(category=><option key={category.id} value={category.id}>{category.title}</option>)}</select><ChevronDown size={15} aria-hidden="true"/></label></div><label className="mp-select"><span className="sr-only">Filter by offering type</span><select value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All types</option><option>Pine Labs device</option><option>Partner solution</option><option>Pine Labs agent</option></select><ChevronDown size={15}/></label></div>
     {selecting ? <section className="discover-section"><div className="discover-heading"><div><h2>{goal==='all'?'All solutions':selectedExtra?.title||goals.find(g=>g.id===goal)?.title}</h2></div><button onClick={clear}>Clear filters <X size={14}/></button></div>{filtered.length?renderList(filtered):<div className="mp-empty"><Search size={22}/><h3>No solutions found</h3><p>Try a different search or clear your filters.</p><button onClick={clear}>Clear filters</button></div>}</section> : <>
       <section className="discover-section"><div className="discover-heading"><div><h2>Recommended for your business</h2></div></div>{renderList(discoverProducts.slice(0,4))}</section>
       <section className="discover-section"><div className="discover-heading"><div><h2>Featured solutions</h2></div></div>{renderList(discoverProducts.slice(4,6))}</section>
@@ -162,7 +158,7 @@ function inferGoal(text) {
   if (/account|zoho|book|invoice|expense|insight|sales|report|operation/.test(value)) return 'operations'
   return null
 }
-function Guide({request,onBack,onOpen}) {
+export function Guide({request,onBack,onOpen}) {
   const initialGoal=request.goal || inferGoal(request.text)
   const [goal,setGoal]=useState(initialGoal),[answers,setAnswers]=useState([]),[draft,setDraft]=useState('')
   const [questionStage,setQuestionStage]=useState(0)
@@ -225,7 +221,7 @@ function Guide({request,onBack,onOpen}) {
     <form className="guide-composer" onSubmit={e=>{e.preventDefault();sendMessage()}}><label className="sr-only" htmlFor="guide-reply">Your message</label><textarea id="guide-reply" value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();sendMessage()}}} placeholder={questionStage<2?'Type your answer or choose an option above':'Ask a follow-up question'}/><div className="guide-composer-actions"><button type="button" className="guide-add" aria-label="Add attachment (not available)" disabled><img src={guidePlus} alt=""/></button><button className="guide-send" type="submit" aria-label="Send message" disabled={!draft.trim()||responseState!=='ready'}><img src={guideArrow} alt=""/></button></div></form>
   </div>
 }
-function EnquiryRibbon({requestedAt,provider}) {
+export function EnquiryRibbon({requestedAt,provider}) {
  const dialog=useRef(null),date=new Date(requestedAt)
  if(Number.isNaN(date.getTime()))return null
  const label=date.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'})
@@ -239,5 +235,127 @@ function Flow({p,onBack,onComplete}) { const [step,setStep]=useState(0),[quantit
  </div><div className="mp-safe"><ShieldCheck size={17}/> This is a prototype. No information is sent and no purchase is made.</div></div><aside className="mp-flow-aside"><h3>What happens next</h3>{p.steps.map((x,i)=><div className="mp-flow-step" key={x}><span>{i+1}</span><p>{x}</p></div>)}<div className="mp-help"><Headphones size={19}/><strong>Need a hand?</strong><p>Support details will be available when this solution launches.</p></div></aside></div></div> }
 function MyMarketplace({items,onOpen,onDiscover,onManage}) { const [filter,setFilter]=useState('All');const shown=items.filter(i=>filter==='All'||(filter==='Active'?i.status==='Active':i.status!=='Active')); return <div className="mp-content mp-my"><div className="mp-section-title"><div><span className="mp-eyebrow subtle">YOUR SOLUTIONS</span><h2>Everything in one place</h2><p>Track requests, continue setup and manage your active solutions.</p></div><button className="mp-outline" onClick={onDiscover}>Explore solutions <ArrowRight size={15}/></button></div><div className="mp-summary">{[['All solutions',items.length],['In progress',items.filter(x=>x.status!=='Active').length],['Active',items.filter(x=>x.status==='Active').length]].map(([label,n])=><div key={label}><span>{label}</span><strong>{n}</strong></div>)}</div><div className="mp-my-head"><div><h3>Your Store activity</h3><p>All your requests and solutions, together.</p></div><div className="mp-filters">{['All','In progress','Active'].map(x=><button key={x} className={filter===x?'active':''} onClick={()=>setFilter(x)}>{x}</button>)}</div></div>{shown.length?<div className="mp-my-list">{shown.map(item=><div className="mp-my-item" key={item.id}><IconTile product={item} small/><div className="mp-my-copy"><strong>{item.title}</strong><span>by {item.provider} · {item.type}</span></div><div className="mp-my-status"><Pill tone={item.status==='Active'?'green':'amber'}>{item.status}</Pill><small>{item.status==='Callback requested'?'Awaiting advisor callback':item.status==='Active'?'Ready to use':'Next: complete partner setup'}</small></div><button onClick={()=>onManage(item)}>View status <ArrowRight size={15}/></button></div>)}</div>:<div className="mp-empty"><Package size={22}/><h3>Nothing here yet</h3><p>Your requests and active solutions will appear here.</p><button onClick={onDiscover}>Explore solutions</button></div>}</div> }
 function Status({item,onBack,onDiscover,onRemove}) { const [confirm,setConfirm]=useState(false); return <div className="mp-flow"><button className="mp-back" onClick={onBack}><ArrowLeft size={16}/> Back to My products</button><div className="mp-status-layout"><div className="mp-status-main"><div className="mp-detail-intro"><IconTile product={item}/><div><span className="mp-eyebrow subtle">{item.type.toUpperCase()}</span><h1>{item.title}</h1><p>Provided by {item.provider}</p></div><Pill tone={item.status==='Active'?'green':'amber'}>{item.status}</Pill></div><div className="mp-detail-section"><h3>{item.status==='Active'?'Your solution is ready':'Your progress'}</h3><p className="mp-detail-lead">{item.status==='Callback requested'?'Your interest has been recorded in this demo. An advisor callback is the next step.':item.status==='Active'?'Your agent is active in this prototype. Try your first daily summary.':'Your setup is in progress. Partner handoff and pricing are not connected in this demo.'}</p><div className="mp-timeline"><div><Check size={14}/><span>{item.status==='Callback requested'?'Request received':'Details reviewed'}</span></div><div><Clock3 size={14}/><span>{item.status==='Callback requested'?'Advisor callback pending':item.status==='Active'?(item.id==='chargeback-agent'?'Ready to connect your tools':'Ready for first use'):'Partner setup pending'}</span></div></div>{item.status==='Active'&&<div className="mp-insight"><Sparkles size={18}/><div><strong>{item.id==='chargeback-agent'?'Connect your tools':'Your first insight'}</strong><p>{item.id==='chargeback-agent'?'Connect your payment, accounting and delivery tools to gather evidence.':'Your daily summary will appear here once business data is connected.'}</p></div></div>}</div><div className="mp-detail-section"><h3>Data and permissions</h3><p className="mp-detail-lead">{item.data}</p>{item.status==='Active'&&(!confirm?<button className="mp-outline" onClick={()=>setConfirm(true)}>Deactivate agent</button>:<div className="mp-confirm"><p>Deactivate this agent? Its summaries will no longer be available in this prototype.</p><button className="mp-outline" onClick={()=>setConfirm(false)}>Keep active</button><button className="mp-primary" onClick={()=>onRemove(item.id)}>Confirm deactivation</button></div>)}</div></div><aside className="mp-decision"><h3>Need help?</h3><p>Support ownership and contact details will be confirmed for each offering.</p><button className="mp-secondary" onClick={()=>onDiscover()}>Explore more solutions</button><small><ShieldCheck size={15}/> Sample prototype activity</small></aside></div></div> }
-function Compare({ids,onBack,onOpen,onRemove}) { const selected=discoverProducts.filter(p=>ids.includes(p.id));return <div className="mp-detail"><button className="mp-back" onClick={onBack}><ArrowLeft size={16}/> Back to Store</button><div className="mp-compare-heading"><div><span className="mp-eyebrow subtle">SIDE BY SIDE</span><h1>Compare solutions</h1><p>Compare the essentials. Offerings may solve different business needs.</p></div></div><div className="mp-compare-grid">{selected.map(p=><article key={p.id}><div className="mp-compare-top"><IconTile product={p} small/><button aria-label={`Remove ${p.title}`} onClick={()=>onRemove(p)}><X size={17}/></button></div><h3>{p.title}</h3><p>by {p.provider}</p><dl><div><dt>Helps with</dt><dd>{p.category}</dd></div><div><dt>Pricing</dt><dd>{p.price}</dd></div><div><dt>Getting started</dt><dd>{p.setup}</dd></div><div><dt>Support</dt><dd>To be confirmed</dd></div></dl><button className="mp-secondary" onClick={()=>onOpen(p)}>View details <ArrowRight size={15}/></button></article>)}</div>{!selected.length&&<div className="mp-empty"><h3>No solutions selected</h3><p>Add solutions from the Store to compare them.</p></div>}</div> }
-export default function MarketplacePrototype({section='Marketplace',onSectionChange=()=>{}}) { const [view,setView]=useState(section==='My products'?'my':'discover'),[product,setProduct]=useState(null),[items,setItems]=useState(()=>[products[3],products[5],products[2],products[0]].map(item=>({...item,status:'Active',sample:true}))),[requests,setRequests]=useState([]),[enquiryHistory,setEnquiryHistory]=useState(()=>{try{const saved=JSON.parse(localStorage.getItem('pine-store-enquiry-history')||'{}');return saved&&typeof saved==='object'&&!Array.isArray(saved)?saved:{}}catch{return {}}}),[compare,setCompare]=useState([]),[notice,setNotice]=useState(''),[guideRequest,setGuideRequest]=useState(null),[detailOrigin,setDetailOrigin]=useState('discover'); useEffect(()=>{setView(section==='My products'?'my':'discover')},[section]);useEffect(()=>{try{localStorage.setItem('pine-store-enquiry-history',JSON.stringify(enquiryHistory))}catch{}},[enquiryHistory]);const navigate=v=>{setView(v);if(v==='discover')onSectionChange('Marketplace');if(v==='my')onSectionChange('My products');document.querySelector('.main-panel')?.scrollTo(0,0)};const toggle=p=>setCompare(c=>c.includes(p.id)?c.filter(x=>x!==p.id):c.length<3?[...c,p.id]:c);const open=p=>{setDetailOrigin(view==='guide'?'guide':view==='compare'?'compare':'discover');setProduct(p);navigate('detail')};const complete=(p,status,extra)=>{setItems(a=>[...a.filter(x=>x.id!==p.id),{...p,status,...extra}]);setNotice(status==='Callback requested'?'Callback request received':status==='Active'?'Your agent is active':'Setup started');navigate('success')};return <div className="mp-shell">{view==='discover'&&<Top/>}{view==='discover'&&<Discover onOpen={open} compare={compare} onCompare={toggle} onGuide={(text,goal)=>{setGuideRequest({text,goal});navigate('guide')}}/ >}{guideRequest&&<div style={{display:view==='guide'?'block':'none'}}><Guide key={guideRequest.text} request={guideRequest} onBack={()=>navigate('discover')} onOpen={open}/></div>}{view==='detail'&&product&&<>{enquiryHistory[product.id]&&<EnquiryRibbon requestedAt={enquiryHistory[product.id]} provider={product.provider}/>}<Detail product={product} onCallback={details=>{const requestedAt=new Date().toISOString();setEnquiryHistory(history=>({...history,[product.id]:requestedAt}));setRequests(a=>[{...product,...details,requestId:globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random()}`,requestedAt,contactedAt:null,requestStatus:'Callback requested'},...a])}} onViewRequests={()=>navigate('discover')} onOpen={open} onGuide={()=>{setGuideRequest({text:`Tell me about ${product.title}`,goal:product.goal});navigate('guide')}} onBack={()=>navigate(detailOrigin)} backLabel={detailOrigin==='guide'?'Guide':detailOrigin==='compare'?'comparison':'Store'} onStart={()=>navigate('flow')} onCompare={toggle} compared={compare.includes(product.id)}/ ></>}{view==='flow'&&product&&(product.id==='chargeback-agent'?<ChargebackSetup key={product.id} product={product} onBack={()=>navigate('detail')} onGuide={()=>{setGuideRequest({text:`Tell me about ${product.title}`,goal:product.goal});navigate('guide')}} onActivate={(p,extra)=>setItems(a=>[...a.filter(x=>x.id!==p.id),{...p,status:'Active',...extra}])} onFinish={()=>navigate('agent-workspace')}/>:product.id==='google-ads'?<GoogleAdsSetup key={product.id} product={product} onBack={()=>navigate('detail')} onGuide={()=>{setGuideRequest({text:`Tell me about ${product.title}`,goal:product.goal});navigate('guide')}} onFinish={(p,status,extra)=>{setItems(a=>[...a.filter(x=>x.id!==p.id),{...p,status,...extra}]);navigate('my')}}/>:<Flow key={product.id} p={product} onBack={()=>navigate('detail')} onComplete={complete}/>)}{view==='my'&&(()=>{const props={items,requests,onDiscover:()=>navigate('discover'),onOpen:x=>{setProduct(x);navigate(x.type?.includes('agent')?'agent-workspace':x.type==='Pine Labs device'?'device-configuration':'status')},onConfirm:request=>{setRequests(a=>a.map(x=>x.requestId===request.requestId?{...x,requestStatus:'Purchase confirmed'}:x));setItems(a=>[...a.filter(x=>x.id!==request.id),{...request,status:request.type==='Pine Labs device'?'Installation pending':'Activation pending',sample:false}])}};return <MyProductsOptionTwo {...props}/>})()}{view==='agent-workspace'&&product&&<AgentWorkspace key={product.id} item={product} onBack={()=>navigate('my')} onUninstall={id=>{setItems(a=>a.filter(x=>x.id!==id));navigate('my')}}/ >}{view==='device-configuration'&&product&&<DeviceConfiguration item={product} onBack={()=>navigate('my')}/ >}{view==='status'&&product&&<Status item={product} onBack={()=>navigate('my')} onDiscover={()=>navigate('discover')} onRemove={id=>{setItems(a=>a.filter(x=>x.id!==id));navigate('my')}}/>}{view==='compare'&&<Compare ids={compare} onBack={()=>navigate('discover')} onOpen={open} onRemove={toggle}/ >}{view==='success'&&<div className="mp-success"><div className="mp-success-icon"><CheckCircle2 size={30}/></div><span className="mp-eyebrow subtle">ALL SET</span><h1>{notice}</h1><p>{product?.type.includes('device')?'Your request is saved in this demo. You can follow the next steps in My products.':product?.type.includes('agent')?'You can now view your agent and its permissions in My products.':'Your setup is recorded in this demo. Continue from My products.'}</p><div><button className="mp-primary" onClick={()=>navigate('my')}>Go to My products <ArrowRight size={16}/></button><button className="mp-secondary" onClick={()=>navigate('discover')}>Explore more solutions</button></div><small>No information was sent. This is sample activity for the prototype.</small></div>}{compare.length>0&&['discover','detail'].includes(view)&&<div className="mp-compare-bar"><span><strong>{compare.length} selected</strong> <span>· Compare up to 3 solutions</span></span><button onClick={()=>setCompare([])}>Clear</button><button className="mp-primary" onClick={()=>navigate('compare')}>Compare solutions <ArrowRight size={15}/></button></div>}</div> }
+const comparisonCriteria = {
+  payments: ['Payment methods and channels', 'Hardware and connectivity', 'Settlement and refunds', 'Processing fees'],
+  growth: ['Reach and audience targeting', 'Campaign and loyalty tools', 'Campaign measurement', 'Ad spend and budget controls'],
+  insights: ['Data sources and integrations', 'Reports and metrics', 'Refresh frequency', 'Exports and sharing'],
+  operations: ['Expense capture and categorization', 'Approvals and spend controls', 'Supplier payments', 'Accounting integrations'],
+  delivery: ['Order channels and integrations', 'Carrier coverage and tracking', 'Returns and exchanges', 'Shipping and return fees'],
+  accounting: ['Invoicing and reconciliation', 'Tax and GST reporting', 'Bank feeds and integrations', 'Exports and accountant access'],
+  'risk-management': ['Alerts and detection coverage', 'Dispute and evidence workflows', 'Review and approval controls', 'Audit trail and data access'],
+  marketing: ['Supported channels and accounts', 'Campaign creation and targeting', 'Reporting and attribution', 'Ad spend and budget controls'],
+  'customer-support': ['Supported channels', 'Inbox and assignment', 'Self-service and automation', 'Reporting and service levels'],
+}
+
+const knownComparisonDetails = {
+  'smart-pos': { 'Payment methods and channels': 'In-store card, UPI and contactless payments' },
+  'a910-pos': { 'Payment methods and channels': 'In-store card, UPI and contactless payments' },
+  'online-checkout': { 'Payment methods and channels': 'Online checkout' },
+  'payment-links': { 'Payment methods and channels': 'Shareable payment links' },
+  'campaign-agent': { 'Data sources and integrations': 'One Meta Ads account', 'Reports and metrics': 'Campaign spend, leads and cost per lead', 'Reporting and attribution': 'Campaign spend, leads and cost per lead' },
+  'zoho-books': { 'Invoicing and reconciliation': 'Create and track invoices', 'Expense capture and categorization': 'Track business expenses' },
+  shipping: { 'Carrier coverage and tracking': 'Track delivery progress' },
+  'chargeback-agent': { 'Dispute and evidence workflows': 'Gather supporting evidence and prepare dispute responses', 'Review and approval controls': 'Merchant approval before sending a response' },
+  intercom: { 'Supported channels': 'Chat, email, voice and social', 'Self-service and automation': 'AI agent for customer questions' },
+}
+
+const comparisonCatalog = new Map([...discoverProducts, ...sampleOffers].map(product => [product.id, product]))
+
+function CompareBar({ ids, onClear, onCompare }) {
+  return <div className="mp-compare-bar pine-compare-floater">
+    <ul className="pine-compare-thumbnails" aria-label="Selected products">
+      {ids.map(id => {
+        const product = comparisonCatalog.get(id)
+        return <li key={id} title={product.listingTitle || product.title}>
+          {product.logo ? <img src={product.logo} alt={product.listingTitle || product.title} />
+            : <span role="img" aria-label={product.title}><IconTile product={product} small /></span>}
+        </li>
+      })}
+    </ul>
+    <div className="pine-compare-summary"><strong>{ids.length} of 3 selected</strong><span>Compare products from the same category.</span></div>
+    <button type="button" onClick={onClear}>Clear</button>
+    <button type="button" className="mp-primary" onClick={onCompare}>Compare solutions <ArrowRight size={15} /></button>
+  </div>
+}
+
+function Compare({ ids, category, onBack, onOpen, onRemove }) {
+  const selected = ids.map(id => comparisonCatalog.get(id)).filter(Boolean)
+  const eligible = sharedStoreCategories(ids)
+  const sharedCategory = eligible.includes(category) ? category : eligible[0]
+  const categoryTitle = [...visualObjectives, ...additionalCategories].find(item => item.id === sharedCategory)?.title
+  const attributes = [
+    ['What it does', product => product.listingDesc || product.desc],
+    ...(comparisonCriteria[sharedCategory] || []).map(label => [
+      label, product => knownComparisonDetails[product.id]?.[label] || 'To be confirmed',
+    ]),
+    ['Provider', product => product.provider || 'Sample offering'],
+    ['Pricing', product => product.price || 'To be confirmed'],
+    ['Setup and requirements', product => product.setup || 'To be confirmed'],
+    ['Time to go live', () => 'To be confirmed'],
+    ['Support channels and hours', () => 'To be confirmed'],
+    ['Active merchants', () => 'Not available'],
+  ]
+
+  return <section className="mp-detail pine-compare" aria-labelledby="pine-compare-title">
+    <button className="mp-back" onClick={onBack}><ArrowLeft size={16} /> Back to Store</button>
+    <h1 id="pine-compare-title">Compare solutions</h1>
+    {selected.length > 0 && categoryTitle && <p>{categoryTitle}</p>}
+    {selected.length ? <div className="pine-compare-scroll" role="region" aria-label="Product comparison" tabIndex={0}>
+      <table className="pine-compare-table">
+        <thead><tr>
+          <th scope="col">Product</th>
+          {selected.map(product => {
+            const title = product.listingTitle || product.title
+            return <th scope="col" key={product.id}>
+              <div className="pine-compare-product">
+                <button type="button" className="pine-compare-remove" aria-label={`Remove ${title}`} onClick={() => onRemove(product)}><X size={17} /></button>
+                <div className="pine-compare-art">{product.logo ? <img src={product.logo} alt="" /> : <IconTile product={product} />}</div>
+                <h2>{title}</h2>
+                {!product.sampleOffer && <button className="mp-secondary" onClick={() => onOpen(product)}>View details <ArrowRight size={15} /></button>}
+              </div>
+            </th>
+          })}
+        </tr></thead>
+        <tbody>{attributes.map(([label, value]) => <tr key={label}>
+          <th scope="row">{label}</th>
+          {selected.map(product => <td key={product.id}>{value(product)}</td>)}
+        </tr>)}</tbody>
+      </table>
+    </div> : <div className="mp-empty"><h2>No solutions selected</h2><p>Add solutions from the Store to compare them.</p></div>}
+  </section>
+}
+
+export default function MarketplacePrototype({section='Marketplace',onSectionChange=()=>{},visual=false,lessIsMore=false,separatePages=false,category,onCategoryChange,categoryNavigation}) { const [view,setView]=useState(section==='My products'?'my':'discover'),[product,setProduct]=useState(null),[items,setItems]=useState(()=>[products[3],products[5],products[2],products[0]].map(item=>({...item,status:'Active',sample:true}))),[requests,setRequests]=useState([]),[enquiryHistory,setEnquiryHistory]=useState(()=>{try{const saved=JSON.parse(localStorage.getItem('pine-store-enquiry-history')||'{}');return saved&&typeof saved==='object'&&!Array.isArray(saved)?saved:{}}catch{return {}}}),[compare,setCompare]=useState([]),[compareToast,setCompareToast]=useState(null),[notice,setNotice]=useState(''),[guideRequest,setGuideRequest]=useState(null),[detailOrigin,setDetailOrigin]=useState('discover'); useEffect(()=>{setView(section==='My products'?'my':'discover')},[section,categoryNavigation]);useEffect(()=>{try{localStorage.setItem('pine-store-enquiry-history',JSON.stringify(enquiryHistory))}catch{}},[enquiryHistory]);const navigate=v=>{setView(v);if(v==='discover')onSectionChange('Marketplace');if(v==='my')onSectionChange('My products');document.querySelector('.main-panel')?.scrollTo(0,0)};
+useEffect(() => {
+  if (!compareToast) return
+  const timer = window.setTimeout(() => setCompareToast(null), 4200)
+  return () => window.clearTimeout(timer)
+}, [compareToast])
+const toggle = product => {
+  if (!compare.includes(product.id)) {
+    if (!shareStoreCategory([...compare, product.id])) {
+      setCompareToast({ text: 'You can only compare products from the same category.' })
+      return
+    }
+    if (compare.length >= 3) {
+      setCompareToast({ text: 'You can compare up to three products. Remove one to add another.' })
+      return
+    }
+  }
+  setCompare(current => current.includes(product.id) ? current.filter(id => id !== product.id)
+    : current.length < 3 && shareStoreCategory([...current, product.id]) ? [...current, product.id] : current)
+}
+;const open=p=>{setDetailOrigin(view==='guide'?'guide':view==='compare'?'compare':'discover');setProduct(p);navigate('detail')};const complete=(p,status,extra)=>{setItems(a=>[...a.filter(x=>x.id!==p.id),{...p,status,...extra}]);setNotice(status==='Callback requested'?'Callback request received':status==='Active'?'Your agent is active':'Setup started');navigate('success')};return <div className={`mp-shell${visual ? ' mp-shell--visual' : ''}`}>{view==='discover'&&!visual&&!lessIsMore&&<Top/>}{view==='discover'&&!lessIsMore&&<Discover visual={visual} separatePages={separatePages} category={category} categoryNavigation={categoryNavigation} onCategoryChange={onCategoryChange} onOpen={open} compare={compare} onCompare={toggle} onGuide={(text,goal)=>{setGuideRequest({text,goal});navigate('guide')}}/ >}{lessIsMore && section === 'Marketplace' && <div hidden={view !== 'discover'} style={{ minHeight: 'inherit' }}>
+  <LessIsMoreStore
+    onOpenProduct={id => {
+      const match = discoverProducts.find(item => item.id === id)
+      if (match) open(match)
+    }}
+    onGuide={text => {
+      setGuideRequest({ text })
+      navigate('guide')
+    }}
+  />
+</div>}{guideRequest&&<div style={{display:view==='guide'?'block':'none'}}><Guide key={guideRequest.text} request={guideRequest} onBack={()=>navigate('discover')} onOpen={open}/></div>}{view==='detail'&&product&&<>{enquiryHistory[product.id]&&<EnquiryRibbon requestedAt={enquiryHistory[product.id]} provider={product.provider}/>}<Detail product={product} onCallback={details=>{const requestedAt=new Date().toISOString();setEnquiryHistory(history=>({...history,[product.id]:requestedAt}));setRequests(a=>[{...product,...details,requestId:globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random()}`,requestedAt,contactedAt:null,requestStatus:'Callback requested'},...a])}} onViewRequests={()=>navigate('discover')} onOpen={open} onGuide={()=>{setGuideRequest({text:`Tell me about ${product.title}`,goal:product.goal});navigate('guide')}} onBack={()=>navigate(detailOrigin)} backLabel={detailOrigin==='guide'?'Guide':detailOrigin==='compare'?'comparison':'Store'} onStart={()=>navigate('flow')} onCompare={toggle} compared={compare.includes(product.id)}/ ></>}{view==='flow'&&product&&(product.id==='chargeback-agent'?<ChargebackSetup key={product.id} product={product} onBack={()=>navigate('detail')} onGuide={()=>{setGuideRequest({text:`Tell me about ${product.title}`,goal:product.goal});navigate('guide')}} onActivate={(p,extra)=>setItems(a=>[...a.filter(x=>x.id!==p.id),{...p,status:'Active',...extra}])} onFinish={()=>navigate('agent-workspace')}/>:product.id==='google-ads'?<GoogleAdsSetup key={product.id} product={product} onBack={()=>navigate('detail')} onGuide={()=>{setGuideRequest({text:`Tell me about ${product.title}`,goal:product.goal});navigate('guide')}} onFinish={(p,status,extra)=>{setItems(a=>[...a.filter(x=>x.id!==p.id),{...p,status,...extra}]);navigate('my')}}/>:<Flow key={product.id} p={product} onBack={()=>navigate('detail')} onComplete={complete}/>)}{view==='my'&&(()=>{const props={items,requests,onDiscover:()=>navigate('discover'),onOpen:x=>{setProduct(x);navigate(x.type?.includes('agent')?'agent-workspace':x.type==='Pine Labs device'?'device-configuration':'status')},onConfirm:request=>{setRequests(a=>a.map(x=>x.requestId===request.requestId?{...x,requestStatus:'Purchase confirmed'}:x));setItems(a=>[...a.filter(x=>x.id!==request.id),{...request,status:request.type==='Pine Labs device'?'Installation pending':'Activation pending',sample:false}])}};return <MyProductsOptionTwo {...props}/>})()}{view==='agent-workspace'&&product&&<AgentWorkspace key={product.id} item={product} onBack={()=>navigate('my')} onUninstall={id=>{setItems(a=>a.filter(x=>x.id!==id));navigate('my')}}/ >}{view==='device-configuration'&&product&&<DeviceConfiguration item={product} onBack={()=>navigate('my')}/ >}{view==='status'&&product&&<Status item={product} onBack={()=>navigate('my')} onDiscover={()=>navigate('discover')} onRemove={id=>{setItems(a=>a.filter(x=>x.id!==id));navigate('my')}}/>}{view==='compare'&&<Compare ids={compare} category={category} onBack={()=>navigate('discover')} onOpen={open} onRemove={toggle}/ >}{view==='success'&&<div className="mp-success"><div className="mp-success-icon"><CheckCircle2 size={30}/></div><span className="mp-eyebrow subtle">ALL SET</span><h1>{notice}</h1><p>{product?.type.includes('device')?'Your request is saved in this demo. You can follow the next steps in My products.':product?.type.includes('agent')?'You can now view your agent and its permissions in My products.':'Your setup is recorded in this demo. Continue from My products.'}</p><div><button className="mp-primary" onClick={()=>navigate('my')}>Go to My products <ArrowRight size={16}/></button><button className="mp-secondary" onClick={()=>navigate('discover')}>Explore more solutions</button></div><small>No information was sent. This is sample activity for the prototype.</small></div>}{compare.length > 0 && ['discover','detail'].includes(view) &&
+  <CompareBar ids={compare} onClear={() => setCompare([])} onCompare={() => navigate('compare')} />}
+<div role="status" className={compareToast ? 'pine-compare-toast' : 'sr-only'}>{compareToast?.text}</div></div> }

@@ -1,0 +1,211 @@
+.store-sidebar {
+  overflow-y: auto;
+}
+
+.store-sidebar button {
+  flex: none;
+}
+
+.store-sidebar button svg {
+  flex: none;
+  color: #455f4d;
+}
+
+.store-sidebar button:hover,
+.store-sidebar button.active {
+  background: #fff;
+}
+
+.store-sidebar button.active {
+  color: #214b35;
+  font-weight: 650;
+}
+
+.store-sidebar-label {
+  color: #606b60;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 16px 12px 4px;
+}
+
+.store-layout-fab {
+  position: fixed;
+  z-index: 12;
+  right: 28px;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid #31503d;
+  border-radius: 999px;
+  background: #233a2c;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  box-shadow: 0 8px 24px #223e3533;
+}
+
+.store-layout-fab:hover {
+  background: #31503d;
+}
+
+.main-panel:has(.mp-compare-bar) .store-layout-fab {
+  bottom: 86px;
+}
+
+.store-layout-dialog {
+  position: fixed;
+  inset: auto 28px 88px auto;
+  width: min(360px, calc(100vw - 32px));
+  max-width: none;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #e0e6dd;
+  border-radius: 18px;
+  background: #fff;
+  color: #18221b;
+  box-shadow: 0 16px 56px #17261b38;
+}
+
+.store-layout-dialog::backdrop {
+  background: #13201942;
+}
+
+.store-layout-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.store-layout-dialog h2 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: -.02em;
+}
+
+.store-layout-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: #f2f4ee;
+  color: inherit;
+}
+
+.store-layout-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid #e0e6dd;
+  border-radius: 12px;
+  background: #fff;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+}
+
+.store-layout-choice[aria-pressed="true"],
+.store-layout-choice:hover {
+  background: #edf5e9;
+  border-color: #72967a;
+}
+
+.store-layout-choice span {
+  flex: 1;
+}
+
+.store-layout-choice small {
+  display: block;
+  margin-top: 4px;
+  color: #505e53;
+}
+
+@media (max-width: 900px) {
+  .app-shell--visual-store {
+    flex-direction: column;
+  }
+
+  .app-shell--visual-store .store-sidebar {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    overflow: visible;
+  }
+
+  .store-sidebar .brand,
+  .store-sidebar .store-sidebar-label {
+    display: none;
+  }
+
+  .app-shell--visual-store .store-sidebar nav {
+    flex: 1;
+    min-width: 0;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 4px;
+  }
+
+  .app-shell--visual-store .store-sidebar button {
+    width: auto;
+    justify-content: flex-start;
+    padding: 0 8px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 550px) {
+  .store-layout-fab {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .store-layout-dialog {
+    right: 16px;
+    bottom: 72px;
+  }
+}
+
+/* Leave room for the development annotation toolbar. */
+.store-layout-fab--development {
+  right: 76px;
+}
+
+.store-sidebar-picker {
+  display: none;
+}
+
+@media (max-width: 550px) {
+  .app-shell--visual-store .store-sidebar nav > button {
+    display: none;
+  }
+
+  .store-sidebar-picker {
+    display: block;
+    width: 100%;
+  }
+
+  .store-sidebar-picker select {
+    max-width: 100%;
+    width: 100%;
+    min-height: 36px;
+    padding: 4px;
+    border: 1px solid #d8dfd6;
+    border-radius: 8px;
+    background: #fff;
+    color: #214b35;
+    font: inherit;
+    font-size: 12px;
+  }
+}

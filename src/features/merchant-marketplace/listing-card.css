@@ -37,3 +37,91 @@
 @media(max-width:1200px){.discover-row-break{display:none}.discover-suggestions{gap:10px}.discover-assist{padding-right:0;padding-bottom:50px}}
 @media(hover:none){.discover-compare{position:static;opacity:1;transform:none;align-self:flex-start}.discover-listing{flex-wrap:wrap}.discover-listing:hover .discover-card-meta,.discover-listing:focus-within .discover-card-meta,.discover-listing:has(.discover-compare[aria-pressed="true"]) .discover-card-meta{padding-right:0}}
 @media(prefers-reduced-motion:reduce){.discover-listing,.discover-hover-arrow,.discover-compare{transition:none}}
+
+.pine-compare h1 { margin: 20px 0 24px; font-size: clamp(28px, 3.2vw, 44px); letter-spacing: -.035em; }
+.pine-compare-scroll { overflow-x: auto; border: 1px solid #e8e8e3; border-radius: 16px; }
+.pine-compare-table { width: 100%; border-collapse: collapse; text-align: left; }
+.pine-compare-table th, .pine-compare-table td { padding: 16px 20px; vertical-align: top; }
+.pine-compare-table th:first-child { min-width: 126px; background: #f7f8f4; }
+.pine-compare-table th:not(:first-child), .pine-compare-table td { min-width: 200px; border-left: 1px solid #e8e8e3; }
+.pine-compare-table tbody tr { border-top: 1px solid #e8e8e3; }
+.pine-compare-table tbody tr:nth-child(even) { background: #fbfbf9; }
+.pine-compare-table td { line-height: 1.5; color: #3c433a; }
+.pine-compare-product { position: relative; }
+.pine-compare-product h2 { margin: 12px 0; font-size: 18px; }
+.pine-compare-remove { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 32px; height: 32px; background: white; border: 1px solid #e8e8e3; border-radius: 8px; }
+.pine-compare-art { display: grid; place-items: center; height: 144px; padding: 24px 32px; border-radius: 12px; background: #f5f5f2; }
+.pine-compare-art > img { max-width: 100%; max-height: 96px; object-fit: contain; }
+
+.discover-listing:has(.discover-compare) { align-items: flex-start; }
+.discover-compare {
+  top: 12px;
+  right: 12px;
+  bottom: auto;
+}
+.discover-compare[aria-disabled='true'] { color: #66685f; }
+.discover-compare[aria-disabled='true'] .discover-compare-indicator { background: #eeefe9; }
+
+.mp-compare-bar.pine-compare-floater {
+  width: min(620px, calc(100% - 24px));
+  max-width: none;
+  padding: 12px;
+  background: #fff;
+  color: #151713;
+  border: 1px solid #e1e5dd;
+  box-shadow: 0 8px 28px #20312124;
+}
+.pine-compare-floater > button:not(.mp-primary) { color: #365314; }
+.pine-compare-floater .mp-primary { background: #365314; color: white; white-space: nowrap; }
+.pine-compare-floater .mp-primary:hover { background: #29420c; color: white; }
+.pine-compare-thumbnails { display: flex; gap: 4px; padding: 0; margin: 0; list-style: none; }
+.pine-compare-thumbnails li {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #f4f4f0;
+}
+.pine-compare-thumbnails img { max-width: 34px; max-height: 34px; object-fit: contain; }
+.pine-compare-summary { display: grid; gap: 2px; flex: 1; }
+.pine-compare-summary strong { font-size: 14px; }
+.pine-compare-summary span { color: #50594d; }
+.pine-compare-toast {
+  position: fixed;
+  bottom: 104px;
+  left: 50%;
+  z-index: 30;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #25332a;
+  color: white;
+  box-shadow: 0 8px 24px #20312130;
+}
+@media (max-width: 650px) {
+  .pine-compare-floater { flex-wrap: wrap; }
+  .pine-compare-summary { flex: 1 1 105px; }
+  .pine-compare-floater .mp-primary { flex: 1; }
+}
+@media (hover: none) {
+  .discover-compare { position: absolute; }
+}
+
+.discover-listing:has(.discover-compare) .discover-listing-title {
+  padding-inline-end: 126px;
+}
+.discover-listing:has(.discover-compare) .discover-card-meta {
+  padding-right: 0;
+}
+.discover-listing:has(.discover-compare) .discover-hover-arrow { display: none; }
+.discover-compare {
+  gap: 5px;
+  font-size: 12px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+.discover-compare-indicator { width: 14px; height: 14px; }
