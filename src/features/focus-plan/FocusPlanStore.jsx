@@ -75,7 +75,7 @@ function Entry({ onStart, onBrowse, hasPlan, onResume }) {
       </div>
       <p className="fp-note">Takes about two minutes. We don't look at your sales or accounts.</p>
     </div>
-    <img className="fp-entry-art" src="/images/illustrations/less-is-more/entry.png" alt="" />
+    <img className="fp-entry-art" src={`${import.meta.env.BASE_URL}images/illustrations/less-is-more/entry.png`} alt="" />
   </section>
 }
 
