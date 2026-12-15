@@ -64,3 +64,12 @@ This file records the decisions made for the Marketplace prototype. Update it wh
 - Sidebar navigation uses Phosphor icons with regular outlines by default and filled icons for the active section, alongside the existing selected background.
 
 - Agent cards consistently use the Store’s blue shield artwork for Automate chargeback and green agent artwork for Campaign Analyser, including My products and related offerings.
+
+## Focus plan layout (prototype for testing)
+
+- A new **Focus plan** Store layout tests the direction in the journey rethink: merchants mark situations from their week (with "Sometimes" and "None of these"), choose one area to start with, and get a plan. There is no limit on how many situations they mark; other areas stay in the plan as "next up".
+- The plan shows what we heard, what it usually means and what we can't tell, then ways to tackle it with plain trade-offs before products. An approach without a Pine Store product says so. "Not for me" moves an approach to a recoverable "Set aside" list.
+- The growth snapshot and the "120 restaurant owners" claim are left out. The claim is a planned trust indicator once live data exists.
+- Every partner product opens a Pine Store detail page instead of the partner's website. Google Ads reuses the existing page and setup flow; other products use a shared page template with unconfirmed details marked.
+- Guide opens beside the Store, keeps its conversation, and changes the plan only through an explicit "Add to my plan".
+- The plan is kept in the browser so a returning merchant sees "Welcome back". Situations, approaches, trade-offs and offers are samples to validate with partners.
