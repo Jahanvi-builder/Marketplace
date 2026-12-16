@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import {
   BookOpen, Check, CreditCard, Headphones,
   LayoutGrid, Megaphone, PanelsTopLeft, ShieldCheck, SlidersHorizontal,
-  Sparkles, Truck, X,
+  Sparkles, Sprout, Truck, X,
 } from 'lucide-react'
 import { StoreAsset, visualObjectives } from './VisualStore'
 import './marketplace-layouts.css'
@@ -61,6 +61,7 @@ export function MarketplaceNavigation({ category, onCategory, onExit }) {
 }
 
 const layouts = [
+  { id: 'growth-plan', title: 'Growth plan (new landing)', description: 'Less is more flow with the new landing and how it works.', icon: Sprout },
   { id: 'less-is-more', title: 'Less is more', description: 'Explore a short list of tools for your restaurant.', icon: PanelsTopLeft },
   { id: 'guide', title: 'Guided Store', description: 'Find solutions with help from Guide.', icon: Sparkles },
   { id: 'separate', title: 'Separate pages', description: 'Browse each category on its own page.', icon: LayoutGrid },

@@ -67,7 +67,7 @@ function Settlements() { const [selected,setSelected]=useState('PineLabs');retur
 function Dashboard() { return <><header className="page-header"><div><h1>Good morning, Krishnan</h1><div className="metadata"><span><Img name="047fd.svg"/>GD Electronics · 3 stores</span><i/><span><Img name="9e0d8.svg"/>Updated today, 3:32 PM</span></div></div><button className="guide"><Img name="ea8ee.png"/>Ask Guide</button></header><div className="dashboard-body"><div className="holiday"><Img name="777ec.png"/><div><h2>Settlement holiday on 12 March</h2><p>Your payout will be delayed because of settlement holiday on 12 March 2027</p></div><button>View details</button></div><div className="columns"><div className="column"><Transactions/><div className="settle-banner"><Img name="6b429.png"/><strong>Some of the settlements are ready to settle on demand</strong><button>Settle now</button></div><Settlements/><section className="card products"><div className="card-header"><h2>Explore Pine products</h2><button>View all</button></div><div className="product-grid">{['bea3f.png','7cedf.png','b7d68.png','b3e6f.png'].map((name,i)=><Img key={name} name={name} alt={`Pine product ${i+1}`}/>)}</div></section></div><div className="column"><Refunds/><section className="card reports"><div className="card-header"><h2>Pinned reports</h2><button>Pin new</button></div>{['EMI Transactions report','All transactions report','UPI transactions report','All transactions report'].map((name,i)=><button className="report-row" key={i}><Img name="e069f.png"/>{name}</button>)}</section><section className="card download"><strong>Download Pineone app</strong><Img name="25a1a.png" className="qr" alt="QR code to download the PineOne app"/><div><Img name="9827d.png" alt="Google Play"/><Img name="c346d.png" alt="App Store"/></div></section></div></div></div></> }
 export default function App() {
   const previewLayout = new URLSearchParams(window.location.search).get('layout')
-  const previewStore = ['visual', 'separate', 'less-is-more'].includes(previewLayout)
+  const previewStore = ['visual', 'separate', 'less-is-more', 'growth-plan'].includes(previewLayout)
   const [selected, setSelected] = useState('Home')
   const [navCollapsed, setNavCollapsed] = useState(false)
   const [layout, setLayout] = useState(previewStore ? previewLayout : 'guide')
@@ -95,7 +95,7 @@ export default function App() {
       }}
       onExit={() => selectSection('Home')}/>
       : <Sidebar collapsed={navCollapsed} onToggle={() => setNavCollapsed(value => !value)} selected={selected} setSelected={section => {
-        if (section === 'Marketplace' && !inStore && layout !== 'less-is-more') {
+        if (section === 'Marketplace' && !inStore && layout !== 'less-is-more' && layout !== 'growth-plan') {
           selectSection('Home')
           setShowStoreIntro(true)
           return
@@ -105,7 +105,7 @@ export default function App() {
     <main className="main-panel">
       {selected === 'Home' ? <Dashboard/> : inStore || selected === 'My products'
         ? <MarketplacePrototype section={selected} onSectionChange={selectSection}
-          visual={visualStore} lessIsMore={layout === 'less-is-more'} separatePages={layout === 'separate'} category={category} onCategoryChange={setCategory} categoryNavigation={categoryNavigation}/>
+          visual={visualStore} lessIsMore={layout === 'less-is-more' || layout === 'growth-plan'} storeLanding={layout === 'growth-plan' ? 'growth' : 'banner'} separatePages={layout === 'separate'} category={category} onCategoryChange={setCategory} categoryNavigation={categoryNavigation}/>
         : <div className="placeholder"><button onClick={() => selectSection('Home')}>← Back to Home</button><h1>{selected}</h1><p>This section is not yet available in the prototype.</p></div>}
       {(inStore || selected === 'Home') && <MarketplaceLayoutSwitcher layout={layout} onLayoutChange={nextLayout => {
         if (nextLayout === layout) return

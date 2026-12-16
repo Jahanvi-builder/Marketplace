@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import GrowthLanding from './GrowthLanding'
 import background from '../../assets/figma/store-intro/6d7ac.png'
 import merchant from '../../assets/figma/store-intro/7266a.png'
 import play from '../../assets/figma/growth-plan/4da34.svg'
@@ -43,7 +44,7 @@ function StoreHero({ onExplore, onOpenProduct }) {
   </section>
 }
 
-export default function LessIsMoreStore({ onOpenProduct, onGuide, lookupProduct, startedIds = [] }) {
+export default function LessIsMoreStore({ onOpenProduct, onGuide, lookupProduct, startedIds = [], landing = 'banner' }) {
   const [planning, setPlanning] = useState(false)
 
   useEffect(() => {
@@ -55,7 +56,9 @@ export default function LessIsMoreStore({ onOpenProduct, onGuide, lookupProduct,
       ? <BusinessGrowthPlan onExit={() => setPlanning(false)} onOpenProduct={onOpenProduct} onGuide={onGuide} lookupProduct={lookupProduct} startedIds={startedIds} />
       : <>
         <header className="lim-header"><h1>Pine Store</h1></header>
-        <div className="lim-entry"><StoreHero onExplore={() => setPlanning(true)} onOpenProduct={onOpenProduct} /></div>
+        <div className="lim-entry">{landing === 'growth'
+          ? <GrowthLanding onStart={() => setPlanning(true)} />
+          : <StoreHero onExplore={() => setPlanning(true)} onOpenProduct={onOpenProduct} />}</div>
       </>}
   </div>
 }
