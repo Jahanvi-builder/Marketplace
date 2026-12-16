@@ -259,3 +259,8 @@ body:has(.bgp-panel-side) .store-layout-fab{opacity:0;pointer-events:none}
 .bgp-panel-heading h2{font-size:28px;line-height:34px;letter-spacing:-.045em}
 .bgp-panel-heading p{margin-top:8px;color:#686b57;font-size:15px;line-height:22px}
 @media (max-width:700px){.bgp-panel-heading h2{font-size:22px;line-height:28px}}
+/* Quieter selected challenge card */
+.bgp-challenge[aria-selected=true]{background:#fff;border-color:#365314;color:#151713;box-shadow:0 0 0 1px #365314,0 12px 24px -16px #1c302d66}
+.bgp-challenge[aria-selected=true] .bgp-challenge-num{color:#53a600}
+.bgp-challenge[aria-selected=true] .bgp-challenge-icon{background:#eaf6d6}
+.bgp-challenge[aria-selected=true] .bgp-challenge-meta{color:#686b57}
