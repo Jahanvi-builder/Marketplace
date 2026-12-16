@@ -19,7 +19,7 @@
 .lim-meta{left:534px;top:273px}
 .lim-meta-crop{position:relative;display:block;width:54.848px;height:35.201px;overflow:hidden}
 .lim-meta-crop img{position:absolute;width:99.17%;height:148.84%;left:.42%;top:.58%}
-.lim-walkthrough{max-width:min(480px,calc(100% - 32px));padding:24px;border:0;border-radius:18px;color:#151713}
+.lim-walkthrough{margin:auto;max-width:min(480px,calc(100% - 32px));padding:24px;border:0;border-radius:18px;color:#151713}
 .lim-walkthrough::backdrop{background:#15171366}
 .lim-walkthrough h2{margin-top:0}
 .lim-walkthrough p{line-height:1.6}

@@ -53,6 +53,13 @@ function Icon({ file }) {
 
 function ChallengePicker({ selected, onToggle, onProceed }) {
   const [expanded, setExpanded] = useState(false)
+  const [limitHit, setLimitHit] = useState(false)
+
+  function choose(id, checked) {
+    if (!checked && selected.length >= 3) return setLimitHit(true)
+    setLimitHit(false)
+    onToggle(id)
+  }
 
   return <section className="bgp-panel" aria-labelledby="bgp-challenges">
     <div className="bgp-panel-heading">
@@ -60,13 +67,17 @@ function ChallengePicker({ selected, onToggle, onProceed }) {
         <h2 id="bgp-challenges">Select top 3 challenges you are facing in your business</h2>
         <p>We will suggest you tools to help you solve these challenges</p>
       </div>
-      <button className="lim-primary" disabled={!selected.length} onClick={onProceed}>Proceed</button>
+      <div className="bgp-actions">
+        <span className="bgp-count" aria-live="polite"><strong>{selected.length}</strong> of 3 selected</span>
+        <button className="lim-primary" disabled={!selected.length} onClick={onProceed}>Proceed</button>
+      </div>
     </div>
+    {limitHit && <p className="bgp-limit" role="status">You've picked 3. Deselect one to choose a different challenge.</p>}
     <div className="bgp-choices" id="bgp-choices">
       {challenges.slice(0, expanded ? challenges.length : 6).map(([id, label, icon]) => {
         const checked = selected.includes(id)
         return <button key={id} type="button" className="bgp-choice" aria-pressed={checked}
-          aria-disabled={!checked && selected.length >= 3} onClick={() => onToggle(id)}>
+          aria-disabled={!checked && selected.length >= 3} onClick={() => choose(id, checked)}>
           <span className="bgp-choice-check">{checked && <Icon file="7998a.svg" />}</span>
           <span className="bgp-choice-icon"><Icon file={icon} /></span>
           <span>{label}</span>
@@ -78,7 +89,6 @@ function ChallengePicker({ selected, onToggle, onProceed }) {
         onClick={() => setExpanded(value => !value)}>
         {expanded ? 'View less' : 'View more'} <Icon file="39b4a.svg" />
       </button>
-      <span className="sr-only" aria-live="polite">{selected.length} of 3 selected</span>
     </div>
   </section>
 }
@@ -140,10 +150,10 @@ function GrowthSnapshot({ loading, onBack, onViewPlan }) {
 function ProductAction({ name, destination, onOpenProduct }) {
   return destination.startsWith('https://')
     ? <a className="bgp-secondary" href={destination} target="_blank" rel="noopener noreferrer" aria-label={`View details for ${name}`}>View details</a>
-    : <button className="bgp-secondary" aria-label={`View details for ${name}`} onClick={() => onOpenProduct(destination)}>View details</button>
+    : <button className="bgp-secondary" aria-label={`View details for ${name}`} onClick={() => onOpenProduct(destination, 'plan')}>View details</button>
 }
 
-function RecommendationSection({ section, onOpenProduct, onGuide }) {
+function RecommendationSection({ section, reasons, onOpenProduct, onGuide }) {
   const compare = useRef(null)
   const { id, highlight, tail, description, products } = section
 
@@ -152,6 +162,7 @@ function RecommendationSection({ section, onOpenProduct, onGuide }) {
       <button className="lim-text-button" aria-haspopup="dialog" onClick={() => compare.current.showModal()}>Compare products</button>
       <button className="lim-text-button" onClick={() => onGuide(`Show me more ways to ${highlight.toLowerCase()} ${tail}`)}>Explore more <Icon file="ddfa2.svg" /></button>
     </div>
+    <p className="bgp-for">Because you chose: {reasons.join(', ')}</p>
     <h2 id={`bgp-${id}`}><span>{highlight}</span> {tail}</h2>
     <p>{description}</p>
     <ul className="bgp-products">
@@ -168,10 +179,15 @@ function RecommendationSection({ section, onOpenProduct, onGuide }) {
     </ul>
     <dialog ref={compare} className="lim-walkthrough bgp-compare" aria-labelledby={`bgp-compare-${id}`}>
       <h2 id={`bgp-compare-${id}`}>Compare products</h2>
-      <table><thead><tr><th>Product</th><th>What it does</th><th>Sample offer</th></tr></thead>
-        <tbody>{products.map(([name, summary, , offer]) => <tr key={name}><th scope="row">{name}</th><td>{summary}</td><td>{offer}</td></tr>)}</tbody>
-      </table>
-      <form method="dialog"><button className="lim-primary">Close</button></form>
+      <p className="bgp-compare-intro">{products.length} products to {highlight.toLowerCase()} {tail}</p>
+      <div className="bgp-compare-scroll"><table><thead><tr><th scope="col">Product</th><th scope="col">What it does</th><th scope="col">Sample offer</th><th scope="col"><span className="sr-only">Details</span></th></tr></thead>
+        <tbody>{products.map(([name, summary, logo, offer, destination]) => <tr key={name}>
+          <th scope="row"><span className="bgp-compare-product"><span className={`bgp-product-logo bgp-logo--${logo.replace('.png', '')}`}>{logo === 'meta' ? <img src={meta} alt="" /> : <Icon file={logo} />}</span>{name}</span></th>
+          <td>{summary}</td><td>{offer}</td>
+          <td><ProductAction name={name} destination={destination} onOpenProduct={(...args) => { compare.current.close(); onOpenProduct(...args) }} /></td>
+        </tr>)}</tbody>
+      </table></div>
+      <form method="dialog"><button className="bgp-secondary">Close</button></form>
     </dialog>
   </section>
 }
@@ -180,7 +196,8 @@ export default function BusinessGrowthPlan({ onExit, onOpenProduct, onGuide }) {
   const [step, setStep] = useState('challenges')
   const [selected, setSelected] = useState(['customers', 'orders', 'kitchen'])
   const title = useRef(null)
-  const groups = new Set(challenges.filter(([id]) => selected.includes(id)).map(challenge => challenge[3]))
+  const chosen = challenges.filter(([id]) => selected.includes(id))
+  const groups = new Set(chosen.map(challenge => challenge[3]))
 
   useEffect(() => {
     if (step !== 'loading') title.current?.focus()
@@ -213,9 +230,17 @@ export default function BusinessGrowthPlan({ onExit, onOpenProduct, onGuide }) {
       {step === 'challenges' && <ChallengePicker selected={selected} onToggle={toggle} onProceed={() => setStep('loading')} />}
       {(step === 'loading' || step === 'snapshot') && <GrowthSnapshot loading={step === 'loading'} onBack={goBack} onViewPlan={() => setStep('recommendations')} />}
       {step === 'recommendations' && <div className="bgp-results">
-        <h2>Here are our top recommendations</h2>
+        <div className="bgp-results-head">
+          <h2>Here are our top recommendations</h2>
+          <div className="bgp-chosen">
+            <span>Your challenges:</span>
+            {chosen.map(([id, label]) => <span key={id} className="bgp-chip">{label}</span>)}
+            <button className="lim-text-button" onClick={() => setStep('challenges')}>Edit</button>
+          </div>
+        </div>
         {sections.filter(section => groups.has(section.id)).map(section =>
-          <RecommendationSection key={section.id} section={section} onOpenProduct={onOpenProduct} onGuide={onGuide} />
+          <RecommendationSection key={section.id} section={section} onOpenProduct={onOpenProduct} onGuide={onGuide}
+            reasons={chosen.filter(challenge => challenge[3] === section.id).map(challenge => challenge[1])} />
         )}
         <section className="bgp-closing">
           <h2>Want to explore more solutions for your business?</h2>
