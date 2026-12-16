@@ -52,3 +52,13 @@
     font-size: 8px;
   }
 }
+.sidebar{transition:width .25s ease}
+.sidebar .sidebar-toggle{display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:8px;flex:none}
+.sidebar .sidebar-toggle:hover{background:#e8e8e3}
+.sidebar .sidebar-toggle img{width:18px;height:18px}
+.sidebar--collapsed{width:64px}
+.sidebar--collapsed .brand{flex-direction:column;gap:12px;height:auto;padding:0}
+.sidebar--collapsed .brand>img{width:44px}
+.sidebar--collapsed nav button,.sidebar--collapsed .signout{font-size:0;justify-content:center;padding:0}
+.sidebar--collapsed .pine-store-new-chip{display:none}
+.sidebar--collapsed .sidebar-toggle img{transform:scaleX(-1)}

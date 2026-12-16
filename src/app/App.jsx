@@ -26,11 +26,11 @@ function Period() { const [value,setValue]=useState('today'); return <SegmentedC
 function Header({title}) { return <div className="card-header"><h2>{title}</h2><Period /></div> }
 function Amount({small=false}) { return <div className={`amount ${small?'small':''}`}><span>₹</span>{small?'3,567.':'1,84,567.'}<em>{small?'00':'72'}</em></div> }
 function Count() { return <div className="count"><strong>324</strong> Transactions</div> }
-function Brand() { return <div className="brand"><Img name="33bc7.svg" alt="PineOne"/><Img name="5ec33.svg"/></div> }
-function Sidebar({ selected, setSelected }) {
+function Brand({ collapsed, onToggle }) { return <div className="brand"><Img name="33bc7.svg" alt="PineOne"/><button className="sidebar-toggle" aria-label={collapsed ? 'Expand menu' : 'Collapse menu'} aria-expanded={!collapsed} onClick={onToggle}><Img name="5ec33.svg"/></button></div> }
+function Sidebar({ selected, setSelected, collapsed, onToggle }) {
   return (
-    <aside className="sidebar">
-      <Brand />
+    <aside className={`sidebar${collapsed ? ' sidebar--collapsed' : ''}`}>
+      <Brand collapsed={collapsed} onToggle={onToggle} />
       <nav aria-label="Main navigation">
         {nav.map(([name, Icon]) => {
           const isPineStore = name === 'Marketplace'
@@ -69,6 +69,7 @@ export default function App() {
   const previewLayout = new URLSearchParams(window.location.search).get('layout')
   const previewStore = ['visual', 'separate', 'less-is-more'].includes(previewLayout)
   const [selected, setSelected] = useState('Home')
+  const [navCollapsed, setNavCollapsed] = useState(false)
   const [layout, setLayout] = useState(previewStore ? previewLayout : 'guide')
   const [showStoreIntro, setShowStoreIntro] = useState(false)
   const [animateStoreNavigation, setAnimateStoreNavigation] = useState(false)
@@ -93,7 +94,7 @@ export default function App() {
         setCategoryNavigation({ id })
       }}
       onExit={() => selectSection('Home')}/>
-      : <Sidebar selected={selected} setSelected={section => {
+      : <Sidebar collapsed={navCollapsed} onToggle={() => setNavCollapsed(value => !value)} selected={selected} setSelected={section => {
         if (section === 'Marketplace' && !inStore && layout !== 'less-is-more') {
           selectSection('Home')
           setShowStoreIntro(true)

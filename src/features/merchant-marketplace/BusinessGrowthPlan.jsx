@@ -41,18 +41,21 @@ const solutions = {
   dispatch: ['urbanpiper', 'limetray', 'petpooja-orders'],
 }
 
+const outcomes = {
+  customers: ['Get more customers', 'through your door'],
+  posters: ['Promote your restaurant', 'with eye-catching ads'],
+  orders: ['Manage all your food delivery', 'apps in one place'],
+  staff: ['Plan shifts and pay', 'your staff with ease'],
+  kitchen: ['Run your kitchen', 'more efficiently'],
+  waste: ['Cut food waste', 'with better stock control'],
+  bookings: ['Fill more tables', 'with local discovery'],
+  stock: ['Keep ingredient stock', 'always in check'],
+  dispatch: ['Keep up with delivery', 'pickups in the rush'],
+}
+
 const productsFor = id => solutions[id].map(key => [key, ...catalog[key]])
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
-function scrollToSection(id, smooth) {
-  const el = document.getElementById(`bgp-section-${id}`)
-  if (!el) return
-  let panel = el.parentElement
-  while (panel && !/(auto|scroll)/.test(getComputedStyle(panel).overflowY)) panel = panel.parentElement
-  if (!panel) return
-  const top = el.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop - 76
-  panel.scrollTo({ top, behavior: smooth && !reducedMotion() ? 'smooth' : 'auto' })
-}
 
 function Icon({ file }) {
   return <img src={asset(file)} alt="" />
@@ -138,115 +141,159 @@ function PlanBuilder({ chosen, onDone }) {
   </section>
 }
 
-function ProductAction({ name, destination, onOpen }) {
-  return <button className="bgp-secondary" aria-label={`View details for ${name}`} onClick={() => onOpen(destination)}>View details</button>
+function ProductCard({ product, index, started, active, onSelect }) {
+  const [key, name, summary, logo, offer] = product
+  return <li style={{ '--i': index }}>
+    <button className={`bgp-product${active ? ' is-active' : ''}`} onClick={() => onSelect(key)} aria-label={`${name}. ${offer}. Open details`}>
+      <Logo logo={logo} />
+      <span className="bgp-product-copy">
+        <strong>{name}</strong>
+        <span>{summary}</span>
+        <span className="bgp-rating"><Icon file="60ab7.svg" /> 4.6 (59) <span>·</span> {offer}</span>
+      </span>
+      {started ? <span className="bgp-started">Requested</span> : <span className="bgp-product-arrow" aria-hidden="true"><Icon file="ddfa2.svg" /></span>}
+    </button>
+  </li>
 }
 
-function ChallengeSection({ challenge, index, onOpen, onGuide, registerCompare }) {
-  const compare = useRef(null)
+function CompareDialog({ dialogRef, challenge, products, onSelect }) {
   const [id, label, icon] = challenge
-  const products = productsFor(id)
-
-  return <section id={`bgp-section-${id}`} className="bgp-group" style={{ '--i': index }} aria-labelledby={`bgp-${id}`}>
-    <header className="bgp-group-head">
+  return <dialog ref={dialogRef} className="lim-walkthrough bgp-compare" aria-labelledby={`bgp-compare-${id}`}>
+    <div className="bgp-compare-head">
       <span className="bgp-group-icon"><Icon file={icon} /></span>
-      <h2 id={`bgp-${id}`}>{label}</h2>
-      <div className="bgp-group-actions">
-        <button className="lim-text-button" onClick={() => onGuide(`Show me more ways to ${label.toLowerCase()}`)}>Explore more <Icon file="ddfa2.svg" /></button>
-        {products.length > 1 && <button className="bgp-secondary" aria-haspopup="dialog" onClick={() => compare.current.showModal()}>Compare</button>}
-      </div>
-    </header>
-    <ul className="bgp-products">
-      {products.map(([key, name, summary, logo, offer], i) => <li key={key} className="bgp-product" style={{ '--i': i }}>
-        <Logo logo={logo} />
-        <div className="bgp-product-copy">
-          <h3>{name}</h3><p>{summary}</p>
-          <span className="bgp-rating" aria-label={`Sample rating 4.6 out of 5, 59 reviews. ${offer}`}><Icon file="60ab7.svg" /> 4.6 (59) <span>·</span> {offer}</span>
-        </div>
-        <ProductAction name={name} destination={key} onOpen={key => onOpen(key, id, false)} />
-      </li>)}
-    </ul>
-    {products.length > 1 && <dialog ref={el => { compare.current = el; registerCompare(id, el) }} className="lim-walkthrough bgp-compare" aria-labelledby={`bgp-compare-${id}`}>
-      <div className="bgp-compare-head">
-        <span className="bgp-group-icon"><Icon file={icon} /></span>
-        <h2 id={`bgp-compare-${id}`}>{label}</h2>
-      </div>
-      <div className="bgp-plans" style={{ '--cols': products.length }}>
-        <div className="bgp-plan-labels" aria-hidden="true"><span /><span>What it does</span><span>Rating</span><span>Offer</span></div>
-        {products.map(([key, name, summary, logo, offer]) => <article key={key} className="bgp-plan">
-          <header><Logo logo={logo} /><h3>{name}</h3></header>
-          <p><span className="bgp-plan-label">What it does</span>{summary}</p>
-          <p><span className="bgp-plan-label">Rating</span><span className="bgp-rating"><Icon file="60ab7.svg" /> 4.6 (59) · Sample</span></p>
-          <p><span className="bgp-plan-label">Offer</span><strong className="bgp-offer">{offer}</strong></p>
-          <ProductAction name={name} destination={key} onOpen={key => { compare.current.close(); onOpen(key, id, true) }} />
-        </article>)}
-      </div>
-      <form method="dialog"><button className="bgp-close" aria-label="Close comparison">×</button></form>
-    </dialog>}
-  </section>
+      <h2 id={`bgp-compare-${id}`}>{label}</h2>
+    </div>
+    <div className="bgp-table-wrap">
+      <table className="bgp-table" style={{ '--cols': products.length }}>
+        <thead><tr><th scope="col"><span className="sr-only">Detail</span></th>
+          {products.map(([key, name, , logo]) => <th key={key} scope="col"><Logo logo={logo} /><span>{name}</span></th>)}
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row">What it does</th>{products.map(([key, , summary]) => <td key={key}>{summary}</td>)}</tr>
+          <tr><th scope="row">Rating</th>{products.map(([key]) => <td key={key}><span className="bgp-rating"><Icon file="60ab7.svg" /> 4.6 (59) · Sample</span></td>)}</tr>
+          <tr><th scope="row">Offer</th>{products.map(([key, , , , offer]) => <td key={key}><strong className="bgp-offer">{offer}</strong></td>)}</tr>
+          <tr className="bgp-table-actions"><td />{products.map(([key, name]) => <td key={key}>
+            <button className="bgp-secondary" aria-label={`Open ${name}`} onClick={() => { dialogRef.current.close(); onSelect(key) }}>Open</button>
+          </td>)}</tr>
+        </tbody>
+      </table>
+    </div>
+    <form method="dialog"><button className="bgp-close" aria-label="Close comparison">×</button></form>
+  </dialog>
 }
 
-function GrowthPlanResults({ chosen, onEdit, onOpenProduct, onGuide }) {
-  const root = useRef(null)
-  const end = useRef(null)
-  const dialogs = useRef({})
-  const returnTo = useRef(null)
-  const [active, setActive] = useState(chosen[0]?.[0])
-  const [atEnd, setAtEnd] = useState(false)
-
+function ProductPanel({ id, lookupProduct, started, onClose, onFullPage }) {
+  const row = catalog[id]
+  const details = lookupProduct?.(id) || {}
+  const [name, summary, logo, offer] = row
+  const benefits = (details.benefits || []).map(item => Array.isArray(item) ? item : [item])
+  const steps = details.steps || []
+  const close = useRef(null)
+  useEffect(() => { close.current?.focus({ preventScroll: true }) }, [id])
   useEffect(() => {
-    const spy = new IntersectionObserver(entries => {
-      entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id.replace('bgp-section-', '')) })
-    }, { rootMargin: '-35% 0px -60% 0px' })
-    chosen.forEach(([id]) => { const el = document.getElementById(`bgp-section-${id}`); if (el) spy.observe(el) })
-    const tail = new IntersectionObserver(([entry]) => setAtEnd(entry.isIntersecting))
-    tail.observe(end.current)
-    const back = new IntersectionObserver(([entry]) => {
-      const target = returnTo.current
-      if (!entry.isIntersecting || !target) return
-      returnTo.current = null
-      scrollToSection(target.section, false)
-      if (target.compare) dialogs.current[target.section]?.showModal()
-    })
-    back.observe(root.current)
-    return () => { spy.disconnect(); tail.disconnect(); back.disconnect() }
-  }, [chosen])
+    const onKey = event => { if (event.key === 'Escape' && !document.querySelector('dialog[open]')) onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
 
-  function jump(id) {
-    setActive(id)
-    scrollToSection(id, true)
-  }
-
-  function open(destination, section, compare) {
-    returnTo.current = { section, compare }
-    onOpenProduct(destination, compare ? 'compare' : 'plan')
-  }
-
-  return <div className="bgp-results" ref={root}>
-    <h2 className="bgp-results-title">Here are our top recommendations</h2>
-    <nav className="bgp-tabs" aria-label="Your challenges">
-      <div className="bgp-tab-list">
-        {chosen.map(([id, label, icon]) => <button key={id} className="bgp-tab" aria-current={active === id ? 'true' : undefined} onClick={() => jump(id)}>
-          <Icon file={icon} /> {label}
-        </button>)}
+  return <aside className="bgp-panel-side" aria-labelledby="bgp-side-title" key={id}>
+    <header className="bgp-side-head">
+      <Logo logo={logo} />
+      <div><h2 id="bgp-side-title">{name}</h2><p>{details.provider || 'Partner'}</p></div>
+      <button ref={close} className="bgp-close" aria-label="Close panel" onClick={onClose}>×</button>
+    </header>
+    <div className="bgp-side-body">
+      <div className="bgp-side-meta">
+        <strong className="bgp-offer">{offer}</strong>
+        <span className="bgp-rating"><Icon file="60ab7.svg" /> 4.6 (59) · Sample</span>
+        {started && <span className="bgp-started">Requested</span>}
       </div>
-      <button className="bgp-secondary bgp-edit" onClick={onEdit}>Edit challenges</button>
-    </nav>
-    {chosen.map((challenge, index) => <ChallengeSection key={challenge[0]} challenge={challenge} index={index}
-      onOpen={open} onGuide={onGuide} registerCompare={(id, el) => { dialogs.current[id] = el }} />)}
+      <p className="bgp-side-summary">{summary}</p>
+      {!!benefits.length && <section><h3>How it helps</h3>
+        <ul className="bgp-side-benefits">{benefits.map(([title, desc]) => <li key={title}><span><Icon file="7998a.svg" /></span><div><strong>{title}</strong>{desc && <p>{desc}</p>}</div></li>)}</ul>
+      </section>}
+      {!!steps.length && <section><h3>Getting started</h3>
+        <ol className="bgp-side-steps">{steps.map((step, i) => <li key={i}><span>{i + 1}</span>{Array.isArray(step) ? step[0] : step}</li>)}</ol>
+      </section>}
+    </div>
+    <footer className="bgp-side-foot">
+      <button className="lim-primary" onClick={() => onFullPage(id)}>View full details</button>
+    </footer>
+  </aside>
+}
+
+function ProgressRing({ done, total }) {
+  const r = 22, c = 2 * Math.PI * r
+  return <div className="bgp-ring" role="img" aria-label={`${done} of ${total} challenges started`}>
+    <svg viewBox="0 0 56 56" aria-hidden="true">
+      <circle cx="28" cy="28" r={r} className="bgp-ring-track" />
+      <circle cx="28" cy="28" r={r} className="bgp-ring-fill" style={{ strokeDasharray: c, strokeDashoffset: c * (1 - done / total) }} />
+    </svg>
+    <span><strong>{done}/{total}</strong><small>started</small></span>
+  </div>
+}
+
+function GrowthPlanResults({ chosen, onEdit, onOpenProduct, onGuide, lookupProduct, startedIds, panel, setPanel, active, setActive }) {
+  const compare = useRef(null)
+  const challenge = chosen.find(([id]) => id === active) || chosen[0]
+  const [id, , icon] = challenge
+  const products = productsFor(id)
+  const [highlight, tail] = outcomes[id]
+  const startedChallenge = cid => solutions[cid].some(key => startedIds.includes(key))
+  const done = chosen.filter(([cid]) => startedChallenge(cid)).length
+
+  function choose(cid) { setActive(cid); setPanel(null) }
+
+  return <div className="bgp-results">
+    <section className="bgp-hero" aria-labelledby="bgp-plan-title">
+      <div className="bgp-hero-top">
+        <h2 id="bgp-plan-title">Your growth plan</h2>
+        <ProgressRing done={done} total={chosen.length} />
+      </div>
+      <div className="bgp-challenge-row">
+        <div className="bgp-challenges" role="tablist" aria-label="Your challenges">
+          {chosen.map(([cid, label, cicon], index) => <button key={cid} role="tab" id={`bgp-tab-${cid}`} aria-controls="bgp-solutions"
+            aria-selected={cid === id} className="bgp-challenge" style={{ '--i': index }} onClick={() => choose(cid)}>
+            <span className="bgp-challenge-num">{String(index + 1).padStart(2, '0')}</span>
+            <span className="bgp-challenge-icon"><Icon file={cicon} /></span>
+            <span className="bgp-challenge-label">{label}</span>
+            <span className="bgp-challenge-meta">{startedChallenge(cid) && <i className="bgp-dot" aria-label="Started" />}{solutions[cid].length} {solutions[cid].length === 1 ? 'solution' : 'solutions'}</span>
+          </button>)}
+        </div>
+        <button className="bgp-secondary bgp-edit" onClick={onEdit}>Edit challenges</button>
+      </div>
+    </section>
+
+    <section id="bgp-solutions" role="tabpanel" aria-labelledby={`bgp-tab-${id}`} className={`bgp-solutions bgp-tone-${chosen.indexOf(challenge)}`} key={id}>
+      <header className="bgp-solutions-head">
+        <h2><span>{highlight}</span> {tail}</h2>
+        <div className="bgp-group-actions">
+          <button className="lim-text-button" onClick={() => onGuide(`Show me more ways to ${highlight.toLowerCase()} ${tail}`)}>Explore more <Icon file="ddfa2.svg" /></button>
+          {products.length > 1 && <button className="bgp-secondary" aria-haspopup="dialog" onClick={() => compare.current.showModal()}>Compare</button>}
+        </div>
+      </header>
+      <ul className={`bgp-products bgp-products--${products.length}`}>
+        {products.map((product, index) => <ProductCard key={product[0]} product={product} index={index}
+          started={startedIds.includes(product[0])} active={panel === product[0]} onSelect={setPanel} />)}
+      </ul>
+      {products.length > 1 && <CompareDialog dialogRef={compare} challenge={challenge} products={products} onSelect={setPanel} />}
+    </section>
+
     <section className="bgp-closing">
       <h2>Want to explore more solutions for your business?</h2>
       <button className="bgp-secondary" onClick={() => onGuide('Show me more tools for my restaurant')}><Icon file="ea8ee.png" /> Ask Guide</button>
     </section>
-    <span ref={end} className="bgp-end" aria-hidden="true" />
-    <div className={`bgp-fade${atEnd ? ' bgp-fade--hidden' : ''}`} aria-hidden="true" />
+    {panel && <ProductPanel id={panel} lookupProduct={lookupProduct} started={startedIds.includes(panel)}
+      onClose={() => setPanel(null)} onFullPage={key => onOpenProduct(key, 'plan')} />}
   </div>
 }
 
-export default function BusinessGrowthPlan({ onExit, onOpenProduct, onGuide }) {
+export default function BusinessGrowthPlan({ onExit, onOpenProduct, onGuide, lookupProduct, startedIds = [] }) {
   const [step, setStep] = useState('challenges')
   const [selected, setSelected] = useState([])
   const [editing, setEditing] = useState(null)
+  const [panel, setPanel] = useState(null)
+  const [active, setActive] = useState(null)
   const title = useRef(null)
   const chosen = selected.map(id => challenges.find(challenge => challenge[0] === id))
 
@@ -262,10 +309,12 @@ export default function BusinessGrowthPlan({ onExit, onOpenProduct, onGuide }) {
   function proceed() {
     const unchanged = editing && editing.join() === selected.join()
     setEditing(null)
+    setPanel(null)
+    if (!unchanged) setActive(selected[0])
     setStep(unchanged ? 'recommendations' : 'building')
   }
 
-  function edit() { setEditing(selected); setStep('challenges') }
+  function edit() { setEditing(selected); setPanel(null); setStep('challenges') }
 
   function goBack() {
     if (step === 'challenges' && editing) { setEditing(null); setStep('recommendations') }
@@ -281,10 +330,11 @@ export default function BusinessGrowthPlan({ onExit, onOpenProduct, onGuide }) {
       </nav>
       <h1 id="lim-page-title" tabIndex={-1} ref={title}>Business Growth Plan</h1>
     </header>
-    <div className="bgp-content">
+    <div className={`bgp-content${step === 'recommendations' && panel ? ' bgp-content--split' : ''}`}>
       {step === 'challenges' && <ChallengePicker selected={selected} onToggle={toggle} onProceed={proceed} />}
       {step === 'building' && <PlanBuilder chosen={chosen} onDone={() => setStep('recommendations')} />}
-      {step === 'recommendations' && <GrowthPlanResults key={selected.join()} chosen={chosen} onEdit={edit} onOpenProduct={onOpenProduct} onGuide={onGuide} />}
+      {step === 'recommendations' && <GrowthPlanResults chosen={chosen} onEdit={edit} onOpenProduct={onOpenProduct} onGuide={onGuide} lookupProduct={lookupProduct} startedIds={startedIds}
+        panel={panel} setPanel={setPanel} active={active} setActive={setActive} />}
     </div>
   </>
 }

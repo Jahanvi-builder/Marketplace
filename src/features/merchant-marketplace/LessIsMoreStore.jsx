@@ -43,7 +43,7 @@ function StoreHero({ onExplore, onOpenProduct }) {
   </section>
 }
 
-export default function LessIsMoreStore({ onOpenProduct, onGuide }) {
+export default function LessIsMoreStore({ onOpenProduct, onGuide, lookupProduct, startedIds = [] }) {
   const [planning, setPlanning] = useState(false)
 
   useEffect(() => {
@@ -52,7 +52,7 @@ export default function LessIsMoreStore({ onOpenProduct, onGuide }) {
 
   return <div className="lim-store">
     {planning
-      ? <BusinessGrowthPlan onExit={() => setPlanning(false)} onOpenProduct={onOpenProduct} onGuide={onGuide} />
+      ? <BusinessGrowthPlan onExit={() => setPlanning(false)} onOpenProduct={onOpenProduct} onGuide={onGuide} lookupProduct={lookupProduct} startedIds={startedIds} />
       : <>
         <header className="lim-header"><h1>Pine Store</h1></header>
         <div className="lim-entry"><StoreHero onExplore={() => setPlanning(true)} onOpenProduct={onOpenProduct} /></div>
