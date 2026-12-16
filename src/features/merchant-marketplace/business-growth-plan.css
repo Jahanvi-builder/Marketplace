@@ -264,3 +264,19 @@ body:has(.bgp-panel-side) .store-layout-fab{opacity:0;pointer-events:none}
 .bgp-challenge[aria-selected=true] .bgp-challenge-num{color:#53a600}
 .bgp-challenge[aria-selected=true] .bgp-challenge-icon{background:#eaf6d6}
 .bgp-challenge[aria-selected=true] .bgp-challenge-meta{color:#686b57}
+/* Hero tools row + segmented ring */
+.bgp-hero-tools{display:flex;align-items:center;gap:12px}
+.bgp-hero-tools .bgp-edit{align-self:center}
+.bgp-ring{display:flex;align-items:center;gap:8px;width:auto;height:40px;padding:0 12px 0 4px;border-radius:999px;background:#ffffffcc}
+.bgp-ring svg{position:static;width:32px;height:32px;flex:none}
+.bgp-ring circle{fill:none;stroke-width:6;stroke:#dfe5d3;stroke-linecap:round;transition:stroke .4s ease}
+.bgp-ring circle.is-done{stroke:#53a600}
+.bgp-ring span{display:flex;align-items:baseline;gap:4px}
+.bgp-ring strong{font-size:14px}
+.bgp-ring small{margin:0;font-size:12px;text-transform:none;letter-spacing:0;color:#686b57}
+.bgp-challenges{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:700px){
+  .bgp-hero-top{flex-wrap:wrap}
+  .bgp-hero-tools{width:100%;justify-content:space-between}
+}
+.bgp-ring circle{stroke-linecap:butt}

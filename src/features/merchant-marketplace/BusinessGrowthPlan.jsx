@@ -265,11 +265,11 @@ function ProductPanel({ id, lookupProduct, started, onClose, onFullPage }) {
 }
 
 function ProgressRing({ done, total }) {
-  const r = 22, c = 2 * Math.PI * r
+  const r = 20, c = 2 * Math.PI * r, gap = 6, seg = c / total - gap
   return <div className="bgp-ring" role="img" aria-label={`${done} of ${total} challenges started`}>
-    <svg viewBox="0 0 56 56" aria-hidden="true">
-      <circle cx="28" cy="28" r={r} className="bgp-ring-track" />
-      <circle cx="28" cy="28" r={r} className="bgp-ring-fill" style={{ strokeDasharray: c, strokeDashoffset: c * (1 - done / total) }} />
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      {Array.from({ length: total }, (_, i) => <circle key={i} cx="24" cy="24" r={r} className={i < done ? 'is-done' : ''}
+        style={{ strokeDasharray: `${seg} ${c - seg}`, strokeDashoffset: -(i * (seg + gap)) }} />)}
     </svg>
     <span><strong>{done}/{total}</strong><small>started</small></span>
   </div>
@@ -290,7 +290,10 @@ function GrowthPlanResults({ chosen, onEdit, onOpenProduct, onGuide, lookupProdu
     <section className="bgp-hero" aria-labelledby="bgp-plan-title">
       <div className="bgp-hero-top">
         <h2 id="bgp-plan-title">Your growth plan</h2>
-        <ProgressRing done={done} total={chosen.length} />
+        <div className="bgp-hero-tools">
+          <ProgressRing done={done} total={chosen.length} />
+          <button className="bgp-secondary bgp-edit" onClick={onEdit}>Edit challenges</button>
+        </div>
       </div>
       <div className="bgp-challenge-row">
         <div className="bgp-challenges" role="tablist" aria-label="Your challenges">
@@ -302,7 +305,6 @@ function GrowthPlanResults({ chosen, onEdit, onOpenProduct, onGuide, lookupProdu
             <span className="bgp-challenge-meta">{startedChallenge(cid) && <i className="bgp-dot" aria-label="Started" />}{solutions[cid].length} {solutions[cid].length === 1 ? 'solution' : 'solutions'}</span>
           </button>)}
         </div>
-        <button className="bgp-secondary bgp-edit" onClick={onEdit}>Edit challenges</button>
       </div>
     </section>
 
