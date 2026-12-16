@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ShieldCheck, Store } from 'lucide-react'
+import { Check, ShieldCheck, Store, X } from 'lucide-react'
 import meta from '../../assets/figma/visual-store/096de.png'
 
 import './business-growth-plan.css'
@@ -72,11 +72,12 @@ function ChallengePicker({ selected, onToggle, onProceed }) {
     onToggle(id)
   }
 
-  return <section className="bgp-panel" aria-labelledby="bgp-challenges">
-    <div className="bgp-panel-heading">
+  return <section className="bgp-board" aria-labelledby="bgp-challenges">
+    <div className="bgp-board-glow" aria-hidden="true" />
+    <header className="bgp-board-head">
       <div>
-        <h2 id="bgp-challenges">Select top 3 challenges you are facing in your business</h2>
-        <p>We will suggest you tools to help you solve these challenges</p>
+        <h2 id="bgp-challenges">What’s slowing your <span>restaurant</span> down?</h2>
+        <p>Pick up to 3. We’ll build your growth plan around them.</p>
       </div>
       <div className="bgp-actions">
         <span key={nudge} className={`bgp-count${nudge ? ' bgp-count--nudge' : ''}${full ? ' bgp-count--full' : ''}`} aria-live="polite">
@@ -84,17 +85,20 @@ function ChallengePicker({ selected, onToggle, onProceed }) {
         </span>
         <button className="lim-primary" disabled={!selected.length} onClick={onProceed}>Proceed</button>
       </div>
-    </div>
+    </header>
     <div className={`bgp-choices-wrap${expanded ? '' : ' bgp-choices-wrap--collapsed'}`}>
-      <div className="bgp-choices" id="bgp-choices">
+      <div className="bgp-tiles" id="bgp-choices">
         {challenges.map(([id, label, icon], index) => {
-          const checked = selected.includes(id)
+          const order = selected.indexOf(id)
+          const checked = order >= 0
           const hidden = !expanded && index >= 6
-          return <button key={id} type="button" className="bgp-choice" aria-pressed={checked} inert={hidden || undefined}
+          return <button key={id} type="button" className="bgp-tile" style={{ '--i': index }} aria-pressed={checked} inert={hidden || undefined}
             aria-disabled={!checked && full} onClick={() => choose(id, checked)}>
-            <span className="bgp-choice-check">{checked && <Icon file="7998a.svg" />}</span>
-            <span className="bgp-choice-icon"><Icon file={icon} /></span>
-            <span>{label}</span>
+            <span className="bgp-tile-top">
+              <span className="bgp-tile-icon"><Icon file={icon} /></span>
+              <span className="bgp-tile-mark" aria-hidden="true">{checked && <Check size={13} color="#2f4a10" strokeWidth={2.5} />}</span>
+            </span>
+            <span className="bgp-tile-label">{label}</span>
           </button>
         })}
       </div>
@@ -116,71 +120,48 @@ const merchantProfile = { type: 'Restaurant', area: 'Mehrauli', device: 'Pine La
 
 function PlanBuilder({ chosen, onDone }) {
   const [stage, setStage] = useState(0)
-  const steps = ['context', ...chosen.map(([id]) => id), 'fit']
+  const STEP = 1100
+  const steps = [
+    { id: 'context', icon: <Store size={18} aria-hidden="true" />, label: 'Reading your business', chips: [merchantProfile.type, merchantProfile.area, merchantProfile.device] },
+    ...chosen.map(([id, label, icon]) => ({ id, icon: <Icon file={icon} />, label: `Matching tools for “${label.toLowerCase()}”` })),
+    { id: 'fit', icon: <ShieldCheck size={18} aria-hidden="true" />, label: `Keeping tools that work with your ${merchantProfile.device}` },
+  ]
   const ready = stage > steps.length
-  const toolCount = new Set(chosen.flatMap(([id]) => solutions[id])).size
 
   useEffect(() => {
-    if (reducedMotion()) { const t = setTimeout(onDone, 500); return () => clearTimeout(t) }
-    const timers = steps.map((_, index) => setTimeout(() => setStage(index + 1), 200 + index * 700))
-    timers.push(setTimeout(() => setStage(steps.length + 1), 200 + steps.length * 700))
-    timers.push(setTimeout(onDone, 200 + steps.length * 700 + 800))
+    if (reducedMotion()) { const t = setTimeout(onDone, 600); return () => clearTimeout(t) }
+    const timers = steps.map((_, index) => setTimeout(() => setStage(index + 1), 300 + index * STEP))
+    timers.push(setTimeout(() => setStage(steps.length + 1), 300 + steps.length * STEP))
+    timers.push(setTimeout(onDone, 300 + steps.length * STEP + 1300))
     return () => timers.forEach(clearTimeout)
   }, [])
 
   const state = index => ready || stage > index + 1 ? 'done' : stage === index + 1 ? 'active' : 'waiting'
+  const matched = index => ready || stage > index + 1
 
-  return <section className={`bgp-builder${ready ? ' is-ready' : ''}`} aria-labelledby="bgp-builder-title" aria-busy={!ready}>
+  return <section className={`bgp-builder2${ready ? ' is-ready' : ''}`} aria-labelledby="bgp-builder-title" aria-busy={!ready}>
     <div className="bgp-builder-glow" aria-hidden="true" />
-    <h2 id="bgp-builder-title" aria-live="polite">{ready ? 'Your growth plan is ready' : 'Building your growth plan'}</h2>
-    <ol className="bgp-build-list">
-      <li className={`bgp-build-row bgp-build-row--context is-${state(0)}`}>
-        <span className="bgp-build-icon"><Store size={20} aria-hidden="true" /></span>
-        <span className="bgp-build-label">Reading your business</span>
-        <span className="bgp-build-chips">{[merchantProfile.type, merchantProfile.area, merchantProfile.device].map((chip, i) => <span key={chip} style={{ '--i': i }}>{chip}</span>)}</span>
-        <span className="bgp-build-check"><Icon file="7998a.svg" /></span>
-        <span className="bgp-build-bar" />
-      </li>
-      {chosen.map(([id, label, icon], index) => <li key={id} className={`bgp-build-row is-${state(index + 1)}`}>
-        <span className="bgp-build-icon"><Icon file={icon} /></span>
-        <span className="bgp-build-label">{label}</span>
-        <span className="bgp-build-logos" aria-hidden="true">
-          {productsFor(id).map(([key, , , logo], i) => <span key={key} style={{ '--i': i }}><Logo logo={logo} /></span>)}
-        </span>
-        <span className="bgp-build-check"><Icon file="7998a.svg" /></span>
-        <span className="bgp-build-bar" />
-      </li>)}
-      <li className={`bgp-build-row bgp-build-row--fit is-${state(steps.length - 1)}`}>
-        <span className="bgp-build-icon"><ShieldCheck size={20} aria-hidden="true" /></span>
-        <span className="bgp-build-label">Keeping tools that work with your {merchantProfile.device}</span>
-        <span className="bgp-build-chips"><span style={{ '--i': 0 }}>{toolCount} tools</span></span>
-        <span className="bgp-build-check"><Icon file="7998a.svg" /></span>
-        <span className="bgp-build-bar" />
-      </li>
-    </ol>
-  </section>
-}
-
-export function ChallengeLoop() {
-  const examples = ['kitchen', 'customers', 'orders'].map(id => challenges.find(challenge => challenge[0] === id))
-  const [index, setIndex] = useState(0)
-  useEffect(() => {
-    if (reducedMotion()) return
-    const timer = setInterval(() => setIndex(value => (value + 1) % examples.length), 2800)
-    return () => clearInterval(timer)
-  }, [])
-  const [id, label, icon] = examples[index]
-  const [highlight, tail] = outcomes[id]
-
-  return <div className="lim-loop" aria-hidden="true">
-    <div className="lim-loop-card" key={id}>
-      <span className="lim-loop-challenge"><span><Icon file={icon} /></span>{label}</span>
-      <span className="lim-loop-arrow" />
-      <strong><em>{highlight}</em> {tail}</strong>
-      <span className="lim-loop-logos">{productsFor(id).map(([key, name, , logo], i) => <span key={key} style={{ '--i': i }}><Logo logo={logo} /><small>{name.split(' - ')[0]}</small></span>)}</span>
+    <div className="bgp-builder2-steps">
+      <h2 id="bgp-builder-title" aria-live="polite">{ready ? 'Your growth plan is ready' : 'Building your growth plan'}</h2>
+      <ol className="bgp-timeline">
+        {steps.map((step, index) => <li key={step.id} className={`is-${state(index)}`}>
+          <span className="bgp-timeline-dot">{state(index) === 'done' ? <Icon file="7998a.svg" /> : step.icon}</span>
+          <div>
+            <span className="bgp-timeline-label">{step.label}</span>
+            {step.chips && <span className="bgp-build-chips">{step.chips.map((chip, i) => <span key={chip} style={{ '--i': i }}>{chip}</span>)}</span>}
+          </div>
+        </li>)}
+      </ol>
     </div>
-    <span className="lim-loop-dots">{examples.map((example, i) => <i key={example[0]} className={i === index ? 'is-on' : ''} />)}</span>
-  </div>
+    <div className="bgp-preview" aria-hidden="true">
+      <span className="bgp-preview-label">Your plan</span>
+      {chosen.map(([id, label, icon], index) => <div key={id} className={`bgp-preview-row${matched(index + 1) ? ' is-matched' : ''}`}>
+        <span className="bgp-preview-icon"><Icon file={icon} /></span>
+        <span className="bgp-preview-text"><strong>{outcomes[id][0]}</strong><small>{label}</small></span>
+        <span className="bgp-build-logos">{productsFor(id).map(([key, , , logo], i) => <span key={key} style={{ '--i': i }}><Logo logo={logo} /></span>)}</span>
+      </div>)}
+    </div>
+  </section>
 }
 
 function ProductCard({ product, index, started, active, onSelect }) {
@@ -238,30 +219,43 @@ function ProductPanel({ id, lookupProduct, started, onClose, onFullPage }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
 
-  return <aside className="bgp-panel-side" aria-labelledby="bgp-side-title" key={id}>
-    <header className="bgp-side-head">
-      <Logo logo={logo} />
-      <div><h2 id="bgp-side-title">{name}</h2><p>{details.provider || 'Partner'}</p></div>
-      <button ref={close} className="bgp-close" aria-label="Close panel" onClick={onClose}>×</button>
-    </header>
-    <div className="bgp-side-body">
-      <div className="bgp-side-meta">
-        <strong className="bgp-offer">{offer}</strong>
-        <span className="bgp-rating"><Icon file="60ab7.svg" /> 4.6 (59) · Sample</span>
-        {started && <span className="bgp-started">Requested</span>}
+  return <>
+    <button type="button" className="bgp-side-scrim" aria-label="Close panel" tabIndex={-1} onClick={onClose} />
+    <aside className="bgp-panel-side" aria-labelledby="bgp-side-title" key={id}>
+      <header className="bgp-side-head">
+        <div className="bgp-side-title">
+          <Logo logo={logo} />
+          <h2 id="bgp-side-title">{name}</h2>
+        </div>
+        <button ref={close} className="bgp-ghost-close" aria-label="Close panel" onClick={onClose}><X size={18} aria-hidden="true" /></button>
+      </header>
+      <div className="bgp-side-body">
+        <div className="bgp-side-row">
+          <p>{details.provider || 'Partner'} · Partner solution</p>
+          {started ? <span className="bgp-badge bgp-badge--done">Requested</span> : <span className="bgp-badge">{offer}</span>}
+        </div>
+        <div className="bgp-side-card">
+          <dl>
+            <dt>Provider</dt><dd>{details.provider || 'Partner'}</dd>
+            <dt>Offer</dt><dd>{offer}</dd>
+            <dt>Rating</dt><dd><span className="bgp-rating"><Icon file="60ab7.svg" /> 4.6 (59) · Sample</span></dd>
+          </dl>
+          <p>{summary}</p>
+        </div>
+        {!!benefits.length && <section className="bgp-side-section">
+          <h3>How it helps</h3>
+          <ul className="bgp-side-card bgp-side-benefits">{benefits.map(([title, desc]) => <li key={title}><span><Check size={14} aria-hidden="true" /></span><div><strong>{title}</strong>{desc && <p>{desc}</p>}</div></li>)}</ul>
+        </section>}
+        {!!steps.length && <section className="bgp-side-section">
+          <h3>Getting started ({steps.length})</h3>
+          <ol className="bgp-side-tiles">{steps.map((step, i) => <li key={i} className="bgp-side-card"><span>{i + 1}</span><strong>{Array.isArray(step) ? step[0] : step}</strong></li>)}</ol>
+        </section>}
       </div>
-      <p className="bgp-side-summary">{summary}</p>
-      {!!benefits.length && <section><h3>How it helps</h3>
-        <ul className="bgp-side-benefits">{benefits.map(([title, desc]) => <li key={title}><span><Icon file="7998a.svg" /></span><div><strong>{title}</strong>{desc && <p>{desc}</p>}</div></li>)}</ul>
-      </section>}
-      {!!steps.length && <section><h3>Getting started</h3>
-        <ol className="bgp-side-steps">{steps.map((step, i) => <li key={i}><span>{i + 1}</span>{Array.isArray(step) ? step[0] : step}</li>)}</ol>
-      </section>}
-    </div>
-    <footer className="bgp-side-foot">
-      <button className="lim-primary" onClick={() => onFullPage(id)}>View full details</button>
-    </footer>
-  </aside>
+      <footer className="bgp-side-foot">
+        <button className="lim-primary" onClick={() => onFullPage(id)}>View full details</button>
+      </footer>
+    </aside>
+  </>
 }
 
 function ProgressRing({ done, total }) {
@@ -289,7 +283,7 @@ function GrowthPlanResults({ chosen, onEdit, onOpenProduct, onGuide, lookupProdu
   return <div className="bgp-results">
     <section className="bgp-hero" aria-labelledby="bgp-plan-title">
       <div className="bgp-hero-top">
-        <h2 id="bgp-plan-title">Your growth plan</h2>
+        <h2 id="bgp-plan-title">Your challenges</h2>
         <div className="bgp-hero-tools">
           <ProgressRing done={done} total={chosen.length} />
           <button className="bgp-secondary bgp-edit" onClick={onEdit}>Edit challenges</button>
