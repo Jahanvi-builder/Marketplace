@@ -7,7 +7,7 @@ import './business-growth-plan.css'
 const files = import.meta.glob('../../assets/figma/growth-plan/*', { eager: true, query: '?url', import: 'default' })
 const asset = filename => files[`../../assets/figma/growth-plan/${filename}`]
 
-const challenges = [
+export const challenges = [
   ['customers', 'Attract new customers', 'f0fdd.svg', 'marketing'],
   ['posters', 'Create banners and posters for my business', 'b256e.svg', 'marketing'],
   ['orders', 'Manage online orders', '11f10.svg', 'delivery'],
@@ -42,7 +42,7 @@ const solutions = {
   dispatch: ['urbanpiper', 'limetray', 'petpooja-orders'],
 }
 
-const outcomes = {
+export const outcomes = {
   customers: ['Get more customers', 'through your door'],
   posters: ['Promote your restaurant', 'with eye-catching ads'],
   orders: ['Manage all your food delivery', 'apps in one place'],
@@ -54,11 +54,11 @@ const outcomes = {
   dispatch: ['Keep up with delivery', 'pickups in the rush'],
 }
 
-const productsFor = id => solutions[id].map(key => [key, ...catalog[key]])
+export const productsFor = id => solutions[id].map(key => [key, ...catalog[key]])
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
 
-function Icon({ file }) {
+export function Icon({ file }) {
   return <img src={asset(file)} alt="" />
 }
 
@@ -105,7 +105,7 @@ function ChallengePicker({ selected, onToggle, onProceed }) {
   </section>
 }
 
-function Logo({ logo }) {
+export function Logo({ logo }) {
   return <span className={`bgp-product-logo bgp-logo--${logo.replace('.png', '')}`}>
     {logo === 'meta' ? <img src={meta} alt="" /> : <Icon file={logo} />}
   </span>
@@ -330,9 +330,9 @@ function GrowthPlanResults({ chosen, onEdit, onOpenProduct, onGuide, lookupProdu
   </div>
 }
 
-export default function BusinessGrowthPlan({ onExit, onOpenProduct, onGuide, lookupProduct, startedIds = [] }) {
+export default function BusinessGrowthPlan({ onExit, onOpenProduct, onGuide, lookupProduct, startedIds = [], initialSelected = [] }) {
   const [step, setStep] = useState('challenges')
-  const [selected, setSelected] = useState([])
+  const [selected, setSelected] = useState(initialSelected)
   const [editing, setEditing] = useState(null)
   const [panel, setPanel] = useState(null)
   const [active, setActive] = useState(null)

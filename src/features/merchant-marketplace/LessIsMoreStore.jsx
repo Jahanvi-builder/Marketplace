@@ -3,6 +3,7 @@ import background from '../../assets/figma/store-intro/6d7ac.png'
 import merchant from '../../assets/figma/store-intro/7266a.png'
 import play from '../../assets/figma/growth-plan/4da34.svg'
 import BusinessGrowthPlan, { ChallengeLoop } from './BusinessGrowthPlan'
+import { LandingBoard, LandingSteps, LandingDark } from './LandingOptions'
 import './less-is-more.css'
 
 function StoreHero({ onExplore, onOpenProduct }) {
@@ -33,19 +34,37 @@ function StoreHero({ onExplore, onOpenProduct }) {
   </section>
 }
 
+const landingOptions = [['board', 'Option 1'], ['steps', 'Option 2'], ['dark', 'Option 3'], ['banner', 'Banner']]
+
 export default function LessIsMoreStore({ onOpenProduct, onGuide, lookupProduct, startedIds = [] }) {
   const [planning, setPlanning] = useState(false)
+  const [preselected, setPreselected] = useState([])
+  const [landing, setLanding] = useState(() => {
+    const value = new URLSearchParams(window.location.search).get('landing')
+    return landingOptions.some(([id]) => id === value) ? value : 'board'
+  })
 
   useEffect(() => {
     if (planning) document.getElementById('lim-page-title')?.focus()
   }, [planning])
 
+  const start = (picks = []) => { setPreselected(picks); setPlanning(true) }
+
   return <div className="lim-store">
     {planning
-      ? <BusinessGrowthPlan onExit={() => setPlanning(false)} onOpenProduct={onOpenProduct} onGuide={onGuide} lookupProduct={lookupProduct} startedIds={startedIds} />
+      ? <BusinessGrowthPlan key={preselected.join()} initialSelected={preselected} onExit={() => setPlanning(false)} onOpenProduct={onOpenProduct} onGuide={onGuide} lookupProduct={lookupProduct} startedIds={startedIds} />
       : <>
-        <header className="lim-header"><h1>Pine Store</h1></header>
-        <div className="lim-entry"><StoreHero onExplore={() => setPlanning(true)} onOpenProduct={onOpenProduct} /></div>
+        <header className="lim-header lim-header--options"><h1>Pine Store</h1>
+          <div className="lim-option-switch" role="radiogroup" aria-label="Landing option (prototype)">
+            {landingOptions.map(([id, label]) => <button key={id} role="radio" aria-checked={landing === id} onClick={() => setLanding(id)}>{label}</button>)}
+          </div>
+        </header>
+        <div className="lim-entry" key={landing}>
+          {landing === 'board' && <LandingBoard onStart={start} />}
+          {landing === 'steps' && <LandingSteps onStart={start} />}
+          {landing === 'dark' && <LandingDark onStart={start} />}
+          {landing === 'banner' && <StoreHero onExplore={() => start()} onOpenProduct={onOpenProduct} />}
+        </div>
       </>}
   </div>
 }
