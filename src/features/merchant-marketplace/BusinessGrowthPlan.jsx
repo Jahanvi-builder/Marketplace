@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { ShieldCheck, Store } from 'lucide-react'
 import meta from '../../assets/figma/visual-store/096de.png'
 
 import './business-growth-plan.css'
@@ -110,35 +111,76 @@ function Logo({ logo }) {
   </span>
 }
 
+// Sample account details. In the product these come from the merchant's PineOne account.
+const merchantProfile = { type: 'Restaurant', area: 'Mehrauli', device: 'Pine Labs POS' }
+
 function PlanBuilder({ chosen, onDone }) {
   const [stage, setStage] = useState(0)
-  const ready = stage > chosen.length
+  const steps = ['context', ...chosen.map(([id]) => id), 'fit']
+  const ready = stage > steps.length
+  const toolCount = new Set(chosen.flatMap(([id]) => solutions[id])).size
 
   useEffect(() => {
-    if (reducedMotion()) { const t = setTimeout(onDone, 400); return () => clearTimeout(t) }
-    const timers = chosen.map((_, index) => setTimeout(() => setStage(index + 1), 250 + index * 750))
-    timers.push(setTimeout(() => setStage(chosen.length + 1), 250 + chosen.length * 750))
-    timers.push(setTimeout(onDone, 250 + chosen.length * 750 + 700))
+    if (reducedMotion()) { const t = setTimeout(onDone, 500); return () => clearTimeout(t) }
+    const timers = steps.map((_, index) => setTimeout(() => setStage(index + 1), 200 + index * 700))
+    timers.push(setTimeout(() => setStage(steps.length + 1), 200 + steps.length * 700))
+    timers.push(setTimeout(onDone, 200 + steps.length * 700 + 800))
     return () => timers.forEach(clearTimeout)
   }, [])
 
-  return <section className="bgp-panel bgp-builder" aria-labelledby="bgp-builder-title" aria-busy={!ready}>
+  const state = index => ready || stage > index + 1 ? 'done' : stage === index + 1 ? 'active' : 'waiting'
+
+  return <section className={`bgp-builder${ready ? ' is-ready' : ''}`} aria-labelledby="bgp-builder-title" aria-busy={!ready}>
+    <div className="bgp-builder-glow" aria-hidden="true" />
     <h2 id="bgp-builder-title" aria-live="polite">{ready ? 'Your growth plan is ready' : 'Building your growth plan'}</h2>
     <ol className="bgp-build-list">
-      {chosen.map(([id, label, icon], index) => {
-        const state = stage > index + 1 || ready ? 'done' : stage === index + 1 ? 'active' : 'waiting'
-        return <li key={id} className={`bgp-build-row is-${state}`}>
-          <span className="bgp-build-icon"><Icon file={icon} /></span>
-          <span className="bgp-build-label">{label}</span>
-          <span className="bgp-build-logos" aria-hidden="true">
-            {productsFor(id).map(([key, , , logo], i) => <span key={key} style={{ '--i': i }}><Logo logo={logo} /></span>)}
-          </span>
-          <span className="bgp-build-check" aria-label={state === 'done' ? 'Matched' : undefined}><Icon file="7998a.svg" /></span>
-          <span className="bgp-build-bar" />
-        </li>
-      })}
+      <li className={`bgp-build-row bgp-build-row--context is-${state(0)}`}>
+        <span className="bgp-build-icon"><Store size={20} aria-hidden="true" /></span>
+        <span className="bgp-build-label">Reading your business</span>
+        <span className="bgp-build-chips">{[merchantProfile.type, merchantProfile.area, merchantProfile.device].map((chip, i) => <span key={chip} style={{ '--i': i }}>{chip}</span>)}</span>
+        <span className="bgp-build-check"><Icon file="7998a.svg" /></span>
+        <span className="bgp-build-bar" />
+      </li>
+      {chosen.map(([id, label, icon], index) => <li key={id} className={`bgp-build-row is-${state(index + 1)}`}>
+        <span className="bgp-build-icon"><Icon file={icon} /></span>
+        <span className="bgp-build-label">{label}</span>
+        <span className="bgp-build-logos" aria-hidden="true">
+          {productsFor(id).map(([key, , , logo], i) => <span key={key} style={{ '--i': i }}><Logo logo={logo} /></span>)}
+        </span>
+        <span className="bgp-build-check"><Icon file="7998a.svg" /></span>
+        <span className="bgp-build-bar" />
+      </li>)}
+      <li className={`bgp-build-row bgp-build-row--fit is-${state(steps.length - 1)}`}>
+        <span className="bgp-build-icon"><ShieldCheck size={20} aria-hidden="true" /></span>
+        <span className="bgp-build-label">Keeping tools that work with your {merchantProfile.device}</span>
+        <span className="bgp-build-chips"><span style={{ '--i': 0 }}>{toolCount} tools</span></span>
+        <span className="bgp-build-check"><Icon file="7998a.svg" /></span>
+        <span className="bgp-build-bar" />
+      </li>
     </ol>
   </section>
+}
+
+export function ChallengeLoop() {
+  const examples = ['kitchen', 'customers', 'orders'].map(id => challenges.find(challenge => challenge[0] === id))
+  const [index, setIndex] = useState(0)
+  useEffect(() => {
+    if (reducedMotion()) return
+    const timer = setInterval(() => setIndex(value => (value + 1) % examples.length), 2800)
+    return () => clearInterval(timer)
+  }, [])
+  const [id, label, icon] = examples[index]
+  const [highlight, tail] = outcomes[id]
+
+  return <div className="lim-loop" aria-hidden="true">
+    <div className="lim-loop-card" key={id}>
+      <span className="lim-loop-challenge"><span><Icon file={icon} /></span>{label}</span>
+      <span className="lim-loop-arrow" />
+      <strong><em>{highlight}</em> {tail}</strong>
+      <span className="lim-loop-logos">{productsFor(id).map(([key, name, , logo], i) => <span key={key} style={{ '--i': i }}><Logo logo={logo} /><small>{name.split(' - ')[0]}</small></span>)}</span>
+    </div>
+    <span className="lim-loop-dots">{examples.map((example, i) => <i key={example[0]} className={i === index ? 'is-on' : ''} />)}</span>
+  </div>
 }
 
 function ProductCard({ product, index, started, active, onSelect }) {
