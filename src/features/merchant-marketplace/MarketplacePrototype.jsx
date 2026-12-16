@@ -351,7 +351,7 @@ const toggle = product => {
   <LessIsMoreStore
     onOpenProduct={(id, from) => {
       const match = discoverProducts.find(item => item.id === id) || partnerProducts[id]
-      setLessIsMoreOrigin(from === 'plan' ? 'Growth plan' : 'Pine Store')
+      setLessIsMoreOrigin(from === 'plan' ? 'Growth plan' : from === 'compare' ? 'Comparison' : 'Pine Store')
       if (match) open(match)
     }}
     onGuide={text => {

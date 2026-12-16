@@ -18,34 +18,41 @@ const challenges = [
   ['dispatch', 'Keep up with delivery pickups', '11f10.svg', 'delivery'],
 ]
 
-const sections = [
-  {
-    id: 'kitchen', highlight: 'Run your kitchen', tail: 'more efficiently',
-    description: 'Keep orders, ingredients, and staff shifts organised, even during the rush.',
-    products: [
-      ['Petpooja - Restaurant manager', 'Send orders straight to the kitchen and track ingredient stock from your POS.', '0c6f1.png', 'First month Free', 'petpooja-pos'],
-      ['PagarBook', 'Plan shifts, track attendance, and use staff hours to run payroll.', 'e6d42.png', 'Free', 'pagarbook'],
-      ['Restroworks', 'Manage recipes, ingredient stock, and kitchen orders in one system.', 'b7d8f.png', 'Paid', 'restroworks'],
-    ],
-  },
-  {
-    id: 'marketing', highlight: 'Get more customers', tail: 'through your door',
-    description: 'Run ads to reach people nearby and help local diners discover your restaurant.',
-    products: [
-      ['Google Ads for Business', 'Reach people searching for restaurants like yours on Google Search and Maps.', '9c031.png', 'First month Free', 'google-ads'],
-      ['Meta Ads', 'Promote your menu and offers to nearby diners on Instagram and Facebook.', 'meta', 'Free', 'meta-ads'],
-    ],
-  },
-  {
-    id: 'delivery', highlight: 'Manage all your food delivery', tail: 'apps in one place',
-    description: 'Bring Swiggy and Zomato orders into one workflow so your team can keep up during the rush.',
-    products: [
-      ['UrbanPiper', 'Send delivery orders straight into your existing POS.', '9e9fc.png', 'First month Free', 'urbanpiper'],
-      ['Petpooja - Online Order Management', 'Handle Swiggy and Zomato orders from the same POS you use for billing.', '0c6f1.png', 'Free', 'petpooja-orders'],
-      ['LimeTray Merge', 'Bring delivery orders into your POS and update menus from one place.', '64929.png', 'Free', 'limetray'],
-    ],
-  },
-]
+const catalog = {
+  'petpooja-pos': ['Petpooja - Restaurant manager', 'Send orders straight to the kitchen and track ingredient stock from your POS.', '0c6f1.png', 'First month Free'],
+  pagarbook: ['PagarBook', 'Plan shifts, track attendance, and use staff hours to run payroll.', 'e6d42.png', 'Free'],
+  restroworks: ['Restroworks', 'Manage recipes, ingredient stock, and kitchen orders in one system.', 'b7d8f.png', 'Paid'],
+  'google-ads': ['Google Ads for Business', 'Reach people searching for restaurants like yours on Google Search and Maps.', '9c031.png', 'First month Free'],
+  'meta-ads': ['Meta Ads', 'Promote your menu and offers to nearby diners on Instagram and Facebook.', 'meta', 'Free'],
+  urbanpiper: ['UrbanPiper', 'Send delivery orders straight into your existing POS.', '9e9fc.png', 'First month Free'],
+  'petpooja-orders': ['Petpooja - Online Order Management', 'Handle Swiggy and Zomato orders from the same POS you use for billing.', '0c6f1.png', 'Free'],
+  limetray: ['LimeTray Merge', 'Bring delivery orders into your POS and update menus from one place.', '64929.png', 'Free'],
+}
+
+const solutions = {
+  customers: ['google-ads', 'meta-ads'],
+  posters: ['meta-ads', 'google-ads'],
+  orders: ['urbanpiper', 'petpooja-orders', 'limetray'],
+  staff: ['pagarbook'],
+  kitchen: ['petpooja-pos', 'restroworks', 'pagarbook'],
+  waste: ['restroworks', 'petpooja-pos'],
+  bookings: ['google-ads', 'meta-ads'],
+  stock: ['petpooja-pos', 'restroworks'],
+  dispatch: ['urbanpiper', 'limetray', 'petpooja-orders'],
+}
+
+const productsFor = id => solutions[id].map(key => [key, ...catalog[key]])
+const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+function scrollToSection(id, smooth) {
+  const el = document.getElementById(`bgp-section-${id}`)
+  if (!el) return
+  let panel = el.parentElement
+  while (panel && !/(auto|scroll)/.test(getComputedStyle(panel).overflowY)) panel = panel.parentElement
+  if (!panel) return
+  const top = el.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop - 76
+  panel.scrollTo({ top, behavior: smooth && !reducedMotion() ? 'smooth' : 'auto' })
+}
 
 function Icon({ file }) {
   return <img src={asset(file)} alt="" />
@@ -94,133 +101,176 @@ function ChallengePicker({ selected, onToggle, onProceed }) {
   </section>
 }
 
-function GrowthSnapshot({ loading, onBack, onViewPlan }) {
-  const metrics = useRef(null)
-  const [activeCard, setActiveCard] = useState(0)
+function Logo({ logo }) {
+  return <span className={`bgp-product-logo bgp-logo--${logo.replace('.png', '')}`}>
+    {logo === 'meta' ? <img src={meta} alt="" /> : <Icon file={logo} />}
+  </span>
+}
 
-  function showCard(index) {
-    const track = metrics.current
-    track.scrollTo({ left: index ? track.scrollWidth - track.clientWidth : 0 })
-    setActiveCard(index)
-  }
+function PlanBuilder({ chosen, onDone }) {
+  const [stage, setStage] = useState(0)
+  const ready = stage > chosen.length
 
-  return <section className="bgp-panel bgp-snapshot" aria-labelledby="bgp-snapshot-title">
-    <div className="bgp-panel-heading">
-      <div>
-        <h2 id="bgp-snapshot-title">A glimpse of where your business stands and its growth potential</h2>
-        <p>You are one step away from unlocking your business growth</p>
-      </div>
-      <div className="bgp-actions">
-        <button className="bgp-secondary" onClick={onBack}>Back</button>
-        {loading
-          ? <span className="bgp-secondary bgp-loading" role="status"><Icon file="b142f.svg" /> Creating your growth plan</span>
-          : <button className="lim-primary" onClick={onViewPlan}>View my growth plan</button>}
-      </div>
-    </div>
-    <div className="bgp-metrics" ref={metrics} onScroll={event => {
-      const track = event.currentTarget
-      setActiveCard(Number(track.scrollLeft > (track.scrollWidth - track.clientWidth) / 2))
-    }}>
-      <article className="bgp-revenue" aria-label="Yearly sales comparison">
-        <div className="bgp-current"><span>Your yearly sales at present</span><strong>₹24,00,000</strong></div>
-        <div className="bgp-potential"><span>Yearly sales of top restaurants in your city</span><strong>₹72,00,000</strong></div>
-        <div className="bgp-badge">
-          <Icon file="842f9.svg" />
-          <span>Growth potential<strong>300%</strong>of current revenue</span>
-        </div>
-      </article>
-      <article className="bgp-visits" aria-label="Daily customer visits comparison">
-        <div className="bgp-radial">
-          <Icon file="b1cfb.svg" />
-          <div><strong>{loading ? '55%' : '65%'}</strong><small>Increase in daily customer visits</small></div>
-        </div>
-        <div className="bgp-visits-values">
-          <span>Daily customer visits current <strong>123</strong></span>
-          <span>Daily customer visits top restaurants <strong>203</strong></span>
-        </div>
-      </article>
-    </div>
-    <div className="bgp-pagination" aria-label="Growth metrics">
-      {['Yearly sales', 'Daily customer visits'].map((label, index) => <button key={label}
-        aria-label={label} aria-pressed={activeCard === index} onClick={() => showCard(index)} />)}
-    </div>
-    <p className="bgp-sample">Illustrative figures for this prototype.</p>
+  useEffect(() => {
+    if (reducedMotion()) { const t = setTimeout(onDone, 400); return () => clearTimeout(t) }
+    const timers = chosen.map((_, index) => setTimeout(() => setStage(index + 1), 250 + index * 750))
+    timers.push(setTimeout(() => setStage(chosen.length + 1), 250 + chosen.length * 750))
+    timers.push(setTimeout(onDone, 250 + chosen.length * 750 + 700))
+    return () => timers.forEach(clearTimeout)
+  }, [])
+
+  return <section className="bgp-panel bgp-builder" aria-labelledby="bgp-builder-title" aria-busy={!ready}>
+    <h2 id="bgp-builder-title" aria-live="polite">{ready ? 'Your growth plan is ready' : 'Building your growth plan'}</h2>
+    <ol className="bgp-build-list">
+      {chosen.map(([id, label, icon], index) => {
+        const state = stage > index + 1 || ready ? 'done' : stage === index + 1 ? 'active' : 'waiting'
+        return <li key={id} className={`bgp-build-row is-${state}`}>
+          <span className="bgp-build-icon"><Icon file={icon} /></span>
+          <span className="bgp-build-label">{label}</span>
+          <span className="bgp-build-logos" aria-hidden="true">
+            {productsFor(id).map(([key, , , logo], i) => <span key={key} style={{ '--i': i }}><Logo logo={logo} /></span>)}
+          </span>
+          <span className="bgp-build-check" aria-label={state === 'done' ? 'Matched' : undefined}><Icon file="7998a.svg" /></span>
+          <span className="bgp-build-bar" />
+        </li>
+      })}
+    </ol>
   </section>
 }
 
-function ProductAction({ name, destination, onOpenProduct }) {
-  return <button className="bgp-secondary" aria-label={`View details for ${name}`} onClick={() => onOpenProduct(destination, 'plan')}>View details</button>
+function ProductAction({ name, destination, onOpen }) {
+  return <button className="bgp-secondary" aria-label={`View details for ${name}`} onClick={() => onOpen(destination)}>View details</button>
 }
 
-function RecommendationSection({ section, onOpenProduct, onGuide }) {
+function ChallengeSection({ challenge, index, onOpen, onGuide, registerCompare }) {
   const compare = useRef(null)
-  const { id, highlight, tail, description, products } = section
+  const [id, label, icon] = challenge
+  const products = productsFor(id)
 
-  return <section className={`bgp-group bgp-group--${id}`} aria-labelledby={`bgp-${id}`}>
-    <div className="bgp-group-actions">
-      <button className="lim-text-button" aria-haspopup="dialog" onClick={() => compare.current.showModal()}>Compare products</button>
-      <button className="lim-text-button" onClick={() => onGuide(`Show me more ways to ${highlight.toLowerCase()} ${tail}`)}>Explore more <Icon file="ddfa2.svg" /></button>
-    </div>
-    <h2 id={`bgp-${id}`}><span>{highlight}</span> {tail}</h2>
-    <p>{description}</p>
+  return <section id={`bgp-section-${id}`} className="bgp-group" style={{ '--i': index }} aria-labelledby={`bgp-${id}`}>
+    <header className="bgp-group-head">
+      <span className="bgp-group-icon"><Icon file={icon} /></span>
+      <h2 id={`bgp-${id}`}>{label}</h2>
+      <div className="bgp-group-actions">
+        <button className="lim-text-button" onClick={() => onGuide(`Show me more ways to ${label.toLowerCase()}`)}>Explore more <Icon file="ddfa2.svg" /></button>
+        {products.length > 1 && <button className="bgp-secondary" aria-haspopup="dialog" onClick={() => compare.current.showModal()}>Compare</button>}
+      </div>
+    </header>
     <ul className="bgp-products">
-      {products.map(([name, summary, logo, offer, destination]) => <li key={name} className="bgp-product">
-        <span className={`bgp-product-logo bgp-logo--${logo.replace('.png', '')}`}>
-          {logo === 'meta' ? <img src={meta} alt="" /> : <Icon file={logo} />}
-        </span>
+      {products.map(([key, name, summary, logo, offer], i) => <li key={key} className="bgp-product" style={{ '--i': i }}>
+        <Logo logo={logo} />
         <div className="bgp-product-copy">
           <h3>{name}</h3><p>{summary}</p>
           <span className="bgp-rating" aria-label={`Sample rating 4.6 out of 5, 59 reviews. ${offer}`}><Icon file="60ab7.svg" /> 4.6 (59) <span>·</span> {offer}</span>
         </div>
-        <ProductAction name={name} destination={destination} onOpenProduct={onOpenProduct} />
+        <ProductAction name={name} destination={key} onOpen={key => onOpen(key, id, false)} />
       </li>)}
     </ul>
-    <dialog ref={compare} className="lim-walkthrough bgp-compare" aria-labelledby={`bgp-compare-${id}`}>
-      <h2 id={`bgp-compare-${id}`}>Compare products</h2>
+    {products.length > 1 && <dialog ref={el => { compare.current = el; registerCompare(id, el) }} className="lim-walkthrough bgp-compare" aria-labelledby={`bgp-compare-${id}`}>
+      <div className="bgp-compare-head">
+        <span className="bgp-group-icon"><Icon file={icon} /></span>
+        <h2 id={`bgp-compare-${id}`}>{label}</h2>
+      </div>
       <div className="bgp-plans" style={{ '--cols': products.length }}>
         <div className="bgp-plan-labels" aria-hidden="true"><span /><span>What it does</span><span>Rating</span><span>Offer</span></div>
-        {products.map(([name, summary, logo, offer, destination]) => <article key={name} className="bgp-plan">
-          <header>
-            <span className={`bgp-product-logo bgp-logo--${logo.replace('.png', '')}`}>{logo === 'meta' ? <img src={meta} alt="" /> : <Icon file={logo} />}</span>
-            <h3>{name}</h3>
-          </header>
+        {products.map(([key, name, summary, logo, offer]) => <article key={key} className="bgp-plan">
+          <header><Logo logo={logo} /><h3>{name}</h3></header>
           <p><span className="bgp-plan-label">What it does</span>{summary}</p>
           <p><span className="bgp-plan-label">Rating</span><span className="bgp-rating"><Icon file="60ab7.svg" /> 4.6 (59) · Sample</span></p>
           <p><span className="bgp-plan-label">Offer</span><strong className="bgp-offer">{offer}</strong></p>
-          <ProductAction name={name} destination={destination} onOpenProduct={(...args) => { compare.current.close(); onOpenProduct(...args) }} />
+          <ProductAction name={name} destination={key} onOpen={key => { compare.current.close(); onOpen(key, id, true) }} />
         </article>)}
       </div>
       <form method="dialog"><button className="bgp-close" aria-label="Close comparison">×</button></form>
-    </dialog>
+    </dialog>}
   </section>
+}
+
+function GrowthPlanResults({ chosen, onEdit, onOpenProduct, onGuide }) {
+  const root = useRef(null)
+  const end = useRef(null)
+  const dialogs = useRef({})
+  const returnTo = useRef(null)
+  const [active, setActive] = useState(chosen[0]?.[0])
+  const [atEnd, setAtEnd] = useState(false)
+
+  useEffect(() => {
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id.replace('bgp-section-', '')) })
+    }, { rootMargin: '-35% 0px -60% 0px' })
+    chosen.forEach(([id]) => { const el = document.getElementById(`bgp-section-${id}`); if (el) spy.observe(el) })
+    const tail = new IntersectionObserver(([entry]) => setAtEnd(entry.isIntersecting))
+    tail.observe(end.current)
+    const back = new IntersectionObserver(([entry]) => {
+      const target = returnTo.current
+      if (!entry.isIntersecting || !target) return
+      returnTo.current = null
+      scrollToSection(target.section, false)
+      if (target.compare) dialogs.current[target.section]?.showModal()
+    })
+    back.observe(root.current)
+    return () => { spy.disconnect(); tail.disconnect(); back.disconnect() }
+  }, [chosen])
+
+  function jump(id) {
+    setActive(id)
+    scrollToSection(id, true)
+  }
+
+  function open(destination, section, compare) {
+    returnTo.current = { section, compare }
+    onOpenProduct(destination, compare ? 'compare' : 'plan')
+  }
+
+  return <div className="bgp-results" ref={root}>
+    <h2 className="bgp-results-title">Here are our top recommendations</h2>
+    <nav className="bgp-tabs" aria-label="Your challenges">
+      <div className="bgp-tab-list">
+        {chosen.map(([id, label, icon]) => <button key={id} className="bgp-tab" aria-current={active === id ? 'true' : undefined} onClick={() => jump(id)}>
+          <Icon file={icon} /> {label}
+        </button>)}
+      </div>
+      <button className="bgp-secondary bgp-edit" onClick={onEdit}>Edit challenges</button>
+    </nav>
+    {chosen.map((challenge, index) => <ChallengeSection key={challenge[0]} challenge={challenge} index={index}
+      onOpen={open} onGuide={onGuide} registerCompare={(id, el) => { dialogs.current[id] = el }} />)}
+    <section className="bgp-closing">
+      <h2>Want to explore more solutions for your business?</h2>
+      <button className="bgp-secondary" onClick={() => onGuide('Show me more tools for my restaurant')}><Icon file="ea8ee.png" /> Ask Guide</button>
+    </section>
+    <span ref={end} className="bgp-end" aria-hidden="true" />
+    <div className={`bgp-fade${atEnd ? ' bgp-fade--hidden' : ''}`} aria-hidden="true" />
+  </div>
 }
 
 export default function BusinessGrowthPlan({ onExit, onOpenProduct, onGuide }) {
   const [step, setStep] = useState('challenges')
   const [selected, setSelected] = useState([])
-  const [editing, setEditing] = useState(false)
+  const [editing, setEditing] = useState(null)
   const title = useRef(null)
   const chosen = selected.map(id => challenges.find(challenge => challenge[0] === id))
-  const groupOrder = [...new Set(chosen.map(challenge => challenge[3]))]
 
   useEffect(() => {
-    if (step !== 'loading') title.current?.focus()
-  }, [step])
-
-  useEffect(() => {
-    if (step !== 'loading') return
-    const timer = setTimeout(() => setStep('snapshot'), 900)
-    return () => clearTimeout(timer)
+    if (step !== 'building') title.current?.focus({ preventScroll: true })
+    document.querySelector('.main-panel')?.scrollTo(0, 0)
   }, [step])
 
   function toggle(id) {
     setSelected(items => items.includes(id) ? items.filter(item => item !== id) : items.length < 3 ? [...items, id] : items)
   }
 
+  function proceed() {
+    const unchanged = editing && editing.join() === selected.join()
+    setEditing(null)
+    setStep(unchanged ? 'recommendations' : 'building')
+  }
+
+  function edit() { setEditing(selected); setStep('challenges') }
+
   function goBack() {
-    if (step === 'challenges' && editing) { setEditing(false); setStep('recommendations') }
+    if (step === 'challenges' && editing) { setEditing(null); setStep('recommendations') }
     else if (step === 'challenges') onExit()
-    else setStep(step === 'recommendations' ? 'snapshot' : 'challenges')
+    else edit()
   }
 
   return <>
@@ -232,24 +282,9 @@ export default function BusinessGrowthPlan({ onExit, onOpenProduct, onGuide }) {
       <h1 id="lim-page-title" tabIndex={-1} ref={title}>Business Growth Plan</h1>
     </header>
     <div className="bgp-content">
-      {step === 'challenges' && <ChallengePicker selected={selected} onToggle={toggle} onProceed={() => { setStep(editing ? 'recommendations' : 'loading'); setEditing(false) }} />}
-      {(step === 'loading' || step === 'snapshot') && <GrowthSnapshot loading={step === 'loading'} onBack={goBack} onViewPlan={() => setStep('recommendations')} />}
-      {step === 'recommendations' && <div className="bgp-results">
-        <div className="bgp-results-head">
-          <h2>Here are our top recommendations</h2>
-          <div className="bgp-chosen">
-            {chosen.map(([id, label]) => <span key={id} className="bgp-chip">{label}</span>)}
-            <button className="lim-text-button" onClick={() => { setEditing(true); setStep('challenges') }}>Edit challenges</button>
-          </div>
-        </div>
-        {groupOrder.map(id => sections.find(section => section.id === id)).map(section =>
-          <RecommendationSection key={section.id} section={section} onOpenProduct={onOpenProduct} onGuide={onGuide} />
-        )}
-        <section className="bgp-closing">
-          <h2>Want to explore more solutions for your business?</h2>
-          <button className="bgp-secondary" onClick={() => onGuide('Show me more tools for my restaurant')}><Icon file="ea8ee.png" /> Ask Guide</button>
-        </section>
-      </div>}
+      {step === 'challenges' && <ChallengePicker selected={selected} onToggle={toggle} onProceed={proceed} />}
+      {step === 'building' && <PlanBuilder chosen={chosen} onDone={() => setStep('recommendations')} />}
+      {step === 'recommendations' && <GrowthPlanResults key={selected.join()} chosen={chosen} onEdit={edit} onOpenProduct={onOpenProduct} onGuide={onGuide} />}
     </div>
   </>
 }
