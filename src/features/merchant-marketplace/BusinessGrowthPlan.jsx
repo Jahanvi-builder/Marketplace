@@ -96,7 +96,7 @@ function ChallengePicker({ selected, onToggle, onProceed }) {
             aria-disabled={!checked && full} onClick={() => choose(id, checked)}>
             <span className="bgp-tile-top">
               <span className="bgp-tile-icon"><Icon file={icon} /></span>
-              <span className="bgp-tile-mark" aria-hidden="true">{checked && <Check size={13} color="var(--primary)" />}</span>
+              <span className="bgp-tile-mark" aria-hidden="true">{checked && <Check size={12} />}</span>
             </span>
             <span className="bgp-tile-label">{label}</span>
           </button>
@@ -145,7 +145,7 @@ function PlanBuilder({ chosen, onDone }) {
       <h2 id="bgp-builder-title" aria-live="polite">{ready ? 'Your growth plan is ready' : 'Building your growth plan'}</h2>
       <ol className="bgp-timeline">
         {steps.map((step, index) => <li key={step.id} className={`is-${state(index)}`}>
-          <span className="bgp-timeline-dot">{state(index) === 'done' ? <Icon file="7998a.svg" /> : step.icon}</span>
+          <span className="bgp-timeline-dot" aria-hidden="true">{state(index) === 'done' ? <Check size={16} /> : state(index) === 'active' ? <span className="bgp-spinner" /> : step.icon}</span>
           <div>
             <span className="bgp-timeline-label">{step.label}</span>
             {step.chips && <span className="bgp-build-chips">{step.chips.map((chip, i) => <span key={chip} style={{ '--i': i }}>{chip}</span>)}</span>}
@@ -167,12 +167,12 @@ function PlanBuilder({ chosen, onDone }) {
 function ProductCard({ product, index, started, active, onSelect }) {
   const [key, name, summary, logo, offer] = product
   return <li style={{ '--i': index }}>
-    <button className={`bgp-product${active ? ' is-active' : ''}`} onClick={() => onSelect(key)} aria-label={`${name}. ${offer}. Open details`}>
-      <Logo logo={logo} />
+    <button className={`bgp-product bgp-listing${active ? ' is-active' : ''}`} onClick={() => onSelect(key)} aria-label={`${name}. ${offer}. Open details`}>
+      <span className="bgp-listing-art"><Logo logo={logo} /></span>
       <span className="bgp-product-copy">
         <strong>{name}</strong>
         <span>{summary}</span>
-        <span className="bgp-rating"><Icon file="60ab7.svg" /> 4.6 (59) <span>·</span> {offer}</span>
+        <span className="bgp-listing-meta"><span className="bgp-listing-star"><Icon file="60ab7.svg" /></span><span>4.6 (59)</span><i aria-hidden="true" /><span>{offer}</span></span>
       </span>
       {started ? <span className="bgp-started">Requested</span> : <span className="bgp-product-arrow" aria-hidden="true"><Icon file="ddfa2.svg" /></span>}
     </button>
