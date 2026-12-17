@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowRight } from 'lucide-react'
+import { ArrowDown, ArrowRight } from 'reicon-react'
 import { challenges, outcomes, productsFor, Icon, Logo } from './BusinessGrowthPlan'
 import './growth-landing.css'
 

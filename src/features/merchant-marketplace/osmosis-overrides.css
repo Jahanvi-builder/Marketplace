@@ -1,0 +1,64 @@
+/* Osmosis alignment: sizes, surfaces and motion from the Osmosis design system
+   (button.tsx, card.tsx, badge.tsx, tabs line variant, DESIGN.md motion rules).
+   Loaded last so it wins over the earlier Pine Store styles. */
+
+/* Headings: Geist, semibold, tight tracking */
+.lim-store :is(h1,h2,h3){font-family:var(--font-heading);font-weight:600;letter-spacing:-.025em}
+.lim-store .lim-header h1{letter-spacing:-.2px}
+
+/* Buttons: primary 40px (lg), secondary/outline 36px, 10px corners, 14px medium */
+.lim-store .lim-primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;height:40px;padding:0 14px;border:1px solid transparent;border-radius:var(--radius-lg);background:var(--primary);color:var(--primary-foreground);font-size:14px;line-height:20px;font-weight:500;transition:background .15s ease}
+.lim-store .lim-primary:hover{background:var(--primary-hover)}
+.lim-store .lim-primary:disabled,.lim-store .lim-primary[aria-disabled=true]{opacity:.5}
+.lim-store .lim-primary:focus-visible,.lim-store .bgp-secondary:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent)}
+.lim-store .bgp-secondary{display:inline-flex;align-items:center;gap:6px;min-height:36px;height:36px;padding:0 12px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);color:var(--foreground);font-size:14px;line-height:20px;font-weight:500;box-shadow:none;transition:background .15s ease}
+.lim-store .bgp-secondary:hover{background:var(--muted)}
+.lim-store .bgp-secondary img{width:16px;height:16px}
+.lim-store .gl-cta:hover,.lim-store .gl-cta:hover svg{transform:none;box-shadow:none}
+
+/* Badges and counts: 20px pill, 12px medium */
+.lim-store :is(.bgp-badge,.bgp-started){display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:var(--radius-pill);font-size:12px;line-height:16px;font-weight:500}
+.lim-store .bgp-count{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--radius-pill);background:var(--muted);color:var(--foreground);font-size:12px;font-weight:500}
+
+/* Cards: 12px corners, thin outline, no shadow, no lift on hover */
+.lim-store :is(.bgp-tile,.bgp-product,.bgp-side-card,.bgp-preview,.gl-step-art){border-radius:var(--radius-xl);border:1px solid var(--border);box-shadow:none;backdrop-filter:none}
+.lim-store .bgp-tile{background:var(--card)}
+.lim-store :is(.bgp-tile,.bgp-product,.bgp-challenge):hover{transform:none;box-shadow:none}
+.lim-store .bgp-tile:hover:not([aria-disabled=true]){border-color:var(--ring)}
+.lim-store .bgp-tile[aria-pressed=true]{background:var(--secondary);border-color:color-mix(in oklab,var(--primary) 30%,white)}
+.lim-store .bgp-tile-mark{border-color:var(--border)}
+.lim-store .bgp-tile[aria-pressed=true] .bgp-tile-mark{background:var(--card);border-color:color-mix(in oklab,var(--primary) 30%,white)}
+.lim-store :is(.bgp-tile-icon,.bgp-challenge-icon,.bgp-group-icon){border-radius:var(--radius-md);background:var(--muted)}
+.lim-store .bgp-tile[aria-pressed=true] .bgp-tile-icon{background:var(--card)}
+.lim-store .bgp-product:hover,.lim-store .bgp-product.is-active{border-color:var(--ring);background:var(--card)}
+.lim-store .bgp-product.is-active{box-shadow:0 0 0 1px var(--ring)}
+.lim-store .bgp-product-logo{border-radius:var(--radius-md)}
+.lim-store .gl-deck-card{border-radius:var(--radius-2xl);border:1px solid var(--border);box-shadow:var(--shadow-lg)}
+
+/* Challenge tabs: Osmosis line tabs, underline on the selected one */
+.lim-store .bgp-challenges{gap:0;border-bottom:1px solid var(--border)}
+.lim-store .bgp-challenge{min-height:0;padding:12px 4px 14px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--muted-foreground);transition:color .15s ease}
+.lim-store .bgp-challenge::after{content:'';position:absolute;left:4px;right:12px;bottom:-1px;height:2px;border-radius:2px;background:transparent;transition:background .15s ease}
+.lim-store .bgp-challenge:hover{color:var(--foreground);background:none}
+.lim-store .bgp-challenge[aria-selected=true]{background:none;border:0;box-shadow:none;color:var(--foreground)}
+.lim-store .bgp-challenge[aria-selected=true]::after{background:var(--foreground)}
+.lim-store .bgp-challenge[aria-selected=true] .bgp-challenge-num{color:var(--primary)}
+.lim-store .bgp-challenge[aria-selected=true] .bgp-challenge-icon{background:var(--secondary)}
+.lim-store .bgp-challenge-label{font-size:14px;line-height:20px}
+
+/* Side panel and dialogs use the same surfaces */
+.lim-store .bgp-side-foot .lim-primary{width:100%}
+
+/* Motion: no hover lifts anywhere in Pine Store */
+.lim-store :is(button,a):hover{translate:none}
+
+/* Tabs already draw the divider above the solutions */
+.lim-store .bgp-solutions{border-top:0;padding-top:28px}
+/* Selected tile: a soft lime tint, the check carries the state */
+.lim-store .bgp-tile[aria-pressed=true]{background:color-mix(in oklab,var(--secondary) 55%,white)}
+/* Side panel title stays 16px medium, as in Osmosis */
+.lim-store .bgp-side-title h2{font-family:inherit;font-weight:500;letter-spacing:0}
+@media (max-width:700px){
+  .lim-store .bgp-tile{gap:10px;padding:12px;min-height:116px;height:auto}
+  .lim-store .bgp-tile-icon{width:36px;height:36px}
+}

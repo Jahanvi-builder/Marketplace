@@ -6,7 +6,9 @@ import play from '../../assets/figma/growth-plan/4da34.svg'
 import campaign from '../../assets/figma/growth-plan/0243f.svg'
 import meta from '../../assets/figma/visual-store/096de.png'
 import BusinessGrowthPlan from './BusinessGrowthPlan'
+import './osmosis-tokens.css'
 import './less-is-more.css'
+import './osmosis-overrides.css'
 
 function StoreHero({ onExplore, onOpenProduct }) {
   const walkthrough = useRef(null)

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, ShieldCheck, Store, X } from 'lucide-react'
+import { Check, ShieldTick, Store, X } from 'reicon-react'
 import meta from '../../assets/figma/visual-store/096de.png'
 
 import './business-growth-plan.css'
@@ -96,7 +96,7 @@ function ChallengePicker({ selected, onToggle, onProceed }) {
             aria-disabled={!checked && full} onClick={() => choose(id, checked)}>
             <span className="bgp-tile-top">
               <span className="bgp-tile-icon"><Icon file={icon} /></span>
-              <span className="bgp-tile-mark" aria-hidden="true">{checked && <Check size={13} color="#2f4a10" strokeWidth={2.5} />}</span>
+              <span className="bgp-tile-mark" aria-hidden="true">{checked && <Check size={13} color="var(--primary)" />}</span>
             </span>
             <span className="bgp-tile-label">{label}</span>
           </button>
@@ -124,7 +124,7 @@ function PlanBuilder({ chosen, onDone }) {
   const steps = [
     { id: 'context', icon: <Store size={18} aria-hidden="true" />, label: 'Reading your business', chips: [merchantProfile.type, merchantProfile.area, merchantProfile.device] },
     ...chosen.map(([id, label, icon]) => ({ id, icon: <Icon file={icon} />, label: `Matching tools for “${label.toLowerCase()}”` })),
-    { id: 'fit', icon: <ShieldCheck size={18} aria-hidden="true" />, label: `Keeping tools that work with your ${merchantProfile.device}` },
+    { id: 'fit', icon: <ShieldTick size={18} aria-hidden="true" />, label: `Keeping tools that work with your ${merchantProfile.device}` },
   ]
   const ready = stage > steps.length
 
