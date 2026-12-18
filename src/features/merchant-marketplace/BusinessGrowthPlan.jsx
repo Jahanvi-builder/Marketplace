@@ -142,16 +142,15 @@ function PlanBuilder({ chosen, onDone }) {
   return <section className={`bgp-builder2${ready ? ' is-ready' : ''}`} aria-labelledby="bgp-builder-title" aria-busy={!ready}>
     <div className="bgp-builder-glow" aria-hidden="true" />
     <div className="bgp-builder2-steps">
-      <h2 id="bgp-builder-title" aria-live="polite">{ready ? 'Your growth plan is ready' : 'Building your growth plan'}</h2>
-      <ol className="bgp-timeline">
-        {steps.map((step, index) => <li key={step.id} className={`is-${state(index)}`}>
-          <span className="bgp-timeline-dot" aria-hidden="true">{state(index) === 'done' ? <Check size={16} /> : state(index) === 'active' ? <span className="bgp-spinner" /> : step.icon}</span>
-          <div>
-            <span className="bgp-timeline-label">{step.label}</span>
-            {step.chips && <span className="bgp-build-chips">{step.chips.map((chip, i) => <span key={chip} style={{ '--i': i }}>{chip}</span>)}</span>}
-          </div>
-        </li>)}
-      </ol>
+      <h2 id="bgp-builder-title">{ready ? 'Your growth plan is ready' : 'Building your growth plan'}</h2>
+      <p className="bgp-builder-sub">For your {merchantProfile.type.toLowerCase()} in {merchantProfile.area}, around the {chosen.length === 1 ? 'challenge' : `${chosen.length} challenges`} you picked.</p>
+      <div className="bgp-build-progress" role="progressbar" aria-label="Building your plan" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={Math.min(stage, steps.length)}>
+        <span style={{ width: `${ready ? 100 : Math.max(4, (Math.max(stage - 1, 0) + 0.5) / steps.length * 100)}%` }} />
+      </div>
+      <p className="bgp-build-status" aria-live="polite">
+        <span className="bgp-build-status-icon" aria-hidden="true">{ready ? <Check size={16} /> : <span className="bgp-spinner" />}</span>
+        <span key={ready ? 'ready' : stage}>{ready ? 'Plan ready, opening it now' : steps[Math.max(stage - 1, 0)].label}</span>
+      </p>
     </div>
     <div className="bgp-preview" aria-hidden="true">
       <span className="bgp-preview-label">Your plan</span>
