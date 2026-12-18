@@ -89,16 +89,16 @@
 
 .gl-how-cta{display:flex;justify-content:center;padding-top:8px}
 
-@media (max-width:1100px){
+@media (max-width:1279px){
   .gl-hero{padding:44px 36px 72px;gap:24px}
   .gl-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 }
-@media (max-width:900px){
+@media (max-width:1023px){
   .gl-hero{grid-template-columns:minmax(0,1fr);min-height:0;padding:36px 24px 64px}
   .gl-deck{height:320px}
   .gl-steps{grid-template-columns:minmax(0,1fr);gap:28px;max-width:520px;margin-inline:auto;width:100%}
 }
-@media (max-width:700px){
+@media (max-width:767px){
   .gl-hero{padding:28px 18px 60px;border-radius:20px}
   .gl-copy h2{font-size:30px}
   .gl-copy p{font-size:16px}

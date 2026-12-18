@@ -14,12 +14,14 @@ import { GearIcon } from '@phosphor-icons/react/dist/csr/Gear'
 import { SegmentedControl } from '../design-system'
 import MarketplacePrototype from '../features/merchant-marketplace/MarketplacePrototype.jsx'
 import { MarketplaceNavigation, MarketplaceLayoutSwitcher } from '../features/merchant-marketplace/MarketplaceLayouts.jsx'
+import { MobileTopBar, MobileBottomNav } from './MobileShell.jsx'
 import './dashboard.css'
 import '../design-system/primary-actions.css'
 
 const files = import.meta.glob('../assets/figma/*', { eager: true, query: '?url', import: 'default' })
 const image = (name) => files[`../assets/figma/${name}`]
 const nav = [['Home',HouseIcon],['Transactions',ArrowsLeftRightIcon],['Settlements',WalletIcon],['Chargeback',ArrowCounterClockwiseIcon],['UPI',QrCodeIcon],['Reports',ChartBarIcon],['Manage business',BriefcaseIcon],['My products',ShoppingBagIcon],['Support',HeadsetIcon],['Marketplace',StorefrontIcon],['Settings',GearIcon]]
+const navIcons = Object.fromEntries(nav.map(([name, Icon]) => [name, props => <Icon {...props} />]))
 const days = [{label:'Today',value:'today'},{label:'Yesterday',value:'yesterday'}]
 function Img({name,alt='',className=''}) { return <img src={image(name)} alt={alt} className={className} /> }
 function Period() { const [value,setValue]=useState('today'); return <SegmentedControl options={days} value={value} onChange={setValue} label="Period" /> }
@@ -70,7 +72,7 @@ export default function App() {
   const previewStore = ['visual', 'separate', 'less-is-more', 'growth-plan'].includes(previewLayout)
   const [selected, setSelected] = useState('Home')
   const [navCollapsed, setNavCollapsed] = useState(false)
-  const [layout, setLayout] = useState(previewStore ? previewLayout : 'guide')
+  const [layout, setLayout] = useState(previewStore ? previewLayout : 'growth-plan')
   const [showStoreIntro, setShowStoreIntro] = useState(false)
   const [animateStoreNavigation, setAnimateStoreNavigation] = useState(false)
   const [category, setCategory] = useState('all')
@@ -103,16 +105,18 @@ export default function App() {
         selectSection(section)
       }}/>}
     <main className="main-panel">
+      <MobileTopBar />
       {selected === 'Home' ? <Dashboard/> : inStore || selected === 'My products'
         ? <MarketplacePrototype section={selected} onSectionChange={selectSection}
           visual={visualStore} lessIsMore={layout === 'less-is-more' || layout === 'growth-plan'} storeLanding={layout === 'growth-plan' ? 'growth' : 'banner'} separatePages={layout === 'separate'} category={category} onCategoryChange={setCategory} categoryNavigation={categoryNavigation}/>
         : <div className="placeholder"><button onClick={() => selectSection('Home')}>← Back to Home</button><h1>{selected}</h1><p>This section is not yet available in the prototype.</p></div>}
-      {(inStore || selected === 'Home') && <MarketplaceLayoutSwitcher layout={layout} onLayoutChange={nextLayout => {
+      {new URLSearchParams(window.location.search).has('layouts') && (inStore || selected === 'Home') && <MarketplaceLayoutSwitcher layout={layout} onLayoutChange={nextLayout => {
         if (nextLayout === layout) return
         setCategory('all')
         setCategoryNavigation(inStore ? { id: 'all' } : null)
         setLayout(nextLayout)
       }}/>}
+      <MobileBottomNav selected={selected} icons={navIcons} onSelect={section => selectSection(section)} />
     </main>
     {showStoreIntro && <PineStoreIntro onClose={() => setShowStoreIntro(false)} onExplore={() => {
       setShowStoreIntro(false)

@@ -1,0 +1,68 @@
+/* Osmosis phone/tablet shell. Hidden from 1024px (lg), where the sidebar shows. */
+.m-topbar,.m-bottom,.m-bottom-fade{display:none}
+
+@media (max-width:1023px){
+  body .app-shell{display:block;height:100dvh;min-height:0;padding:0;gap:0;background:#fff}
+  .app-shell>.sidebar{display:none}
+  .main-panel{height:100dvh;border-radius:0;background:#fff;padding-bottom:112px}
+
+  .m-topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px;padding:0 12px;background:#fff}
+  .m-business{display:flex;align-items:center;gap:4px;min-width:0;padding:4px 4px 4px 8px;border:0;border-radius:10px;background:none;color:#0c0c09;font:inherit}
+  .m-avatar{display:grid;place-items:center;width:32px;height:32px;margin-right:4px;border-radius:50%;background:#005a59;color:#fff;font-size:14px;font-weight:600;flex:none}
+  .m-business-name{overflow:hidden;font-size:16px;line-height:24px;font-weight:500;text-overflow:ellipsis;white-space:nowrap}
+  .m-topbar-actions{display:flex;align-items:center;gap:8px;flex:none}
+  .m-icon-button{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:none;color:#0c0c09}
+  .m-icon-button:hover{background:#f4f4f0}
+  .m-icon-button--sm{width:36px;height:36px}
+
+  .m-bottom-fade{position:fixed;inset:auto 0 0;z-index:30;display:block;height:135px;pointer-events:none;background:linear-gradient(to top,#fff,rgb(255 255 255 / .8),transparent)}
+  .m-bottom{position:fixed;inset:auto 0 16px;z-index:40;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 16px}
+  .m-bottom-bar{display:flex;align-items:center;flex:1;min-width:0;max-width:332px;height:64px;padding:0 5px;border-radius:999px;background:#fff;box-shadow:0 6px 24px rgb(15 23 42 / .08)}
+  .m-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;min-width:0;height:54px;border:0;border-radius:999px;background:none;color:#0c0c09;font:inherit;font-size:12px;line-height:16px;transition:background-color .15s ease}
+  .m-tab:hover{background:#f4f4f0}
+  .m-tab.is-active{background:#e6f6c8;font-weight:500}
+  .m-tab svg{width:24px;height:24px;flex:none}
+  .m-tab span,.m-guide-orb span{max-height:16px;margin-top:2px;overflow:hidden;white-space:nowrap;transition:max-height .3s ease-out,opacity .3s ease-out,margin .3s ease-out}
+  .m-bottom.is-compact .m-tab span,.m-bottom.is-compact .m-guide-orb span{max-height:0;margin-top:0;opacity:0}
+  .m-guide-orb{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;width:64px;height:64px;border:0;border-radius:50%;background:radial-gradient(circle at 30% 75%,#8fe000 0%,transparent 45%),radial-gradient(circle at 75% 25%,#e8fbc9 0%,transparent 50%),radial-gradient(circle at 50% 50%,#a2ee12 0%,#b8f24c 45%,#d9f8a6 80%,#e8fbc9 100%);box-shadow:0 6px 24px rgb(15 23 42 / .08);color:#0c0c09;font:inherit;font-size:12px;line-height:16px}
+  .m-guide-orb:active{transform:scale(.95)}
+  .m-guide-orb img{width:24px;height:24px}
+
+  .m-sheet-scrim{position:fixed;inset:0;z-index:50;border:0;background:rgb(0 0 0 / .3);animation:m-fade .15s ease both}
+  .m-sheet{position:fixed;inset:auto 0 0;z-index:51;display:flex;flex-direction:column;gap:16px;max-height:80dvh;padding:12px 16px 32px;border-radius:24px 24px 0 0;background:#fff;color:#0c0c09;box-shadow:0 20px 25px -5px rgb(29 29 22 / .1);animation:m-rise .2s ease both}
+  .m-sheet-handle{width:40px;height:4px;margin:0 auto;border-radius:999px;background:rgb(124 124 103 / .3)}
+  .m-sheet-head{display:flex;align-items:center;justify-content:space-between}
+  .m-sheet-head h2{margin:0;font-size:18px;line-height:28px;font-weight:500}
+  .m-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow-y:auto}
+  .m-more-tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px;border:0;border-radius:16px;background:none;color:#0c0c09;font:inherit;font-size:12px;line-height:16px;text-align:center}
+  .m-more-tile:hover{background:#f4f4f0}
+  .m-more-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#f4f4f0}
+  .m-logout{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border:0;border-radius:12px;background:none;color:#0c0c09;font:inherit;font-size:14px}
+  .m-logout:hover{background:#f4f4f0}
+
+  /* Pages below a main tab (growth plan, product pages) use their own back
+     header and bottom action bar, so the business bar and bottom bar step away. */
+  .main-panel:has(.bgp-header,.device-detail,.m-subpage) .m-topbar,
+  .app-shell:has(.bgp-header,.device-detail,.m-subpage) :is(.m-bottom,.m-bottom-fade){display:none}
+  .main-panel:has(.bgp-header,.device-detail,.m-subpage){padding-bottom:0}
+}
+@keyframes m-fade{from{opacity:0}}
+@keyframes m-rise{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.m-sheet,.m-sheet-scrim{animation:none}}
+
+/* Product pages below 1024px: Osmosis subpage header (back + title + Ask
+   Guide on one 56px row) and a fixed bottom action bar. */
+@media (max-width:1023px){
+  .device-detail .device-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;min-height:56px;padding:8px 8px 8px 4px;background:#fff;border-bottom:1px solid #f4f4f0}
+  .device-detail .device-header>div{display:flex;align-items:center;gap:4px;min-width:0;flex:1}
+  .device-detail .device-breadcrumb{display:contents}
+  .device-detail .device-breadcrumb>:not(:first-child){display:none}
+  .device-detail .device-breadcrumb>button:first-child{display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
+  .device-detail .device-header h1{overflow:hidden;margin:0;font-size:18px;line-height:28px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+  .device-detail .device-header-meta{display:none}
+  .device-detail .device-ask{flex:none;height:32px;padding:0 8px;font-size:0;gap:0}
+  .device-detail .device-ask img{width:20px;height:20px;filter:grayscale(1)}
+  .device-detail{padding-bottom:88px}
+  .device-detail .device-hero-actions{position:fixed;inset:auto 0 0;z-index:30;display:flex;gap:8px;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e8e8e3}
+  .device-detail .device-hero-actions>button{flex:1;min-height:40px;border:0;border-radius:10px;background:var(--primary);color:var(--primary-foreground);font:inherit;font-size:14px;font-weight:500}
+}

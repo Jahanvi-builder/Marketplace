@@ -3,7 +3,7 @@
 @import '@fontsource/geist/500.css';
 @import '@fontsource/geist/600.css';
 
-.lim-store{
+.lim-store,.device-detail{
   --primary:#005a59;            /* Pine Labs teal */
   --primary-hover:#004847;
   --primary-foreground:#fcfcfa;

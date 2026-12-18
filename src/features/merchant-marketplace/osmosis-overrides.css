@@ -58,7 +58,7 @@
 .lim-store .bgp-tile[aria-pressed=true]{background:color-mix(in oklab,var(--secondary) 55%,white)}
 /* Side panel title stays 16px medium, as in Osmosis */
 .lim-store .bgp-side-title h2{font-family:inherit;font-weight:500;letter-spacing:0}
-@media (max-width:700px){
+@media (max-width:767px){
   .lim-store .bgp-tile{gap:10px;padding:12px;min-height:116px;height:auto}
   .lim-store .bgp-tile-icon{width:36px;height:36px}
 }
@@ -88,8 +88,8 @@
 .lim-store .bgp-listing .bgp-product-arrow img{width:18px;height:18px}
 .lim-store .bgp-listing .bgp-started{position:absolute;right:12px;top:12px;background:var(--secondary);color:var(--secondary-foreground)}
 .lim-store .bgp-content--split .bgp-products{grid-template-columns:minmax(0,1fr)}
-@media (max-width:900px){.lim-store .bgp-products{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:700px){
+@media (max-width:767px){.lim-store .bgp-products{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:767px){
   .lim-store .bgp-product.bgp-listing{gap:12px;min-height:0;padding:10px}
   .lim-store .bgp-listing-art{width:72px;height:72px}
   .lim-store .bgp-listing-art .bgp-product-logo,.lim-store .bgp-listing-art .bgp-product-logo img{width:44px;height:44px}
@@ -133,3 +133,44 @@
 .lim-store .bgp-tile[aria-pressed=true] .bgp-tile-icon{background:var(--secondary)}
 .lim-store .bgp-listing-meta{flex-wrap:wrap;row-gap:2px}
 .lim-store .bgp-listing-meta>span{white-space:nowrap}
+
+/* ---- Responsive (Osmosis breakpoints: 640 / 768 / 1024 / 1280) ---------- */
+@media (max-width:1023px){
+  /* Main tab title row */
+  .lim-store .lim-header:not(.bgp-header){min-height:0;padding:4px 16px 12px;border-bottom:0}
+  .lim-store .lim-header:not(.bgp-header) h1{font-size:20px;line-height:28px}
+  .lim-store .lim-entry{padding:0 16px 24px}
+  /* Growth plan pages: Osmosis subpage header, back + title on one 56px row */
+  .lim-store .lim-header.bgp-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:4px;min-height:56px;padding:8px 16px 8px 4px;background:var(--card);border-bottom:1px solid var(--border)}
+  .lim-store .bgp-header nav{display:contents}
+  .lim-store .bgp-header nav>:not(:first-child){display:none}
+  .lim-store .bgp-header nav>.bgp-back:first-child{width:40px;height:40px;border-radius:50%}
+  .lim-store .bgp-header h1{overflow:hidden;margin:0;font-size:18px;line-height:28px;text-overflow:ellipsis;white-space:nowrap}
+  .lim-store .bgp-content{padding:16px 16px 24px}
+  .lim-store .gl-hero{border-radius:var(--radius-xl)}
+}
+@media (max-width:767px){
+  /* Picker: Proceed moves to a fixed bottom action bar */
+  .lim-store .bgp-board{padding:20px 16px 24px;margin-bottom:72px}
+  .lim-store .bgp-board .bgp-actions{position:fixed;inset:auto 0 0;z-index:30;display:flex;align-items:center;gap:12px;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--border)}
+  .lim-store .bgp-board .bgp-actions .lim-primary{flex:1}
+  /* Builder: keep a compact plan preview under the steps */
+  .lim-store .bgp-builder2{gap:20px;padding:20px 16px}
+  .lim-store .bgp-preview{display:grid;gap:8px;padding:12px}
+  .lim-store .bgp-preview-row{grid-template-columns:32px minmax(0,1fr) auto;gap:10px;padding:8px}
+  .lim-store .bgp-preview-icon{width:32px;height:32px}
+  .lim-store .bgp-preview-icon img{width:16px;height:16px}
+  .lim-store .bgp-preview-text small{display:none}
+  /* Plan page */
+  .lim-store .bgp-hero-top{flex-wrap:wrap;gap:12px}
+  .lim-store .bgp-challenges{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:16px;margin:0 -16px;padding:0 16px}
+  .lim-store .bgp-challenge{flex:0 0 min(240px,72%);scroll-snap-align:start}
+  .lim-store .bgp-challenges::-webkit-scrollbar{display:none}
+}
+@media (max-width:639px){
+  /* Dialogs become bottom sheets below sm, as in Osmosis */
+  .lim-store dialog.bgp-compare{width:100%;max-width:100%;max-height:88dvh;margin:auto 0 0;border-radius:24px 24px 0 0}
+  .lim-store .bgp-table-wrap{overflow-x:auto;margin-inline:-16px;padding-inline:16px}
+  .lim-store .bgp-table{min-width:520px}
+  .lim-store .bgp-table th:first-child,.lim-store .bgp-table td:first-child{position:sticky;left:0;z-index:1;background:var(--card)}
+}

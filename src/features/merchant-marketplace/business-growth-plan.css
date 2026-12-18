@@ -46,10 +46,10 @@
 .partner-hero--plain li svg{opacity:.8}
 .partner-hero-logo{display:grid;place-items:center;width:200px;height:200px;margin-right:clamp(24px,8%,96px);border-radius:32px;background:#fff;box-shadow:var(--shadow-xl)}
 .partner-hero-logo img{max-width:140px;max-height:120px;object-fit:contain}
-@media (max-width:1100px){
+@media (max-width:1279px){
   .bgp-panel-heading{flex-wrap:wrap}
 }
-@media (max-width:700px){
+@media (max-width:767px){
   .lim-header.bgp-header,.bgp-content{padding-inline:16px}
   .bgp-panel,.bgp-group{padding:20px}
   .bgp-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -80,7 +80,7 @@
 .bgp-build-row.is-active .bgp-build-bar{width:100%;transition:width .7s ease}
 .bgp-build-row.is-done .bgp-build-bar{width:100%;opacity:0;transition:opacity .3s ease}
 
-@media (max-width:700px){
+@media (max-width:767px){
   .bgp-closing{align-items:flex-start;flex-direction:column}
   .bgp-build-row{grid-template-columns:40px minmax(0,1fr) 24px}
   .bgp-build-logos{display:none}
@@ -203,16 +203,16 @@
 .bgp-table-actions .bgp-secondary{width:100%}
 .bgp-offer{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--secondary);color:var(--primary);font-size:14px;font-weight:600}
 
-@media (max-width:1180px){
+@media (max-width:1279px){
   .bgp-content--split{padding-right:28px}
   .bgp-panel-side{left:auto;width:min(420px,calc(100% - 24px));border-radius:12px;box-shadow:var(--shadow-xl)}
 }
-@media (max-width:900px){
+@media (max-width:1023px){
   .bgp-challenge-row{flex-direction:column}
   .bgp-edit{align-self:flex-end}
   .bgp-solutions-head{flex-direction:column;gap:12px}
 }
-@media (max-width:700px){
+@media (max-width:767px){
   .bgp-hero,.bgp-solutions{padding:18px}
   .bgp-hero h2{font-size:20px}
   .bgp-challenges{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none}
@@ -230,7 +230,7 @@ body:has(.bgp-panel-side) .store-layout-fab{opacity:0;pointer-events:none}
 .bgp-challenge-num{grid-column:1;align-self:start}
 .bgp-challenge-icon{grid-column:2;grid-row:1;width:32px;height:32px}
 .bgp-challenge-label{grid-column:1/-1}
-@media (max-width:700px){
+@media (max-width:767px){
   .bgp-challenges{overflow-x:auto;overscroll-behavior-x:contain}
   .bgp-challenge{flex:0 0 62%}
 }
@@ -247,7 +247,7 @@ body:has(.bgp-panel-side) .store-layout-fab{opacity:0;pointer-events:none}
 .bgp-build-chips{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
 .bgp-build-chips>span{padding:3px 10px;border-radius:999px;background:var(--muted);color:var(--primary);font-size:12px;font-weight:500;opacity:0;transform:scale(.7);transition:opacity .25s ease,transform .35s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i) * 120ms + 150ms)}
 .bgp-build-row.is-active .bgp-build-chips>span,.bgp-build-row.is-done .bgp-build-chips>span{opacity:1;transform:none}
-@media (max-width:700px){
+@media (max-width:767px){
   .bgp-builder{padding:20px;margin-top:8px}
   .bgp-build-chips{grid-column:2;justify-content:flex-start}
   .bgp-build-row{grid-template-columns:40px minmax(0,1fr) 24px}
@@ -258,7 +258,7 @@ body:has(.bgp-panel-side) .store-layout-fab{opacity:0;pointer-events:none}
 /* Iteration 2: challenge page type hierarchy */
 .bgp-panel-heading h2{font-size:30px;line-height:34px;letter-spacing:-.025em}
 .bgp-panel-heading p{margin-top:8px;color:var(--muted-foreground);font-size:14px;line-height:22px}
-@media (max-width:700px){.bgp-panel-heading h2{font-size:20px;line-height:28px}}
+@media (max-width:767px){.bgp-panel-heading h2{font-size:20px;line-height:28px}}
 /* Quieter selected challenge card */
 .bgp-challenge[aria-selected=true]{background:#fff;border-color:var(--primary);color:var(--foreground);box-shadow:0 0 0 1px var(--primary),var(--shadow-lg)}
 .bgp-challenge[aria-selected=true] .bgp-challenge-num{color:var(--primary)}
@@ -275,7 +275,7 @@ body:has(.bgp-panel-side) .store-layout-fab{opacity:0;pointer-events:none}
 .bgp-ring strong{font-size:14px}
 .bgp-ring small{margin:0;font-size:12px;text-transform:none;letter-spacing:0;color:var(--muted-foreground)}
 .bgp-challenges{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:700px){
+@media (max-width:767px){
   .bgp-hero-top{flex-wrap:wrap}
   .bgp-hero-tools{width:100%;justify-content:space-between}
 }
@@ -292,7 +292,7 @@ body:has(.bgp-panel-side) .store-layout-fab{opacity:0;pointer-events:none}
 .bgp-product:hover,.bgp-product.is-active{transform:translateY(-1px);box-shadow:var(--shadow-md)}
 .bgp-product.is-active{box-shadow:0 0 0 1px var(--primary)}
 .bgp-closing{padding:28px 0 8px;border:0;border-top:1px solid var(--border);border-radius:0;background:none}
-@media (max-width:700px){.bgp-hero{padding-bottom:24px}.bgp-solutions{padding:24px 0}}
+@media (max-width:767px){.bgp-hero{padding-bottom:24px}.bgp-solutions{padding:24px 0}}
 
 /* Side panel matched to Osmosis agent chat shell */
 .bgp-content--split{padding-right:468px}
@@ -387,12 +387,12 @@ body:has(.bgp-panel-side) .store-layout-fab{opacity:0;pointer-events:none}
 .bgp-preview-row.is-matched .bgp-preview-text strong{opacity:1}
 .bgp-preview-row .bgp-build-logos>span{transition-duration:.35s,.5s;transition-delay:calc(var(--i) * 180ms + 150ms)}
 .bgp-preview-row.is-matched .bgp-build-logos>span{opacity:1;transform:none}
-@media (max-width:900px){
+@media (max-width:1023px){
   .bgp-builder2{grid-template-columns:1fr;padding:24px}
   .bgp-board-head{flex-direction:column;align-items:flex-start}
   .bgp-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (max-width:700px){
+@media (max-width:767px){
   .bgp-board{padding:20px 16px}
   .bgp-tile{min-height:124px;padding:14px}
   .bgp-tile-label{font-size:14px;line-height:20px}

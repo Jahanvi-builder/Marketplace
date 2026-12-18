@@ -30,7 +30,7 @@
   .lim-copy{width:auto;padding:24px 24px 0;margin:0}
   .lim-scene{position:relative;top:auto;left:auto;margin:0 auto;zoom:calc(100cqw / 735px)}
 }
-@media (max-width:900px){
+@media (max-width:1023px){
   .lim-entry{padding-inline:16px}
   .lim-header{padding-inline:16px}
 }
@@ -52,7 +52,7 @@
 @container (max-width:760px){
   .lim-scene{height:650px;top:auto}
 }
-@media (max-width:900px){
+@media (max-width:1023px){
   .lim-hero{min-height:0}
 }
 
