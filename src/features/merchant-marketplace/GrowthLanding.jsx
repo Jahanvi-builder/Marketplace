@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowRight } from 'reicon-react'
+import { ArrowRight } from 'reicon-react'
+import background from '../../assets/figma/store-intro/6d7ac.png'
+import merchant from '../../assets/figma/store-intro/7266a.png'
 import { challenges, outcomes, productsFor, Icon, Logo } from './BusinessGrowthPlan'
 import './growth-landing.css'
 
@@ -46,43 +48,44 @@ function Step({ index, title, text, children }) {
 
 export default function GrowthLanding({ onStart }) {
   const deck = pick(['kitchen', 'customers', 'orders'])
-  const front = useCycle(deck.length)
-  const steps = useRef(null)
+  const front = useCycle(deck.length, 3200)
   const asks = pick(['customers', 'kitchen', 'orders'])
   const fit = productsFor('customers')[0]
+  const end = useRef(null)
+  const [atEnd, setAtEnd] = useState(false)
+
+  useEffect(() => {
+    const node = end.current
+    if (!node || !('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(([entry]) => setAtEnd(entry.isIntersecting))
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
 
   return <div className="gl">
     <section className="gl-hero" aria-labelledby="gl-title">
-      <div className="gl-aurora" aria-hidden="true" />
+      <div className="gl-backdrop" aria-hidden="true"><img src={background} alt="" /></div>
       <div className="gl-copy">
         <h2 id="gl-title">Grow your restaurant, <span>one challenge at a time</span></h2>
         <p>Tell us what’s holding your business back. We help you work through it, step by step.</p>
         <button className="lim-primary gl-cta" onClick={() => onStart()}>Build my growth plan <ArrowRight size={18} aria-hidden="true" /></button>
       </div>
-      <div className="gl-deck" aria-hidden="true">
-        {deck.map(([id, label, icon], i) => {
-          const pos = (i - front + deck.length) % deck.length
-          const [highlight, tail] = outcomes[id]
-          return <div key={id} className="gl-deck-card" data-pos={pos}>
-            <span className="gl-chip"><span><Icon file={icon} /></span>{label}</span>
-            <strong><em>{highlight}</em> {tail}</strong>
-            <span className="gl-deck-tools">{productsFor(id).map(([key, name, , logo]) => <span key={key}><Logo logo={logo} /><small>{name.split(' - ')[0]}</small></span>)}</span>
-          </div>
-        })}
-        <span className="gl-dots">{deck.map((item, i) => <i key={item[0]} className={i === front ? 'is-on' : ''} />)}</span>
+      <div className="gl-scene" aria-hidden="true">
+        <img className="gl-merchant" src={merchant} alt="" />
+        <div className="gl-floats">
+          {deck.map(([id, label, icon], i) => {
+            const [highlight, tail] = outcomes[id]
+            return <div key={id} className={`gl-float${i === front ? ' is-on' : ''}`}>
+              <span className="gl-chip"><span><Icon file={icon} /></span>{label}</span>
+              <strong><em>{highlight}</em> {tail}</strong>
+              <span className="gl-float-tools">{productsFor(id).slice(0, 3).map(([key, , , logo]) => <Logo key={key} logo={logo} />)}</span>
+            </div>
+          })}
+        </div>
       </div>
-      <button className="gl-scroll" onClick={() => {
-        const node = steps.current
-        const panel = node?.closest('.main-panel')
-        if (!panel) return
-        const top = node.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop - 12
-        panel.scrollTo({ top, behavior: reducedMotion() ? 'auto' : 'smooth' })
-      }}>
-        How it works <ArrowDown size={15} aria-hidden="true" />
-      </button>
     </section>
 
-    <section className="gl-how" ref={steps} aria-labelledby="gl-how-title">
+    <section className="gl-how" aria-labelledby="gl-how-title">
       <h2 id="gl-how-title">How it works</h2>
       <ol className="gl-steps">
         <Step index={0} title="Tell us what’s holding you back" text="Pick the challenges your business faces today. No forms, just a few taps.">
@@ -116,9 +119,8 @@ export default function GrowthLanding({ onStart }) {
           </div>
         </Step>
       </ol>
-      <div className="gl-how-cta">
-        <button className="lim-primary gl-cta" onClick={() => onStart()}>Build my growth plan <ArrowRight size={18} aria-hidden="true" /></button>
-      </div>
     </section>
+    <span ref={end} className="gl-end" aria-hidden="true" />
+    <div className={`gl-fold${atEnd ? ' is-hidden' : ''}`} aria-hidden="true" />
   </div>
 }

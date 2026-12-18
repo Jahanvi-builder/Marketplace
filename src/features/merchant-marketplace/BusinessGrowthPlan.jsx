@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, ShieldTick, Store, X } from 'reicon-react'
+import { Check, ChevronDown, ChevronRight, ShieldTick, Store, X } from 'reicon-react'
+import StoreHeader, { merchantProfile } from './StoreHeader'
 import meta from '../../assets/figma/visual-store/096de.png'
 
 import './business-growth-plan.css'
@@ -28,18 +29,20 @@ const catalog = {
   urbanpiper: ['UrbanPiper', 'Send delivery orders straight into your existing POS.', '9e9fc.png', 'First month Free'],
   'petpooja-orders': ['Petpooja - Online Order Management', 'Handle Swiggy and Zomato orders from the same POS you use for billing.', '0c6f1.png', 'Free'],
   limetray: ['LimeTray Merge', 'Bring delivery orders into your POS and update menus from one place.', '64929.png', 'Free'],
+  shipping: ['Shiprocket', 'Coordinate deliveries and keep track of your orders.', '1779f.png', 'Custom pricing'],
+  'campaign-agent': ['Campaign Analyser', 'Understand how your marketing campaigns are performing.', 'campaign-icon.svg', 'Free'],
 }
 
 const solutions = {
-  customers: ['google-ads', 'meta-ads'],
+  customers: ['google-ads', 'meta-ads', 'campaign-agent'],
   posters: ['meta-ads', 'google-ads'],
-  orders: ['urbanpiper', 'petpooja-orders', 'limetray'],
+  orders: ['urbanpiper', 'petpooja-orders', 'limetray', 'shipping'],
   staff: ['pagarbook'],
   kitchen: ['petpooja-pos', 'restroworks', 'pagarbook'],
   waste: ['restroworks', 'petpooja-pos'],
-  bookings: ['google-ads', 'meta-ads'],
+  bookings: ['google-ads', 'meta-ads', 'campaign-agent'],
   stock: ['petpooja-pos', 'restroworks'],
-  dispatch: ['urbanpiper', 'limetray', 'petpooja-orders'],
+  dispatch: ['urbanpiper', 'limetray', 'petpooja-orders', 'shipping'],
 }
 
 export const outcomes = {
@@ -73,18 +76,9 @@ function ChallengePicker({ selected, onToggle, onProceed }) {
   }
 
   return <section className="bgp-board" aria-labelledby="bgp-challenges">
-    <div className="bgp-board-glow" aria-hidden="true" />
     <header className="bgp-board-head">
-      <div>
-        <h2 id="bgp-challenges">What’s slowing your <span>restaurant</span> down?</h2>
-        <p>Pick up to 3. We’ll build your growth plan around them.</p>
-      </div>
-      <div className="bgp-actions">
-        <span key={nudge} className={`bgp-count${nudge ? ' bgp-count--nudge' : ''}${full ? ' bgp-count--full' : ''}`} aria-live="polite">
-          <span className="sr-only">Selected </span>{selected.length}/3
-        </span>
-        <button className="lim-primary" disabled={!selected.length} onClick={onProceed}>Proceed</button>
-      </div>
+      <h2 id="bgp-challenges">What’s slowing your <span>restaurant</span> down?</h2>
+      <p>Pick up to 3 challenges and we’ll help you build a plan to solve them.</p>
     </header>
     <div className={`bgp-choices-wrap${expanded ? '' : ' bgp-choices-wrap--collapsed'}`}>
       <div className="bgp-tiles" id="bgp-choices">
@@ -103,8 +97,14 @@ function ChallengePicker({ selected, onToggle, onProceed }) {
         })}
       </div>
       <button className="bgp-reveal" aria-expanded={expanded} aria-controls="bgp-choices" onClick={() => setExpanded(value => !value)}>
-        {expanded ? 'View less' : `View all ${challenges.length}`} <Icon file="39b4a.svg" />
+        {expanded ? 'View less' : 'View all'} <ChevronDown size={16} aria-hidden="true" />
       </button>
+    </div>
+    <div className="bgp-actions">
+      <span key={nudge} className={`bgp-count${nudge ? ' bgp-count--nudge' : ''}${selected.length ? ' bgp-count--on' : ''}`} aria-live="polite">
+        Selected {selected.length}/3
+      </span>
+      <button className="lim-primary" disabled={!selected.length} onClick={onProceed}>Proceed</button>
     </div>
   </section>
 }
@@ -115,8 +115,6 @@ export function Logo({ logo }) {
   </span>
 }
 
-// Sample account details. In the product these come from the merchant's PineOne account.
-const merchantProfile = { type: 'Restaurant', area: 'Mehrauli', device: 'Pine Labs POS' }
 
 function PlanBuilder({ chosen, onDone }) {
   const [stage, setStage] = useState(0)
@@ -173,7 +171,7 @@ function ProductCard({ product, index, started, active, onSelect }) {
         <span>{summary}</span>
         <span className="bgp-listing-meta"><span className="bgp-listing-star"><Icon file="60ab7.svg" /></span><span>4.6 (59)</span><i aria-hidden="true" /><span>{offer}</span></span>
       </span>
-      {started ? <span className="bgp-started">Requested</span> : <span className="bgp-product-arrow" aria-hidden="true"><Icon file="ddfa2.svg" /></span>}
+      {started ? <span className="bgp-started">Requested</span> : <span className="bgp-product-arrow" aria-hidden="true"><ChevronRight size={18} /></span>}
     </button>
   </li>
 }
@@ -282,7 +280,10 @@ function GrowthPlanResults({ chosen, onEdit, onOpenProduct, onGuide, lookupProdu
   return <div className="bgp-results">
     <section className="bgp-hero" aria-labelledby="bgp-plan-title">
       <div className="bgp-hero-top">
-        <h2 id="bgp-plan-title">Your challenges</h2>
+        <div className="bgp-hero-title">
+          <h2 id="bgp-plan-title">Your challenges</h2>
+          <p>Pick one to see the solutions for it.</p>
+        </div>
         <div className="bgp-hero-tools">
           <ProgressRing done={done} total={chosen.length} />
           <button className="bgp-secondary bgp-edit" onClick={onEdit}>Edit challenges</button>
@@ -303,7 +304,10 @@ function GrowthPlanResults({ chosen, onEdit, onOpenProduct, onGuide, lookupProdu
 
     <section id="bgp-solutions" role="tabpanel" aria-labelledby={`bgp-tab-${id}`} className={`bgp-solutions bgp-tone-${chosen.indexOf(challenge)}`} key={id}>
       <header className="bgp-solutions-head">
-        <h2><span>{highlight}</span> {tail}</h2>
+        <div>
+          <span className="bgp-solutions-eyebrow">{products.length} {products.length === 1 ? 'solution' : 'solutions'} for this challenge</span>
+          <h2><span>{highlight}</span> {tail}</h2>
+        </div>
         <div className="bgp-group-actions">
           <button className="lim-text-button" onClick={() => onGuide(`Show me more ways to ${highlight.toLowerCase()} ${tail}`)}>Explore more <Icon file="ddfa2.svg" /></button>
           {products.length > 1 && <button className="bgp-secondary" aria-haspopup="dialog" onClick={() => compare.current.showModal()}>Compare</button>}
@@ -360,13 +364,8 @@ export default function BusinessGrowthPlan({ onExit, onOpenProduct, onGuide, loo
   }
 
   return <>
-    <header className="lim-header bgp-header">
-      <nav aria-label="Breadcrumb">
-        <button className="bgp-back" aria-label="Go back" onClick={goBack}><Icon file="431f8.svg" /></button>
-        <button className="bgp-back" onClick={onExit}>Pine Store</button><span aria-hidden="true">/</span><span aria-current="page">Business Growth Plan</span>
-      </nav>
-      <h1 id="lim-page-title" tabIndex={-1} ref={title}>Business Growth Plan</h1>
-    </header>
+    <StoreHeader sub title="Business Growth Plan" titleRef={title} onBack={goBack} onGuide={onGuide}
+      crumbs={[['Pine Store', onExit], ['Business Growth Plan']]} />
     <div className={`bgp-content${step === 'recommendations' && panel ? ' bgp-content--split' : ''}`}>
       {step === 'challenges' && <ChallengePicker selected={selected} onToggle={toggle} onProceed={proceed} />}
       {step === 'building' && <PlanBuilder chosen={chosen} onDone={() => setStep('recommendations')} />}

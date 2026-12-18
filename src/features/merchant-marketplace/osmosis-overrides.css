@@ -196,3 +196,102 @@
   .lim-store .bgp-builder2-steps h2{font-size:24px;line-height:32px}
 }
 @media (prefers-reduced-motion:reduce){.lim-store .bgp-build-progress span,.lim-store .bgp-build-status>span:last-child{transition:none;animation:none}}
+
+/* ---------- Agentation round 1 ---------- */
+/* Page header: same pattern as the rest of PineOne */
+.lim-store .ps-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px;border-bottom:1px solid var(--muted);background:var(--card)}
+.lim-store .ps-header-main{display:grid;gap:12px;min-width:0}
+.lim-store .ps-crumbs{display:flex;align-items:center;gap:8px;min-height:24px;color:var(--muted-foreground);font-size:14px;line-height:20px}
+.lim-store .ps-back{display:inline-grid;place-items:center;width:28px;height:28px;margin-left:-6px;padding:0;border:0;border-radius:50%;background:none;color:var(--foreground)}
+.lim-store .ps-back:hover{background:var(--muted)}
+.lim-store .ps-crumb{display:flex;align-items:center;gap:8px;min-width:0}
+.lim-store .ps-crumb button{padding:0;border:0;background:none;color:inherit;font:inherit}
+.lim-store .ps-crumb button:hover{color:var(--foreground)}
+.lim-store .ps-crumb [aria-current]{color:var(--foreground)}
+.lim-store .ps-header h1{margin:0;overflow:hidden;color:var(--foreground);font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.2px;text-overflow:ellipsis;white-space:nowrap}
+.lim-store .ps-header h1:focus{outline:none}
+.lim-store .ps-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;color:var(--muted-foreground);font-size:14px;line-height:20px}
+.lim-store .ps-meta span{display:flex;align-items:center;gap:6px}
+.lim-store .ps-meta i{width:1px;height:16px;background:var(--border)}
+.lim-store .ps-guide{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--background);color:var(--foreground);font:inherit;font-size:14px;font-weight:500}
+.lim-store .ps-guide:hover{background:var(--muted)}
+.lim-store .ps-guide img{width:20px;height:20px}
+
+/* Full width content, same 20px gutters as the header */
+.lim-store .lim-entry{max-width:none;padding:20px}
+.lim-store .bgp-content{padding:20px 20px 48px}
+.lim-store .bgp-board,.lim-store .bgp-results{max-width:none}
+
+/* Challenge picker: no box, clear order (question, choices, action bar) */
+.lim-store .bgp-content:has(.bgp-board){padding-bottom:0}
+.lim-store .bgp-board{gap:24px;padding:12px 0 0;border:0;border-radius:0;background:none;overflow:visible}
+.lim-store .bgp-board-head{display:grid;gap:8px}
+.lim-store .bgp-board-head h2{font-size:clamp(26px,2.4vw,34px);line-height:1.15}
+.lim-store .bgp-board-head p{margin:0;color:var(--muted-foreground);font-size:16px;line-height:24px}
+.lim-store .bgp-tiles{gap:12px}
+.lim-store .bgp-board .bgp-reveal{gap:6px;padding:0 12px 0 14px}
+.lim-store .bgp-reveal svg{transition:transform .2s ease}
+.lim-store .bgp-reveal[aria-expanded=true] svg{transform:rotate(180deg)}
+.lim-store .bgp-board .bgp-actions{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:0 -20px;padding:12px 20px;border-top:1px solid var(--muted);background:var(--card)}
+.lim-store .bgp-count{height:28px;padding:0 12px;border-radius:var(--radius-pill);background:var(--muted);color:var(--muted-foreground);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.lim-store .bgp-count--on{background:var(--secondary);color:var(--primary)}
+
+/* Plan: challenges sit in their own band, solutions follow below */
+.lim-store .bgp-hero{gap:16px;padding:20px;border-radius:var(--radius-xl);background:var(--muted)}
+.lim-store .bgp-hero-title{display:grid;gap:4px}
+.lim-store .bgp-hero h2{color:var(--foreground);font-size:18px;line-height:28px;font-weight:600;letter-spacing:-.01em;text-transform:none}
+.lim-store .bgp-hero-title p{margin:0;color:var(--muted-foreground);font-size:14px;line-height:20px}
+.lim-store .bgp-ring{background:var(--card)}
+.lim-store .bgp-hero .bgp-edit{background:var(--card)}
+.lim-store .bgp-challenges{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;border:0}
+.lim-store .bgp-challenge{min-height:0;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);color:var(--foreground);transition:border-color .15s ease,background-color .15s ease}
+.lim-store .bgp-challenge:hover{border-color:var(--ring);background:var(--card)}
+.lim-store .bgp-challenge::after{display:none}
+.lim-store .bgp-challenge[aria-selected=true]{border-color:var(--primary);background:var(--card);box-shadow:0 0 0 1px var(--primary)}
+.lim-store .bgp-challenge[aria-selected=true] .bgp-challenge-icon{background:var(--secondary)}
+.lim-store .bgp-challenge-meta{color:var(--muted-foreground)}
+.lim-store .bgp-solutions{gap:20px;padding:32px 0 36px;border-top:0}
+.lim-store .bgp-solutions-head{align-items:flex-end}
+.lim-store .bgp-solutions-head>div:first-child{display:grid;gap:6px}
+.lim-store .bgp-solutions-eyebrow{color:var(--muted-foreground);font-size:14px;line-height:20px;font-weight:500}
+.lim-store .bgp-products{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
+.lim-store .bgp-content--split .bgp-products{grid-template-columns:minmax(0,1fr)}
+.lim-store .bgp-listing .bgp-product-arrow{display:grid;place-items:center;color:var(--muted-foreground)}
+
+/* Touch screens: no hover reveal. The chevron is always there and the row darkens while pressed. */
+@media (hover:none){
+  .lim-store .bgp-product.bgp-listing:hover{background:none}
+  .lim-store .bgp-listing:hover .bgp-listing-art{background:var(--muted)}
+  .lim-store .bgp-product.bgp-listing:active{background:var(--muted)}
+  .lim-store .bgp-listing .bgp-product-arrow{top:50%;opacity:1;transform:translateY(-50%)}
+  .lim-store .bgp-challenge:hover{border-color:var(--border)}
+  .lim-store .bgp-challenge[aria-selected=true]:hover{border-color:var(--primary)}
+}
+
+@media (max-width:1023px){
+  .lim-store .ps-header:not(.ps-header--sub){display:none}
+  .lim-store .ps-header--sub{position:sticky;top:0;z-index:20;align-items:center;gap:4px;min-height:56px;padding:8px 8px 8px 4px;border-bottom:1px solid var(--border)}
+  .lim-store .ps-header--sub .ps-header-main{display:flex;align-items:center;gap:4px;flex:1}
+  .lim-store .ps-header--sub .ps-crumbs{display:contents}
+  .lim-store .ps-header--sub .ps-crumb,.lim-store .ps-header--sub .ps-meta{display:none}
+  .lim-store .ps-header--sub .ps-back{width:40px;height:40px;margin:0}
+  .lim-store .ps-header--sub .ps-back svg{width:20px;height:20px}
+  .lim-store .ps-header--sub h1{flex:1;font-size:18px;line-height:28px}
+  .lim-store .ps-header--sub .ps-guide{width:40px;height:40px;padding:0;justify-content:center;border:0;border-radius:50%;background:none}
+  .lim-store .ps-header--sub .ps-guide img{width:24px;height:24px}
+  .lim-store .ps-header--sub .ps-guide span{display:none}
+  .lim-store .lim-entry{padding:0 16px 24px}
+  .lim-store .bgp-content{padding:16px 16px 40px}
+  .lim-store .bgp-board .bgp-actions{margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .lim-store .bgp-hero{padding:16px;margin-inline:-4px}
+  .lim-store .bgp-challenges{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:16px;margin:0 -16px;padding:2px 16px}
+  .lim-store .bgp-challenge{flex:0 0 min(240px,72%);scroll-snap-align:start}
+  .lim-store .bgp-solutions-head{align-items:flex-start}
+}
+@media (max-width:767px){
+  .lim-store .bgp-board-head h2{font-size:24px}
+  .lim-store .bgp-tile{min-height:132px;gap:8px}
+  .lim-store .bgp-tile-icon{width:32px;height:32px}
+  .lim-store .bgp-choices-wrap--collapsed .bgp-tiles{max-height:calc(132px * 3.45 + 12px * 3)}
+  .lim-store .bgp-solutions{padding-top:24px}
+}
