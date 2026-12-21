@@ -348,26 +348,19 @@ function GrowthPlanResults({ chosen, onEdit, onCompare, onOpenProduct, onGuide, 
   function choose(cid) { setActive(cid); setPanel(null) }
 
   return <div className="bgp-results">
-    <section className="bgp-hero" aria-labelledby="bgp-plan-title">
-      <div className="bgp-hero-top">
-        <div className="bgp-hero-title">
-          <h2 id="bgp-plan-title">Your challenges</h2>
-          <p>Pick one to see the solutions for it.</p>
-        </div>
-        <div className="bgp-hero-tools">
-          <ProgressRing done={done} total={chosen.length} />
-          <button className="bgp-secondary bgp-edit" onClick={onEdit}>Edit challenges</button>
-        </div>
+    <section className="bgp-hero bgp-hero--tabs" aria-labelledby="bgp-plan-title">
+      <h2 id="bgp-plan-title" className="sr-only">Your challenges</h2>
+      <div className="bgp-challenges" role="tablist" aria-label="Your challenges">
+        {chosen.map(([cid, label, cicon], index) => <button key={cid} role="tab" id={`bgp-tab-${cid}`} aria-controls="bgp-solutions"
+          aria-selected={cid === id} className="bgp-challenge" style={{ '--i': index }} onClick={() => choose(cid)}>
+          <span className="bgp-challenge-icon"><Icon file={cicon} /></span>
+          <span className="bgp-challenge-label">{label}</span>
+          {startedChallenge(cid) && <i className="bgp-dot" aria-label="Started" />}
+        </button>)}
       </div>
-      <div className="bgp-challenge-row">
-        <div className="bgp-challenges" role="tablist" aria-label="Your challenges">
-          {chosen.map(([cid, label, cicon], index) => <button key={cid} role="tab" id={`bgp-tab-${cid}`} aria-controls="bgp-solutions"
-            aria-selected={cid === id} className="bgp-challenge" style={{ '--i': index }} onClick={() => choose(cid)}>
-            <span className="bgp-challenge-icon"><Icon file={cicon} /></span>
-            <span className="bgp-challenge-label">{label}</span>
-            <span className="bgp-challenge-meta">{startedChallenge(cid) && <i className="bgp-dot" aria-label="Started" />}{solutions[cid].length} {solutions[cid].length === 1 ? 'solution' : 'solutions'}</span>
-          </button>)}
-        </div>
+      <div className="bgp-hero-tools">
+        <ProgressRing done={done} total={chosen.length} />
+        <button className="bgp-secondary bgp-edit" onClick={onEdit}>Edit challenges</button>
       </div>
     </section>
 

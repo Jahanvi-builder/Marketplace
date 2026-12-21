@@ -559,3 +559,22 @@
 .lim-store .bgp-cmpp-row{padding:16px 0}
 @media (max-width:767px){.lim-store .bgp-cmpp-heads,.lim-store .bgp-cmpp-row{column-gap:12px}.lim-store .bgp-cmpp-row{padding:12px 0}}
 .lim-store .bgp-cmpp .bgp-offer{height:20px;padding:0 8px;border:1px solid var(--border);background:none;color:var(--foreground);font-weight:500}
+
+/* Dec 21: challenges band = one tab bar. Tabs sit on the band's bottom edge, progress and Edit on the right. */
+.lim-store .bgp-hero.bgp-hero--tabs{display:flex;align-items:flex-end;gap:24px;padding:12px 20px 0;border-radius:var(--radius-xl);background:var(--muted)}
+.lim-store .bgp-hero--tabs .bgp-challenges{flex:1;min-width:0;gap:28px;border-bottom:0}
+.lim-store .bgp-hero--tabs .bgp-challenge{min-height:56px;padding:0;gap:10px;font-size:16px}
+.lim-store .bgp-hero--tabs .bgp-challenge-label{font-size:16px;line-height:24px;font-weight:500}
+.lim-store .bgp-hero--tabs .bgp-challenge-icon{width:32px;height:32px}
+.lim-store .bgp-hero--tabs .bgp-challenge-icon img{width:18px;height:18px}
+.lim-store .bgp-hero--tabs .bgp-challenge::after{height:3px;border-radius:3px 3px 0 0;bottom:0}
+.lim-store .bgp-hero--tabs .bgp-dot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--primary)}
+.lim-store .bgp-hero--tabs .bgp-hero-tools{display:flex;align-items:center;gap:8px;flex:none;align-self:center;padding-bottom:0}
+@media (max-width:767px){
+  .lim-store .bgp-hero.bgp-hero--tabs{flex-direction:column-reverse;align-items:stretch;gap:12px;padding:12px 16px 0;margin-inline:0}
+  .lim-store .bgp-hero--tabs .bgp-hero-tools{justify-content:space-between;align-self:stretch}
+  .lim-store .bgp-hero--tabs .bgp-challenges{margin:0 -16px;padding:0 16px;gap:22px}
+  .lim-store .bgp-hero--tabs .bgp-challenge{min-height:52px}
+  .lim-store .bgp-hero--tabs .bgp-challenge-label{font-size:15px}
+  .lim-store .bgp-hero--tabs .bgp-challenge-icon{width:28px;height:28px}
+}
