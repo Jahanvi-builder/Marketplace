@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, ChevronDown, ChevronRight, ShieldTick, Store, X } from 'reicon-react'
+import { Check, ChevronDown, ChevronRight, X } from 'reicon-react'
 import StoreHeader, { merchantProfile } from './StoreHeader'
 import meta from '../../assets/figma/visual-store/096de.png'
 
@@ -121,47 +121,32 @@ export function Logo({ logo }) {
 
 
 function PlanBuilder({ chosen, onDone }) {
+  // A short checklist moment: each picked challenge ticks off, then the plan opens (about 3 seconds).
   const [stage, setStage] = useState(0)
-  const STEP = 1100
-  const steps = [
-    { id: 'context', icon: <Store size={18} aria-hidden="true" />, label: 'Reading your business', chips: [merchantProfile.type, merchantProfile.area, merchantProfile.device] },
-    ...chosen.map(([id, label, icon]) => ({ id, icon: <Icon file={icon} />, label: `Finding ways to ${outcomes[id][0].toLowerCase()}` })),
-    { id: 'fit', icon: <ShieldTick size={18} aria-hidden="true" />, label: `Checking what works with your ${merchantProfile.device}` },
-  ]
-  const ready = stage > steps.length
+  const STEP = 750
+  const ready = stage > chosen.length
 
   useEffect(() => {
     if (reducedMotion()) { const t = setTimeout(onDone, 600); return () => clearTimeout(t) }
-    const timers = steps.map((_, index) => setTimeout(() => setStage(index + 1), 300 + index * STEP))
-    timers.push(setTimeout(() => setStage(steps.length + 1), 300 + steps.length * STEP))
-    timers.push(setTimeout(onDone, 300 + steps.length * STEP + 1300))
+    const timers = chosen.map((_, index) => setTimeout(() => setStage(index + 1), 250 + index * STEP))
+    timers.push(setTimeout(() => setStage(chosen.length + 1), 250 + chosen.length * STEP))
+    timers.push(setTimeout(onDone, 250 + chosen.length * STEP + 900))
     return () => timers.forEach(clearTimeout)
   }, [])
 
-  const state = index => ready || stage > index + 1 ? 'done' : stage === index + 1 ? 'active' : 'waiting'
-  const matched = index => ready || stage > index + 1
+  const state = index => stage > index + 1 ? 'done' : stage === index + 1 ? 'active' : 'waiting'
 
-  return <section className={`bgp-builder3${ready ? ' is-ready' : ''}`} aria-labelledby="bgp-builder-title" aria-busy={!ready}>
-    <header className="bgp-builder3-head">
-      <h2 id="bgp-builder-title">{ready ? 'Your growth plan is ready' : 'Building your growth plan'}</h2>
-      <p>For your {merchantProfile.type.toLowerCase()} in {merchantProfile.area}</p>
-    </header>
-    <div className="bgp-preview" aria-hidden="true">
-      {chosen.map(([id, label, icon], index) => <div key={id} className={`bgp-preview-row${matched(index + 1) ? ' is-matched' : ''}${stage === index + 2 && !ready ? ' is-working' : ''}`}>
-        <span className="bgp-preview-icon"><Icon file={icon} /></span>
-        <span className="bgp-preview-text"><strong>{outcomes[id][0]}</strong><small>{label}</small></span>
-        <span className="bgp-build-logos">{productsFor(id).slice(0, 3).map(([key, , , logo], i) => <span key={key} style={{ '--i': i }}><Logo logo={logo} /></span>)}</span>
-      </div>)}
-    </div>
-    <div className="bgp-builder3-foot">
-      <div className="bgp-build-progress" role="progressbar" aria-label="Building your plan" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={Math.min(stage, steps.length)}>
-        <span style={{ width: `${ready ? 100 : Math.max(4, (Math.max(stage - 1, 0) + 0.5) / steps.length * 100)}%` }} />
-      </div>
-      <p className="bgp-build-status" aria-live="polite">
-        <span className="bgp-build-status-icon" aria-hidden="true">{ready ? <Check size={16} /> : <span className="bgp-spinner" />}</span>
-        <span key={ready ? 'ready' : stage}>{ready ? 'Opening your plan' : steps[Math.max(stage - 1, 0)].label}</span>
-      </p>
-    </div>
+  return <section className={`bgp-check${ready ? ' is-ready' : ''}`} aria-labelledby="bgp-builder-title" aria-busy={!ready}>
+    <h2 id="bgp-builder-title" aria-live="polite">{ready ? 'Your growth plan is ready' : 'Building your growth plan'}</h2>
+    <ul className="bgp-check-list">
+      {chosen.map(([id, label, icon], index) => <li key={id} className={`is-${state(index)}`} style={{ '--i': index }}>
+        <span className="bgp-check-icon" aria-hidden="true"><Icon file={icon} /></span>
+        <span className="bgp-check-label">{label}</span>
+        <span className="bgp-check-mark" aria-label={state(index) === 'done' ? 'Done' : undefined}>
+          {state(index) === 'done' ? <Check size={14} aria-hidden="true" /> : state(index) === 'active' ? <span className="bgp-spinner" aria-hidden="true" /> : null}
+        </span>
+      </li>)}
+    </ul>
   </section>
 }
 

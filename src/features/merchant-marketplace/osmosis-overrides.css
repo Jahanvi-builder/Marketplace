@@ -341,3 +341,20 @@
   .lim-store .bgp-builder3-head h2{font-size:24px;line-height:32px}
 }
 @media (prefers-reduced-motion:reduce){.lim-store .bgp-builder3 .bgp-preview{transition:none;transform:none}}
+
+/* Builder v5: short focused checklist. Picked challenges tick off one by one. */
+.lim-store .bgp-check{display:grid;justify-items:center;align-content:center;gap:24px;min-height:calc(100dvh - 160px);padding:24px 0 64px}
+.lim-store .bgp-check h2{margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em;text-align:center}
+.lim-store .bgp-check-list{display:grid;gap:4px;width:min(420px,100%);margin:0;padding:0;list-style:none}
+.lim-store .bgp-check-list li{display:grid;grid-template-columns:32px minmax(0,1fr) 20px;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--radius-lg);color:var(--muted-foreground);font-size:14px;line-height:20px;opacity:0;animation:bgp-check-in .4s ease both;animation-delay:calc(var(--i) * 80ms);transition:color .3s ease,background-color .3s ease}
+@keyframes bgp-check-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.lim-store .bgp-check-list li.is-active{background:var(--muted);color:var(--foreground)}
+.lim-store .bgp-check-list li.is-done{color:var(--foreground)}
+.lim-store .bgp-check-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:var(--radius-md);background:var(--muted);transition:background-color .3s ease}
+.lim-store .bgp-check-icon img{width:16px;height:16px}
+.lim-store li.is-done .bgp-check-icon{background:var(--secondary)}
+.lim-store .bgp-check-mark{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;color:var(--primary-foreground)}
+.lim-store li.is-done .bgp-check-mark{background:var(--primary);animation:bgp-pop .3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes bgp-pop{from{transform:scale(.4)}to{transform:none}}
+.lim-store .bgp-check-mark .bgp-spinner{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){.lim-store .bgp-check-list li,.lim-store li.is-done .bgp-check-mark{animation:none;opacity:1}}
