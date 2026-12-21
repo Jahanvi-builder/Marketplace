@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, ChevronDown, ChevronRight, X } from 'reicon-react'
+import { Check, ChevronDown, Users, X } from 'reicon-react'
 import StoreHeader, { merchantProfile } from './StoreHeader'
 import meta from '../../assets/figma/visual-store/096de.png'
 
@@ -58,6 +58,10 @@ export const outcomes = {
   stock: ['Keep ingredient stock', 'always in check'],
   dispatch: ['Keep up with delivery', 'pickups in the rush'],
 }
+
+// Sample KPI until real numbers exist: active PineOne merchants using each solution.
+const sampleUsers = ['1.2k', '860', '2.4k', '540', '3.1k', '1.8k', '720', '1.5k']
+export const activeUsers = key => sampleUsers[[...key].reduce((sum, c) => sum + c.charCodeAt(0), 0) % sampleUsers.length]
 
 export const productsFor = id => solutions[id].map(key => [key, ...catalog[key]])
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -158,9 +162,9 @@ function ProductCard({ product, index, started, active, onSelect }) {
       <span className="bgp-product-copy">
         <strong>{name}</strong>
         <span>{summary}</span>
-        <span className="bgp-listing-meta"><span className="bgp-listing-star"><Icon file="60ab7.svg" /></span><span>4.6 (59)</span><i aria-hidden="true" /><span>{offer}</span></span>
+        <span className="bgp-listing-meta"><span className="bgp-listing-users"><Users size={12} aria-hidden="true" /></span><span>{activeUsers(key)} active users</span><i aria-hidden="true" /><span>{offer}</span></span>
       </span>
-      {started ? <span className="bgp-started">Requested</span> : <span className="bgp-product-arrow" aria-hidden="true"><ChevronRight size={18} /></span>}
+      {started && <span className="bgp-started">Requested</span>}
     </button>
   </li>
 }
@@ -196,7 +200,7 @@ function CompareDialog({ dialogRef, challenge, products, onSelect }) {
   const rows = [
     ['What it does', ([, , summary]) => summary],
     ['Offer', ([, , , , offer]) => <strong className="bgp-offer">{offer}</strong>],
-    ['Rating', () => <span className="bgp-rating"><Icon file="60ab7.svg" /> 4.6 (59) · Sample</span>],
+    ['Active users', ([key]) => <span className="bgp-rating"><span className="bgp-listing-users"><Users size={12} aria-hidden="true" /></span> {activeUsers(key)} · Sample</span>],
   ]
 
   return <dialog ref={dialogRef} className="bgp-cmp" aria-labelledby={`bgp-compare-${id}`}>
@@ -271,17 +275,20 @@ function ProductPanel({ id, lookupProduct, started, onClose, onFullPage }) {
           <dl>
             <dt>Provider</dt><dd>{details.provider || 'Partner'}</dd>
             <dt>Offer</dt><dd>{offer}</dd>
-            <dt>Rating</dt><dd><span className="bgp-rating"><Icon file="60ab7.svg" /> 4.6 (59) · Sample</span></dd>
+            <dt>Active users</dt><dd><span className="bgp-rating"><span className="bgp-listing-users"><Users size={12} aria-hidden="true" /></span> {activeUsers(id)} · Sample</span></dd>
           </dl>
           <p>{summary}</p>
         </div>
         {!!benefits.length && <section className="bgp-side-section">
-          <h3>How it helps</h3>
-          <ul className="bgp-side-card bgp-side-benefits">{benefits.map(([title, desc]) => <li key={title}><span><Check size={14} aria-hidden="true" /></span><div><strong>{title}</strong>{desc && <p>{desc}</p>}</div></li>)}</ul>
+          <h3>How will it help my business?</h3>
+          <ul className="ps-benefits">{benefits.map(([title, desc]) => <li key={title}>
+            <span className="ps-benefit-icon"><Check size={16} aria-hidden="true" /></span>
+            <div><strong>{title}</strong>{desc && <p>{desc}</p>}</div>
+          </li>)}</ul>
         </section>}
         {!!steps.length && <section className="bgp-side-section">
-          <h3>Getting started ({steps.length})</h3>
-          <ol className="bgp-side-tiles">{steps.map((step, i) => <li key={i} className="bgp-side-card"><span>{i + 1}</span><strong>{Array.isArray(step) ? step[0] : step}</strong></li>)}</ol>
+          <h3>Get started in {steps.length} steps</h3>
+          <ol className="ps-steps">{steps.map((step, i) => <li key={i}><span>{i + 1}</span><strong>{Array.isArray(step) ? step[0] : step}</strong></li>)}</ol>
         </section>}
       </div>
       <footer className="bgp-side-foot">
