@@ -358,3 +358,23 @@
 @keyframes bgp-pop{from{transform:scale(.4)}to{transform:none}}
 .lim-store .bgp-check-mark .bgp-spinner{width:16px;height:16px}
 @media (prefers-reduced-motion:reduce){.lim-store .bgp-check-list li,.lim-store li.is-done .bgp-check-mark{animation:none;opacity:1}}
+
+/* Builder v5.1: bigger, fluid type and a soft gradient that warms up while the plan is prepared */
+.lim-store .bgp-content:has(.bgp-check){padding:0}
+.lim-store .bgp-check{position:relative;isolation:isolate;overflow:hidden;gap:clamp(24px,3vw,40px);min-height:calc(100dvh - 100px);padding:clamp(32px,5vw,64px) 20px}
+.lim-store .bgp-check::before,.lim-store .bgp-check::after{content:'';position:absolute;z-index:-1;inset:-20%;pointer-events:none;transition:opacity 1s ease}
+.lim-store .bgp-check::before{background:radial-gradient(ellipse 45% 40% at 30% 35%,color-mix(in oklab,var(--secondary) 90%,transparent),transparent 70%),radial-gradient(ellipse 40% 45% at 72% 65%,color-mix(in oklab,var(--primary) 12%,transparent),transparent 70%);animation:bgp-drift 9s ease-in-out infinite alternate}
+.lim-store .bgp-check::after{background:radial-gradient(ellipse 50% 45% at 50% 50%,color-mix(in oklab,var(--lime) 35%,transparent),transparent 70%);opacity:0}
+.lim-store .bgp-check.is-ready::after{opacity:1}
+@keyframes bgp-drift{from{transform:translate(-3%,-2%) scale(1)}to{transform:translate(3%,2%) scale(1.06)}}
+.lim-store .bgp-check h2{font-size:clamp(26px,2.4vw,40px);line-height:1.2}
+.lim-store .bgp-check-list{gap:clamp(6px,.6vw,10px);width:min(clamp(360px,36vw,560px),100%)}
+.lim-store .bgp-check-list li{grid-template-columns:clamp(36px,3vw,48px) minmax(0,1fr) 24px;gap:clamp(12px,1.2vw,16px);padding:clamp(10px,1vw,14px) clamp(12px,1.2vw,16px);font-size:clamp(16px,1.15vw,20px);line-height:1.4}
+.lim-store .bgp-check-list li.is-active{background:color-mix(in oklab,var(--card) 80%,transparent)}
+.lim-store .bgp-check-icon{width:clamp(36px,3vw,48px);height:clamp(36px,3vw,48px);background:color-mix(in oklab,var(--card) 70%,var(--muted))}
+.lim-store .bgp-check-icon img{width:clamp(18px,1.4vw,22px);height:clamp(18px,1.4vw,22px)}
+.lim-store .bgp-check-mark{width:24px;height:24px}
+.lim-store .bgp-check-mark svg{width:16px;height:16px}
+.lim-store .bgp-check-mark .bgp-spinner{width:18px;height:18px}
+@media (max-width:1023px){.lim-store .bgp-check{min-height:calc(100dvh - 56px)}}
+@media (prefers-reduced-motion:reduce){.lim-store .bgp-check::before{animation:none}}
