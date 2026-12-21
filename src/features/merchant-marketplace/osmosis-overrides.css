@@ -578,3 +578,18 @@
   .lim-store .bgp-hero--tabs .bgp-challenge-label{font-size:15px}
   .lim-store .bgp-hero--tabs .bgp-challenge-icon{width:28px;height:28px}
 }
+/* Dec 21: phones: compact sticky product row, row label shown once across both columns */
+@media (max-width:767px){
+  .lim-store .bgp-cmpp-intro{padding:4px 0 16px}
+  .lim-store .bgp-cmpp-heads{padding:10px 0 12px}
+  .lim-store .bgp-cmpp-head{grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:center}
+  .lim-store .bgp-cmpp-art{width:32px;height:32px;border-radius:var(--radius-md)}
+  .lim-store .bgp-cmpp-art .bgp-product-logo,.lim-store .bgp-cmpp-art .bgp-product-logo img{width:22px;height:22px}
+  .lim-store .bgp-cmpp-switch select{height:36px;font-size:13px;padding:0 26px 0 8px}
+  .lim-store .bgp-cmpp-switch svg{top:10px;right:6px}
+  .lim-store .bgp-cmpp-head .lim-primary{grid-column:1/-1;height:32px;min-height:32px;font-size:13px}
+  .lim-store .bgp-cmpp-label{display:block;grid-column:1/-1;margin-bottom:4px;font-size:12px;line-height:16px}
+  .lim-store .bgp-cmpp-cell::before{display:none}
+  .lim-store .bgp-cmpp-group{padding-top:20px}
+  .lim-store .bgp-cmpp-group h3{font-size:16px;line-height:24px}
+}
