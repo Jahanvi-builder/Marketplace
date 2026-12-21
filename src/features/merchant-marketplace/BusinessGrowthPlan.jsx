@@ -162,7 +162,7 @@ function ProductCard({ product, index, started, active, onSelect }) {
       <span className="bgp-product-copy">
         <strong>{name}</strong>
         <span>{summary}</span>
-        <span className="bgp-listing-meta"><span className="bgp-listing-users"><Users size={12} aria-hidden="true" /></span><span>{activeUsers(key)} active users</span><i aria-hidden="true" /><span>{offer}</span></span>
+        <span className="bgp-listing-meta"><span className="bgp-listing-users"><Users size={12} aria-hidden="true" /></span><span>{activeUsers(key)} active users</span><span className="bgp-badge">{offer}</span></span>
       </span>
       {started ? <span className="bgp-started">Requested</span> : <span className="bgp-product-arrow" aria-hidden="true"><ChevronRight size={18} /></span>}
     </button>

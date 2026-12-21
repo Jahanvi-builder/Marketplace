@@ -532,3 +532,22 @@
   .lim-store .bgp-cmpp-head p{display:none}
   .lim-store .bgp-cmpp-head .lim-primary{width:100%;justify-self:stretch}
 }
+
+/* Dec 21: challenges band as Osmosis line tabs (icon + name, dark underline on the selected one) */
+.lim-store .bgp-challenges{display:flex;gap:24px;margin:0;padding:0;border:0;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;scroll-snap-type:none}
+.lim-store .bgp-challenges::-webkit-scrollbar{display:none}
+.lim-store .bgp-challenge{position:relative;flex:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 0 10px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--muted-foreground);white-space:nowrap;animation:none;transition:color .15s ease}
+.lim-store .bgp-challenge:hover,.lim-store .bgp-challenge[aria-selected=true]:hover{border:0;background:none;box-shadow:none;color:var(--foreground)}
+.lim-store .bgp-challenge::after{content:'';display:block;position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:0;background:transparent;transition:background .15s ease}
+.lim-store .bgp-challenge[aria-selected=true]{border:0;background:none;box-shadow:none;color:var(--foreground)}
+.lim-store .bgp-challenge[aria-selected=true]::after{background:var(--foreground)}
+.lim-store .bgp-challenge-icon{flex:none;align-self:center;width:28px;height:28px;border-radius:var(--radius-md);background:var(--card)}
+.lim-store .bgp-challenge-icon img{width:16px;height:16px}
+.lim-store .bgp-challenge[aria-selected=true] .bgp-challenge-icon{background:var(--secondary)}
+.lim-store .bgp-challenge-label{display:block;padding:0;font-size:14px;line-height:20px;font-weight:500;overflow:visible;-webkit-line-clamp:none}
+.lim-store .bgp-challenge-meta{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:var(--muted-foreground)}
+@media (max-width:1023px){.lim-store .bgp-challenges{margin:0 -16px;padding:0 16px}}
+
+/* Dec 21: offer as the Osmosis outline badge (neutral) */
+.lim-store .bgp-badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;border:1px solid var(--border);border-radius:999px;color:var(--foreground);font-size:12px;line-height:16px;font-weight:500;white-space:nowrap}
+.lim-store .bgp-listing-meta{gap:8px}
