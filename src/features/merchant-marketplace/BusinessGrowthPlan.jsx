@@ -169,6 +169,22 @@ function ProductCard({ product, index, started, active, onSelect }) {
   </li>
 }
 
+// Sample comparison facts for the demo. Real partners will supply their own.
+const compareFacts = {
+  'google-ads': { start: 'Self setup in PineOne', time: 'About 15 minutes', pos: 'Not needed', price: 'You set a daily budget', support: 'Google support, chat and email', data: 'Business name, category and location' },
+  'meta-ads': { start: 'Self setup in PineOne', time: 'About 10 minutes', pos: 'Not needed', price: 'You set a daily budget', support: 'Meta support, chat', data: 'Business name, menu photos and location' },
+  'campaign-agent': { start: 'Activate the agent', time: 'Under 5 minutes', pos: 'Not needed', price: 'Free', support: 'Pine Labs support', data: 'Read-only campaign results' },
+  intercom: { start: 'Callback from Intercom', time: '1 to 2 days', pos: 'Not needed', price: 'From ₹2,500 a month', support: 'Intercom support, chat', data: 'Business name and contact details' },
+  'petpooja-pos': { start: 'Callback from Petpooja', time: '2 to 3 days', pos: 'Connects to Pine Labs POS', price: 'From ₹10,000 a year', support: 'Petpooja support, phone and chat', data: 'Business details and menu' },
+  pagarbook: { start: 'Self setup in PineOne', time: 'About 20 minutes', pos: 'Not needed', price: 'Free plan available', support: 'PagarBook support, phone', data: 'Business name and staff list' },
+  restroworks: { start: 'Callback from Restroworks', time: '1 to 2 weeks', pos: 'Connects to Pine Labs POS', price: 'Custom quote', support: 'Restroworks account manager', data: 'Business details, menu and outlets' },
+  urbanpiper: { start: 'Callback from UrbanPiper', time: '3 to 5 days', pos: 'Connects to Pine Labs POS', price: 'From ₹1,500 a month', support: 'UrbanPiper support, chat', data: 'Business details and menu' },
+  'petpooja-orders': { start: 'Callback from Petpooja', time: '2 to 3 days', pos: 'Connects to Pine Labs POS', price: 'From ₹6,000 a year', support: 'Petpooja support, phone and chat', data: 'Business details and menu' },
+  limetray: { start: 'Callback from LimeTray', time: '3 to 5 days', pos: 'Connects to Pine Labs POS', price: 'From ₹1,200 a month', support: 'LimeTray support, phone', data: 'Business details and menu' },
+  shipping: { start: 'Self setup in PineOne', time: 'About 15 minutes', pos: 'Not needed', price: 'Pay per delivery', support: 'Shiprocket support, chat', data: 'Pickup address and order details' },
+  'zoho-books': { start: 'Self setup in PineOne', time: 'About 30 minutes', pos: 'Imports Pine Labs settlements', price: 'From ₹749 a month', support: 'Zoho support, chat and email', data: 'Business details and settlements' },
+}
+
 function useCompareLimit() {
   const query = '(max-width: 639px)'
   const [small, setSmall] = useState(() => window.matchMedia?.(query).matches)
@@ -182,64 +198,76 @@ function useCompareLimit() {
   return small ? 2 : 3
 }
 
-// Compare that scales: every option sits in a picker row, and the table only shows the few you choose.
-function CompareDialog({ dialogRef, challenge, products, onSelect }) {
-  const [id, label] = challenge
+// Square-style compare page: a few columns you can swap, rows grouped by the questions a merchant asks.
+function ComparePage({ challenge, chosen, onOpenProduct }) {
+  const [cid, label] = challenge
+  const products = productsFor(cid)
   const limit = useCompareLimit()
-  const [picked, setPicked] = useState(() => products.slice(0, 3).map(([key]) => key))
-  const shown = picked.slice(0, limit)
-  const columns = shown.map(key => products.find(([k]) => k === key)).filter(Boolean)
-  const full = shown.length >= limit
+  const [slots, setSlots] = useState(() => products.slice(0, 3).map(([key]) => key))
+  const shown = slots.slice(0, Math.min(limit, products.length))
+  const columns = shown.map(key => products.find(([k]) => k === key))
+  const helps = key => chosen.filter(([id]) => productsFor(id).some(([k]) => k === key))
 
-  function toggle(key) {
-    setPicked(list => list.includes(key)
-      ? (list.length > 1 ? list.filter(item => item !== key) : list)
-      : [...list.slice(0, limit), key].slice(-limit))
+  function swap(index, key) {
+    setSlots(list => {
+      const next = [...list]
+      const other = next.indexOf(key)
+      if (other >= 0) next[other] = next[index]
+      next[index] = key
+      return next
+    })
   }
 
-  const rows = [
-    ['What it does', ([, , summary]) => summary],
-    ['Offer', ([, , , , offer]) => <strong className="bgp-offer">{offer}</strong>],
-    ['Active users', ([key]) => <span className="bgp-rating"><span className="bgp-listing-users"><Users size={12} aria-hidden="true" /></span> {activeUsers(key)} · Sample</span>],
+  const fact = (field) => ([key]) => compareFacts[key]?.[field] || '—'
+  const groups = [
+    ['For your plan', [
+      ['Helps with', ([key]) => <span className="bgp-cmpp-tags">{helps(key).map(([id, text]) => <span key={id}>{text}</span>)}</span>],
+      ['Active users', ([key]) => <span className="bgp-rating"><span className="bgp-listing-users"><Users size={12} aria-hidden="true" /></span>{activeUsers(key)}</span>],
+    ]],
+    ['Getting started', [
+      ['How you start', fact('start')],
+      ['Time to go live', fact('time')],
+      ['Works with your POS', fact('pos')],
+    ]],
+    ['Cost', [
+      ['Offer', ([, , , , offer]) => <strong className="bgp-offer">{offer}</strong>],
+      ['Pricing', fact('price')],
+    ]],
+    ['Support and data', [
+      ['Support', fact('support')],
+      ['What’s shared', fact('data')],
+    ]],
   ]
 
-  return <dialog ref={dialogRef} className="bgp-cmp" aria-labelledby={`bgp-compare-${id}`}>
-    <header className="bgp-cmp-head">
-      <div>
-        <h2 id={`bgp-compare-${id}`}>Compare solutions</h2>
-        <p>{label}</p>
-      </div>
-      <form method="dialog"><button className="bgp-ghost-close" aria-label="Close comparison"><X size={18} aria-hidden="true" /></button></form>
+  return <section className="bgp-cmpp" aria-labelledby="bgp-cmpp-title" style={{ '--cols': columns.length }}>
+    <header className="bgp-cmpp-intro">
+      <h2 id="bgp-cmpp-title">Compare solutions</h2>
+      <p>For “{label.toLowerCase()}” · {products.length} options</p>
     </header>
-    {products.length > limit && <div className="bgp-cmp-pick">
-      <p>Choose up to {limit} to compare</p>
-      <div className="bgp-cmp-chips" role="group" aria-label="Solutions to compare">
-        {products.map(([key, name, , logo]) => {
-          const on = shown.includes(key)
-          return <button key={key} type="button" className="bgp-cmp-chip" aria-pressed={on} onClick={() => toggle(key)}>
-            <Logo logo={logo} /><span>{name}</span>{on && <Check size={14} aria-hidden="true" />}
-          </button>
-        })}
-      </div>
-      {full && <span className="sr-only" aria-live="polite">Picking another replaces the oldest choice.</span>}
-    </div>}
-    <div className="bgp-cmp-body">
-      <div className="bgp-cmp-grid" style={{ '--cols': columns.length }}>
-        <div className="bgp-cmp-corner" aria-hidden="true" />
-        {columns.map(([key, name, , logo]) => <div key={key} className="bgp-cmp-col-head">
-          <Logo logo={logo} /><strong>{name}</strong>
-        </div>)}
-        {rows.map(([title, value]) => <div key={title} className="bgp-cmp-row" style={{ display: 'contents' }}>
-          <div className="bgp-cmp-label">{title}</div>
-          {columns.map(product => <div key={product[0]} className="bgp-cmp-cell" data-label={title}>{value(product)}</div>)}
-        </div>)}
-        <div className="bgp-cmp-corner" aria-hidden="true" />
-        {columns.map(([key, name]) => <div key={key} className="bgp-cmp-cell bgp-cmp-action">
-          <button className="bgp-secondary" aria-label={`View ${name}`} onClick={() => { dialogRef.current.close(); onSelect(key) }}>View details</button>
-        </div>)}
-      </div>
+    <div className="bgp-cmpp-heads" role="group" aria-label="Solutions being compared">
+      <span className="bgp-cmpp-gutter" aria-hidden="true" />
+      {columns.map(([key, name, summary, logo], index) => <div key={index} className="bgp-cmpp-head">
+        <span className="bgp-cmpp-art"><Logo logo={logo} /></span>
+        <label className="bgp-cmpp-switch">
+          <span className="sr-only">Solution {index + 1}</span>
+          <select value={key} onChange={event => swap(index, event.target.value)}>
+            {products.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
+          </select>
+          <ChevronDown size={16} aria-hidden="true" />
+        </label>
+        <p>{summary}</p>
+        <button className="lim-primary" onClick={() => onOpenProduct(key, 'compare')}>View details</button>
+      </div>)}
     </div>
-  </dialog>
+    {groups.map(([title, rows]) => <div key={title} className="bgp-cmpp-group" role="table" aria-label={title}>
+      <h3>{title}</h3>
+      {rows.map(([rowLabel, value]) => <div key={rowLabel} className="bgp-cmpp-row" role="row">
+        <span className="bgp-cmpp-label" role="rowheader">{rowLabel}</span>
+        {columns.map((product, index) => <span key={index} className="bgp-cmpp-cell" role="cell" data-label={rowLabel}>{value(product)}</span>)}
+      </div>)}
+    </div>)}
+    <p className="bgp-cmpp-note">All details on this page are sample data for the demo.</p>
+  </section>
 }
 
 function ProductPanel({ id, lookupProduct, started, onClose, onFullPage }) {
@@ -309,8 +337,7 @@ function ProgressRing({ done, total }) {
   </div>
 }
 
-function GrowthPlanResults({ chosen, onEdit, onOpenProduct, onGuide, lookupProduct, startedIds, panel, setPanel, active, setActive }) {
-  const compare = useRef(null)
+function GrowthPlanResults({ chosen, onEdit, onCompare, onOpenProduct, onGuide, lookupProduct, startedIds, panel, setPanel, active, setActive }) {
   const challenge = chosen.find(([id]) => id === active) || chosen[0]
   const [id, , icon] = challenge
   const products = productsFor(id)
@@ -351,14 +378,13 @@ function GrowthPlanResults({ chosen, onEdit, onOpenProduct, onGuide, lookupProdu
         </div>
         <div className="bgp-group-actions">
           <button className="lim-text-button" onClick={() => onGuide(`Show me more ways to ${highlight.toLowerCase()} ${tail}`)}>Explore more <Icon file="ddfa2.svg" /></button>
-          {products.length > 1 && <button className="bgp-secondary" aria-haspopup="dialog" onClick={() => compare.current.showModal()}>Compare</button>}
+          {products.length > 1 && <button className="bgp-secondary" onClick={() => onCompare(id)}>Compare</button>}
         </div>
       </header>
       <ul className={`bgp-products bgp-products--${products.length}`}>
         {products.map((product, index) => <ProductCard key={product[0]} product={product} index={index}
           started={startedIds.includes(product[0])} active={panel === product[0]} onSelect={setPanel} />)}
       </ul>
-      {products.length > 1 && <CompareDialog dialogRef={compare} challenge={challenge} products={products} onSelect={setPanel} />}
     </section>
 
     {panel && <ProductPanel id={panel} lookupProduct={lookupProduct} started={startedIds.includes(panel)}
@@ -395,18 +421,22 @@ export default function BusinessGrowthPlan({ onExit, onOpenProduct, onGuide, loo
   function edit() { setEditing(selected); setPanel(null); setStep('challenges') }
 
   function goBack() {
-    if (step === 'challenges' && editing) { setEditing(null); setStep('recommendations') }
+    if (step === 'compare') setStep('recommendations')
+    else if (step === 'challenges' && editing) { setEditing(null); setStep('recommendations') }
     else if (step === 'challenges') onExit()
     else edit()
   }
 
   return <>
-    <StoreHeader sub title="Business Growth Plan" titleRef={title} onBack={goBack} onGuide={onGuide}
-      crumbs={[['Pine Store', onExit], ['Business Growth Plan']]} />
+    <StoreHeader sub title={step === 'compare' ? 'Compare' : 'Business Growth Plan'} titleRef={title} onBack={goBack} onGuide={onGuide}
+      crumbs={step === 'compare'
+        ? [['Pine Store', onExit], ['Business Growth Plan', () => setStep('recommendations')], ['Compare']]
+        : [['Pine Store', onExit], ['Business Growth Plan']]} />
     <div className={`bgp-content${step === 'recommendations' && panel ? ' bgp-content--split' : ''}`}>
       {step === 'challenges' && <ChallengePicker selected={selected} onToggle={toggle} onProceed={proceed} />}
       {step === 'building' && <PlanBuilder chosen={chosen} onDone={() => setStep('recommendations')} />}
-      {step === 'recommendations' && <GrowthPlanResults chosen={chosen} onEdit={edit} onOpenProduct={onOpenProduct} onGuide={onGuide} lookupProduct={lookupProduct} startedIds={startedIds}
+      {step === 'compare' && <ComparePage challenge={chosen.find(([id]) => id === active) || chosen[0]} chosen={chosen} onOpenProduct={onOpenProduct} />}
+      {step === 'recommendations' && <GrowthPlanResults chosen={chosen} onEdit={edit} onCompare={cid => { setActive(cid); setPanel(null); setStep('compare') }} onOpenProduct={onOpenProduct} onGuide={onGuide} lookupProduct={lookupProduct} startedIds={startedIds}
         panel={panel} setPanel={setPanel} active={active} setActive={setActive} />}
     </div>
   </>

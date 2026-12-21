@@ -494,3 +494,46 @@
 .lim-store .ps-benefits p{margin:0;color:var(--muted-foreground);font-size:14px;line-height:24px}
 @media (min-width:1280px){.lim-store .bgp-content.bgp-content--split{padding-right:468px}}
 .lim-store .bgp-content--split .bgp-solutions-head h2{font-size:clamp(20px,1.7vw,26px)}
+
+/* ---------- Compare page (Square-style) ---------- */
+.lim-store .bgp-cmpp{--gutter:200px;display:grid;gap:0;padding-bottom:24px}
+.lim-store .bgp-cmpp-intro{display:grid;gap:4px;padding:12px 0 24px}
+.lim-store .bgp-cmpp-intro h2{margin:0;font-size:clamp(24px,2.2vw,32px);line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.lim-store .bgp-cmpp-intro p{margin:0;color:var(--muted-foreground);font-size:16px;line-height:24px}
+.lim-store .bgp-cmpp-heads,.lim-store .bgp-cmpp-row{display:grid;grid-template-columns:var(--gutter) repeat(var(--cols),minmax(0,1fr));column-gap:24px}
+.lim-store .bgp-cmpp-heads{position:sticky;top:0;z-index:5;padding:16px 0 20px;background:var(--card);border-bottom:1px solid var(--border)}
+.lim-store .bgp-cmpp-head{display:grid;align-content:start;gap:12px;min-width:0}
+.lim-store .bgp-cmpp-art{display:grid;place-items:center;width:72px;height:72px;border-radius:var(--radius-xl);background:var(--muted)}
+.lim-store .bgp-cmpp-art .bgp-product-logo{width:44px;height:44px;background:none}
+.lim-store .bgp-cmpp-art .bgp-product-logo img{width:44px;height:44px;object-fit:contain}
+.lim-store .bgp-cmpp-switch{position:relative;display:block;min-width:0}
+.lim-store .bgp-cmpp-switch select{width:100%;height:40px;padding:0 36px 0 12px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);color:var(--foreground);font:inherit;font-size:16px;font-weight:600;appearance:none;text-overflow:ellipsis;cursor:pointer}
+.lim-store .bgp-cmpp-switch select:hover{border-color:var(--ring)}
+.lim-store .bgp-cmpp-switch svg{position:absolute;right:12px;top:12px;pointer-events:none;color:var(--muted-foreground)}
+.lim-store .bgp-cmpp-head p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px;margin:0;color:var(--muted-foreground);font-size:14px;line-height:20px}
+.lim-store .bgp-cmpp-head .lim-primary{justify-self:start;min-height:36px;height:36px;padding:0 14px;border-radius:var(--radius-lg);font-size:14px}
+.lim-store .bgp-cmpp-group{display:grid;padding-top:28px}
+.lim-store .bgp-cmpp-group h3{margin:0 0 4px;font-size:18px;line-height:28px;font-weight:600}
+.lim-store .bgp-cmpp-row{padding:14px 0;border-bottom:1px solid var(--muted);font-size:14px;line-height:20px}
+.lim-store .bgp-cmpp-label{color:var(--muted-foreground);font-weight:500}
+.lim-store .bgp-cmpp-cell{min-width:0;color:var(--foreground)}
+.lim-store .bgp-cmpp-tags{display:flex;flex-wrap:wrap;gap:6px}
+.lim-store .bgp-cmpp-tags span{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--radius-pill);background:var(--muted);font-size:12px;font-weight:500}
+.lim-store .bgp-cmpp .bgp-offer{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--radius-pill);background:var(--secondary);color:var(--primary);font-size:12px;font-weight:600}
+.lim-store .bgp-cmpp-note{margin:24px 0 0;color:var(--muted-foreground);font-size:12px;line-height:16px}
+@media (max-width:1023px){
+  .lim-store .bgp-cmpp{--gutter:140px}
+  .lim-store .bgp-cmpp-heads{top:56px}
+}
+@media (max-width:767px){
+  .lim-store .bgp-cmpp-heads,.lim-store .bgp-cmpp-row{grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:12px}
+  .lim-store .bgp-cmpp-gutter,.lim-store .bgp-cmpp-label{display:none}
+  .lim-store .bgp-cmpp-cell::before{content:attr(data-label);display:block;margin-bottom:4px;color:var(--muted-foreground);font-size:12px;font-weight:500}
+  .lim-store .bgp-cmpp-heads{padding:12px 0 14px}
+  .lim-store .bgp-cmpp-art{width:56px;height:56px}
+  .lim-store .bgp-cmpp-art .bgp-product-logo,.lim-store .bgp-cmpp-art .bgp-product-logo img{width:36px;height:36px}
+  .lim-store .bgp-cmpp-switch select{height:40px;font-size:14px;padding:0 30px 0 10px}
+  .lim-store .bgp-cmpp-switch svg{right:8px}
+  .lim-store .bgp-cmpp-head p{display:none}
+  .lim-store .bgp-cmpp-head .lim-primary{width:100%;justify-self:stretch}
+}
