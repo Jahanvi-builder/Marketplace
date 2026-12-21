@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, ChevronDown, Users, X } from 'reicon-react'
+import { Check, ChevronDown, ChevronRight, Users, X } from 'reicon-react'
 import StoreHeader, { merchantProfile } from './StoreHeader'
 import meta from '../../assets/figma/visual-store/096de.png'
 
@@ -164,7 +164,7 @@ function ProductCard({ product, index, started, active, onSelect }) {
         <span>{summary}</span>
         <span className="bgp-listing-meta"><span className="bgp-listing-users"><Users size={12} aria-hidden="true" /></span><span>{activeUsers(key)} active users</span><i aria-hidden="true" /><span>{offer}</span></span>
       </span>
-      {started && <span className="bgp-started">Requested</span>}
+      {started ? <span className="bgp-started">Requested</span> : <span className="bgp-product-arrow" aria-hidden="true"><ChevronRight size={18} /></span>}
     </button>
   </li>
 }
@@ -241,8 +241,8 @@ function ComparePage({ challenge, chosen, onOpenProduct }) {
 
   return <section className="bgp-cmpp" aria-labelledby="bgp-cmpp-title" style={{ '--cols': columns.length }}>
     <header className="bgp-cmpp-intro">
-      <h2 id="bgp-cmpp-title">Compare solutions</h2>
-      <p>For “{label.toLowerCase()}” · {products.length} options</p>
+      <h2 id="bgp-cmpp-title">{label}</h2>
+      <p>{products.length} solutions for this challenge. Use the dropdowns to swap one in.</p>
     </header>
     <div className="bgp-cmpp-heads" role="group" aria-label="Solutions being compared">
       <span className="bgp-cmpp-gutter" aria-hidden="true" />

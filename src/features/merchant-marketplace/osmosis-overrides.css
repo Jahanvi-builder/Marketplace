@@ -463,24 +463,19 @@
 .lim-store .bgp-challenge-icon{align-self:start}
 .lim-store .bgp-challenge-label{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-top:2px}
 
-/* Solution rows follow the PineOne marketplace card: art beside the text, no row fill, art darkens on hover/press */
-.lim-store .bgp-product.bgp-listing{align-items:center;gap:16px;min-height:0;padding:8px 0;border:0;border-radius:var(--radius-xl);background:none}
-.lim-store .bgp-product.bgp-listing:hover,.lim-store .bgp-product.bgp-listing:focus-visible,.lim-store .bgp-product.bgp-listing.is-active,.lim-store .bgp-product.bgp-listing:active{background:none}
-.lim-store .bgp-listing-art{position:relative;width:96px;height:96px;background:var(--muted)}
-.lim-store .bgp-listing-art::after{content:'';position:absolute;inset:0;border-radius:inherit;background:#000;opacity:0;transition:opacity .2s ease}
-.lim-store .bgp-listing:hover .bgp-listing-art,.lim-store .bgp-listing.is-active .bgp-listing-art{background:var(--muted)}
-.lim-store .bgp-listing:hover .bgp-listing-art::after,.lim-store .bgp-listing:active .bgp-listing-art::after{opacity:.05}
-.lim-store .bgp-listing.is-active .bgp-listing-art{box-shadow:0 0 0 2px var(--primary)}
-.lim-store .bgp-listing .bgp-product-copy{gap:12px;padding-right:0}
+/* Solution rows follow the existing PineOne listing card (Discover): row fills on hover, art turns white, arrow appears top right */
 .lim-store .bgp-listing .bgp-product-copy strong{font-weight:600}
-.lim-store .bgp-listing .bgp-product-copy>span:not(.bgp-listing-meta){margin-top:-8px}
-.lim-store .bgp-listing-meta{gap:8px;margin-top:0}
 .lim-store .bgp-listing-users{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:#fce7f3;color:#db2777}
 .lim-store .bgp-listing-users svg{width:12px;height:12px}
 .lim-store .bgp-rating{display:inline-flex;align-items:center;gap:6px}
 @media (max-width:767px){
+  .lim-store .bgp-product.bgp-listing{align-items:flex-start;padding:10px 0}
+  .lim-store .bgp-listing .bgp-product-arrow{right:0}
   .lim-store .bgp-listing-art{width:80px;height:80px}
   .lim-store .bgp-listing-art .bgp-product-logo,.lim-store .bgp-listing-art .bgp-product-logo img{width:48px;height:48px}
+}
+@media (hover:none) and (max-width:767px){
+  .lim-store .bgp-listing .bgp-product-arrow{top:14px;transform:none}
 }
 
 /* Side panel sections follow the product detail page: plain lists, round icons, no boxes */
