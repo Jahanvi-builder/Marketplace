@@ -337,48 +337,46 @@ function ProgressRing({ done, total }) {
   </div>
 }
 
-function GrowthPlanResults({ chosen, onEdit, onCompare, onOpenProduct, onGuide, lookupProduct, startedIds, panel, setPanel, active, setActive }) {
-  const challenge = chosen.find(([id]) => id === active) || chosen[0]
-  const [id, , icon] = challenge
-  const products = productsFor(id)
-  const [highlight, tail] = outcomes[id]
+function ChallengeCard({ challenge, index, started, startedIds, panel, setPanel, onCompare, onGuide }) {
+  const [cid, label, cicon] = challenge
+  const products = productsFor(cid)
+  const [highlight, tail] = outcomes[cid]
+  const [open, setOpen] = useState(false)
+  const shown = open ? products : products.slice(0, 3)
+  const more = products.length - 3
+  return <section className="bgp-ccard" aria-labelledby={`bgp-ccard-${cid}`} style={{ '--i': index }}>
+    <header className="bgp-ccard-head">
+      <div className="bgp-ccard-title">
+        <p className="bgp-ccard-eyebrow"><span className="bgp-ccard-icon"><Icon file={cicon} /></span>{label}{started && <span className="bgp-ccard-started">Started</span>}</p>
+        <h2 id={`bgp-ccard-${cid}`}><span>{highlight}</span> {tail}</h2>
+      </div>
+      <div className="bgp-group-actions">
+        <button className="lim-text-button" onClick={() => onGuide(`Show me more ways to ${highlight.toLowerCase()} ${tail}`)}>Explore more <Icon file="ddfa2.svg" /></button>
+        {products.length > 1 && <button className="bgp-secondary" onClick={() => onCompare(cid)}>Compare</button>}
+      </div>
+    </header>
+    <ul className="bgp-products bgp-ccard-products">
+      {shown.map((product, i) => <ProductCard key={product[0]} product={product} index={i}
+        started={startedIds.includes(product[0])} active={panel === product[0]} onSelect={setPanel} />)}
+    </ul>
+    {more > 0 && <button className="bgp-ccard-more" aria-expanded={open} onClick={() => setOpen(value => !value)}>
+      {open ? 'Show less' : `Show all ${products.length}`}<ChevronDown size={16} aria-hidden="true" />
+    </button>}
+  </section>
+}
+
+function GrowthPlanResults({ chosen, onEdit, onCompare, onGuide, lookupProduct, startedIds, panel, setPanel, onOpenProduct }) {
   const startedChallenge = cid => solutions[cid].some(key => startedIds.includes(key))
   const done = chosen.filter(([cid]) => startedChallenge(cid)).length
 
-  function choose(cid) { setActive(cid); setPanel(null) }
-
-  return <div className="bgp-results">
-    <section className="bgp-hero bgp-hero--tabs" aria-labelledby="bgp-plan-title">
-      <h2 id="bgp-plan-title" className="sr-only">Your challenges</h2>
-      <div className="bgp-challenges" role="tablist" aria-label="Your challenges">
-        {chosen.map(([cid, label, cicon], index) => <button key={cid} role="tab" id={`bgp-tab-${cid}`} aria-controls="bgp-solutions"
-          aria-selected={cid === id} className="bgp-challenge" style={{ '--i': index }} onClick={() => choose(cid)}>
-          <span className="bgp-challenge-icon"><Icon file={cicon} /></span>
-          <span className="bgp-challenge-label">{label}</span>
-          {startedChallenge(cid) && <i className="bgp-dot" aria-label="Started" />}
-        </button>)}
-      </div>
-      <div className="bgp-hero-tools">
-        <ProgressRing done={done} total={chosen.length} />
-        <button className="bgp-secondary bgp-edit" onClick={onEdit}>Edit challenges</button>
-      </div>
-    </section>
-
-    <section id="bgp-solutions" role="tabpanel" aria-labelledby={`bgp-tab-${id}`} className={`bgp-solutions bgp-tone-${chosen.indexOf(challenge)}`} key={id}>
-      <header className="bgp-solutions-head">
-        <div>
-          <h2><span>{highlight}</span> {tail}</h2>
-        </div>
-        <div className="bgp-group-actions">
-          <button className="lim-text-button" onClick={() => onGuide(`Show me more ways to ${highlight.toLowerCase()} ${tail}`)}>Explore more <Icon file="ddfa2.svg" /></button>
-          {products.length > 1 && <button className="bgp-secondary" onClick={() => onCompare(id)}>Compare</button>}
-        </div>
-      </header>
-      <ul className={`bgp-products bgp-products--${products.length}`}>
-        {products.map((product, index) => <ProductCard key={product[0]} product={product} index={index}
-          started={startedIds.includes(product[0])} active={panel === product[0]} onSelect={setPanel} />)}
-      </ul>
-    </section>
+  return <div className="bgp-results bgp-results--cards">
+    <div className="bgp-plan-bar">
+      <ProgressRing done={done} total={chosen.length} />
+      <button className="bgp-secondary bgp-edit" onClick={onEdit}>Edit challenges</button>
+    </div>
+    {chosen.map((challenge, index) => <ChallengeCard key={challenge[0]} challenge={challenge} index={index}
+      started={startedChallenge(challenge[0])} startedIds={startedIds} panel={panel} setPanel={setPanel}
+      onCompare={onCompare} onGuide={onGuide} />)}
 
     {panel && <ProductPanel id={panel} lookupProduct={lookupProduct} started={startedIds.includes(panel)}
       onClose={() => setPanel(null)} onFullPage={key => onOpenProduct(key, 'plan')} />}
