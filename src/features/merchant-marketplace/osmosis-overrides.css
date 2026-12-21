@@ -551,3 +551,11 @@
 /* Dec 21: offer as the Osmosis outline badge (neutral) */
 .lim-store .bgp-badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;border:1px solid var(--border);border-radius:999px;color:var(--foreground);font-size:12px;line-height:16px;font-weight:500;white-space:nowrap}
 .lim-store .bgp-listing-meta{gap:8px}
+
+/* Dec 21: compare like Square: no label column, products share the full width, each cell carries its row label */
+.lim-store .bgp-cmpp-heads,.lim-store .bgp-cmpp-row{grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:32px}
+.lim-store .bgp-cmpp-gutter,.lim-store .bgp-cmpp-label{display:none}
+.lim-store .bgp-cmpp-cell::before{content:attr(data-label);display:block;margin-bottom:6px;color:var(--muted-foreground);font-size:12px;line-height:16px;font-weight:500}
+.lim-store .bgp-cmpp-row{padding:16px 0}
+@media (max-width:767px){.lim-store .bgp-cmpp-heads,.lim-store .bgp-cmpp-row{column-gap:12px}.lim-store .bgp-cmpp-row{padding:12px 0}}
+.lim-store .bgp-cmpp .bgp-offer{height:20px;padding:0 8px;border:1px solid var(--border);background:none;color:var(--foreground);font-weight:500}
