@@ -7,16 +7,6 @@ import './growth-landing.css'
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
-function useCycle(length, delay = 2800) {
-  const [index, setIndex] = useState(0)
-  useEffect(() => {
-    if (reducedMotion()) return
-    const timer = setInterval(() => setIndex(value => (value + 1) % length), delay)
-    return () => clearInterval(timer)
-  }, [length, delay])
-  return index
-}
-
 function useReveal() {
   const ref = useRef(null)
   const [shown, setShown] = useState(false)
@@ -48,7 +38,6 @@ function Step({ index, title, text, children }) {
 
 export default function GrowthLanding({ onStart }) {
   const deck = pick(['kitchen', 'customers', 'orders'])
-  const front = useCycle(deck.length, 3200)
   const asks = pick(['customers', 'kitchen', 'orders'])
   const fit = productsFor('customers')[0]
   const end = useRef(null)
@@ -72,16 +61,6 @@ export default function GrowthLanding({ onStart }) {
       </div>
       <div className="gl-scene" aria-hidden="true">
         <img className="gl-merchant" src={merchant} alt="" />
-        <div className="gl-floats">
-          {deck.map(([id, label, icon], i) => {
-            const [highlight, tail] = outcomes[id]
-            return <div key={id} className={`gl-float${i === front ? ' is-on' : ''}`}>
-              <span className="gl-chip"><span><Icon file={icon} /></span>{label}</span>
-              <strong><em>{highlight}</em> {tail}</strong>
-              <span className="gl-float-tools">{productsFor(id).slice(0, 3).map(([key, , , logo]) => <Logo key={key} logo={logo} />)}</span>
-            </div>
-          })}
-        </div>
       </div>
     </section>
 

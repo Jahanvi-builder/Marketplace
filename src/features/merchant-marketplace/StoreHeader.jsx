@@ -8,15 +8,22 @@ export const merchantProfile = { type: 'Restaurant', area: 'Mehrauli', device: '
 // Subpages add a back button and breadcrumbs above the title.
 export default function StoreHeader({ title, crumbs, onBack, titleRef, onGuide, sub = false }) {
   const guide = () => onGuide ? onGuide('Help me grow my restaurant') : window.dispatchEvent(new CustomEvent('guide:open'))
-  return <header className={`ps-header${sub ? ' ps-header--sub bgp-header' : ''}`}>
+  const guideButton = <button className="ps-guide" aria-label="Ask Guide" onClick={guide}><img src={guideLogo} alt="" /><span>Ask Guide</span></button>
+
+  // Subpages: one row. Back, where you are, Ask Guide. The page name is the last breadcrumb.
+  if (sub) return <header className="ps-header ps-header--sub bgp-header">
+    <nav aria-label="Breadcrumb" className="ps-crumbs">
+      <button className="ps-back" aria-label="Go back" onClick={onBack}><ArrowLeft size={16} aria-hidden="true" /></button>
+      {crumbs.slice(0, -1).map(([label, onClick]) => <span key={label} className="ps-crumb">
+        <button onClick={onClick}>{label}</button><span aria-hidden="true">/</span>
+      </span>)}
+      <h1 id="lim-page-title" tabIndex={-1} ref={titleRef} aria-current="page">{title}</h1>
+    </nav>
+    {guideButton}
+  </header>
+
+  return <header className="ps-header">
     <div className="ps-header-main">
-      {crumbs && <nav aria-label="Breadcrumb" className="ps-crumbs">
-        <button className="ps-back" aria-label="Go back" onClick={onBack}><ArrowLeft size={16} aria-hidden="true" /></button>
-        {crumbs.map(([label, onClick], i) => <span key={label} className="ps-crumb">
-          {i > 0 && <span aria-hidden="true">/</span>}
-          {onClick ? <button onClick={onClick}>{label}</button> : <span aria-current="page">{label}</span>}
-        </span>)}
-      </nav>}
       <h1 id="lim-page-title" tabIndex={-1} ref={titleRef}>{title}</h1>
       <div className="ps-meta">
         <span><Shop size={16} aria-hidden="true" />{merchantProfile.type}</span>
@@ -24,6 +31,6 @@ export default function StoreHeader({ title, crumbs, onBack, titleRef, onGuide, 
         <span><MapPoint size={16} aria-hidden="true" />{merchantProfile.area}</span>
       </div>
     </div>
-    <button className="ps-guide" aria-label="Ask Guide" onClick={guide}><img src={guideLogo} alt="" /><span>Ask Guide</span></button>
+    {guideButton}
   </header>
 }

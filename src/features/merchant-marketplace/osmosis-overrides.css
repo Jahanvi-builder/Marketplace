@@ -295,3 +295,31 @@
   .lim-store .bgp-choices-wrap--collapsed .bgp-tiles{max-height:calc(132px * 3.45 + 12px * 3)}
   .lim-store .bgp-solutions{padding-top:24px}
 }
+
+/* ---------- Agentation round 2 ---------- */
+/* Subpage header: a single row, the page name is the last breadcrumb */
+.lim-store .ps-header--sub{align-items:center;padding:14px 20px}
+.lim-store .ps-header--sub .ps-crumbs{min-width:0;flex:1}
+.lim-store .ps-header--sub h1{min-width:0;font-size:14px;line-height:20px;font-weight:500;letter-spacing:0;color:var(--foreground)}
+/* Picker: count and Proceed sit beside the question */
+.lim-store .bgp-board-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.lim-store .bgp-board-title{display:grid;gap:8px;min-width:0}
+.lim-store .bgp-board .bgp-actions{position:static;flex:none;margin:0;padding:0;border:0;background:none}
+/* Plan: icon only on challenge cards, outcome heading on one line, no closing band */
+.lim-store .bgp-challenge{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto;align-items:center;column-gap:12px;row-gap:2px}
+.lim-store .bgp-challenge-icon{grid-column:1;grid-row:1/3;width:36px;height:36px}
+.lim-store .bgp-challenge-label{grid-column:2;grid-row:1}
+.lim-store .bgp-challenge-meta{grid-column:2;grid-row:2}
+.lim-store .bgp-solutions-head{align-items:center}
+.lim-store .bgp-solutions-head>div:first-child{min-width:0}
+.lim-store .bgp-solutions-head h2{max-width:none;overflow:hidden;font-size:clamp(22px,2.2vw,32px);text-overflow:ellipsis;white-space:nowrap}
+.lim-store .bgp-group-actions{flex:none}
+@media (max-width:1023px){
+  .lim-store .ps-header--sub{padding:8px 8px 8px 4px}
+  .lim-store .ps-header--sub .ps-crumbs>h1{display:block;flex:1;overflow:hidden;font-size:18px;line-height:28px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+  .lim-store .bgp-board-head{display:grid}
+  .lim-store .bgp-board .bgp-actions{position:fixed;inset:auto 0 0;z-index:30;display:flex;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:var(--card)}
+  .lim-store .bgp-board .bgp-actions .lim-primary{flex:1}
+  .lim-store .bgp-board{padding-bottom:84px}
+  .lim-store .bgp-solutions-head h2{white-space:normal}
+}

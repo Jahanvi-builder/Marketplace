@@ -31,17 +31,19 @@ const catalog = {
   limetray: ['LimeTray Merge', 'Bring delivery orders into your POS and update menus from one place.', '64929.png', 'Free'],
   shipping: ['Shiprocket', 'Coordinate deliveries and keep track of your orders.', '1779f.png', 'Custom pricing'],
   'campaign-agent': ['Campaign Analyser', 'Understand how your marketing campaigns are performing.', 'campaign-icon.svg', 'Free'],
+  intercom: ['Intercom', 'Reply to customer messages from your website and apps in one inbox.', 'a1a50.png', 'Plans available'],
+  'zoho-books': ['Zoho Books', 'Bring your invoices, expenses and business accounts together.', 'a13cd.png', 'Plans available'],
 }
 
 const solutions = {
-  customers: ['google-ads', 'meta-ads', 'campaign-agent'],
+  customers: ['google-ads', 'meta-ads', 'campaign-agent', 'intercom'],
   posters: ['meta-ads', 'google-ads'],
-  orders: ['urbanpiper', 'petpooja-orders', 'limetray', 'shipping'],
+  orders: ['urbanpiper', 'petpooja-orders', 'limetray', 'shipping', 'petpooja-pos'],
   staff: ['pagarbook'],
   kitchen: ['petpooja-pos', 'restroworks', 'pagarbook'],
   waste: ['restroworks', 'petpooja-pos'],
-  bookings: ['google-ads', 'meta-ads', 'campaign-agent'],
-  stock: ['petpooja-pos', 'restroworks'],
+  bookings: ['google-ads', 'meta-ads', 'campaign-agent', 'intercom'],
+  stock: ['petpooja-pos', 'restroworks', 'zoho-books'],
   dispatch: ['urbanpiper', 'limetray', 'petpooja-orders', 'shipping'],
 }
 
@@ -77,8 +79,16 @@ function ChallengePicker({ selected, onToggle, onProceed }) {
 
   return <section className="bgp-board" aria-labelledby="bgp-challenges">
     <header className="bgp-board-head">
-      <h2 id="bgp-challenges">What’s slowing your <span>restaurant</span> down?</h2>
-      <p>Pick up to 3 challenges and we’ll help you build a plan to solve them.</p>
+      <div className="bgp-board-title">
+        <h2 id="bgp-challenges">What’s slowing your <span>restaurant</span> down?</h2>
+        <p>Pick up to 3 challenges and we’ll help you build a plan to solve them.</p>
+      </div>
+      <div className="bgp-actions">
+        <span key={nudge} className={`bgp-count${nudge ? ' bgp-count--nudge' : ''}${selected.length ? ' bgp-count--on' : ''}`} aria-live="polite">
+          Selected {selected.length}/3
+        </span>
+        <button className="lim-primary" disabled={!selected.length} onClick={onProceed}>Proceed</button>
+      </div>
     </header>
     <div className={`bgp-choices-wrap${expanded ? '' : ' bgp-choices-wrap--collapsed'}`}>
       <div className="bgp-tiles" id="bgp-choices">
@@ -99,12 +109,6 @@ function ChallengePicker({ selected, onToggle, onProceed }) {
       <button className="bgp-reveal" aria-expanded={expanded} aria-controls="bgp-choices" onClick={() => setExpanded(value => !value)}>
         {expanded ? 'View less' : 'View all'} <ChevronDown size={16} aria-hidden="true" />
       </button>
-    </div>
-    <div className="bgp-actions">
-      <span key={nudge} className={`bgp-count${nudge ? ' bgp-count--nudge' : ''}${selected.length ? ' bgp-count--on' : ''}`} aria-live="polite">
-        Selected {selected.length}/3
-      </span>
-      <button className="lim-primary" disabled={!selected.length} onClick={onProceed}>Proceed</button>
     </div>
   </section>
 }
@@ -293,7 +297,6 @@ function GrowthPlanResults({ chosen, onEdit, onOpenProduct, onGuide, lookupProdu
         <div className="bgp-challenges" role="tablist" aria-label="Your challenges">
           {chosen.map(([cid, label, cicon], index) => <button key={cid} role="tab" id={`bgp-tab-${cid}`} aria-controls="bgp-solutions"
             aria-selected={cid === id} className="bgp-challenge" style={{ '--i': index }} onClick={() => choose(cid)}>
-            <span className="bgp-challenge-num">{String(index + 1).padStart(2, '0')}</span>
             <span className="bgp-challenge-icon"><Icon file={cicon} /></span>
             <span className="bgp-challenge-label">{label}</span>
             <span className="bgp-challenge-meta">{startedChallenge(cid) && <i className="bgp-dot" aria-label="Started" />}{solutions[cid].length} {solutions[cid].length === 1 ? 'solution' : 'solutions'}</span>
@@ -305,7 +308,6 @@ function GrowthPlanResults({ chosen, onEdit, onOpenProduct, onGuide, lookupProdu
     <section id="bgp-solutions" role="tabpanel" aria-labelledby={`bgp-tab-${id}`} className={`bgp-solutions bgp-tone-${chosen.indexOf(challenge)}`} key={id}>
       <header className="bgp-solutions-head">
         <div>
-          <span className="bgp-solutions-eyebrow">{products.length} {products.length === 1 ? 'solution' : 'solutions'} for this challenge</span>
           <h2><span>{highlight}</span> {tail}</h2>
         </div>
         <div className="bgp-group-actions">
@@ -320,10 +322,6 @@ function GrowthPlanResults({ chosen, onEdit, onOpenProduct, onGuide, lookupProdu
       {products.length > 1 && <CompareDialog dialogRef={compare} challenge={challenge} products={products} onSelect={setPanel} />}
     </section>
 
-    <section className="bgp-closing">
-      <h2>Want to explore more solutions for your business?</h2>
-      <button className="bgp-secondary" onClick={() => onGuide('Show me more tools for my restaurant')}><Icon file="ea8ee.png" /> Ask Guide</button>
-    </section>
     {panel && <ProductPanel id={panel} lookupProduct={lookupProduct} started={startedIds.includes(panel)}
       onClose={() => setPanel(null)} onFullPage={key => onOpenProduct(key, 'plan')} />}
   </div>
