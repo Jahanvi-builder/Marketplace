@@ -165,29 +165,76 @@ function ProductCard({ product, index, started, active, onSelect }) {
   </li>
 }
 
+function useCompareLimit() {
+  const query = '(max-width: 639px)'
+  const [small, setSmall] = useState(() => window.matchMedia?.(query).matches)
+  useEffect(() => {
+    const list = window.matchMedia?.(query)
+    if (!list) return
+    const onChange = event => setSmall(event.matches)
+    list.addEventListener('change', onChange)
+    return () => list.removeEventListener('change', onChange)
+  }, [])
+  return small ? 2 : 3
+}
+
+// Compare that scales: every option sits in a picker row, and the table only shows the few you choose.
 function CompareDialog({ dialogRef, challenge, products, onSelect }) {
-  const [id, label, icon] = challenge
-  return <dialog ref={dialogRef} className="lim-walkthrough bgp-compare" aria-labelledby={`bgp-compare-${id}`}>
-    <div className="bgp-compare-head">
-      <span className="bgp-group-icon"><Icon file={icon} /></span>
-      <h2 id={`bgp-compare-${id}`}>{label}</h2>
+  const [id, label] = challenge
+  const limit = useCompareLimit()
+  const [picked, setPicked] = useState(() => products.slice(0, 3).map(([key]) => key))
+  const shown = picked.slice(0, limit)
+  const columns = shown.map(key => products.find(([k]) => k === key)).filter(Boolean)
+  const full = shown.length >= limit
+
+  function toggle(key) {
+    setPicked(list => list.includes(key)
+      ? (list.length > 1 ? list.filter(item => item !== key) : list)
+      : [...list.slice(0, limit), key].slice(-limit))
+  }
+
+  const rows = [
+    ['What it does', ([, , summary]) => summary],
+    ['Offer', ([, , , , offer]) => <strong className="bgp-offer">{offer}</strong>],
+    ['Rating', () => <span className="bgp-rating"><Icon file="60ab7.svg" /> 4.6 (59) · Sample</span>],
+  ]
+
+  return <dialog ref={dialogRef} className="bgp-cmp" aria-labelledby={`bgp-compare-${id}`}>
+    <header className="bgp-cmp-head">
+      <div>
+        <h2 id={`bgp-compare-${id}`}>Compare solutions</h2>
+        <p>{label}</p>
+      </div>
+      <form method="dialog"><button className="bgp-ghost-close" aria-label="Close comparison"><X size={18} aria-hidden="true" /></button></form>
+    </header>
+    {products.length > limit && <div className="bgp-cmp-pick">
+      <p>Choose up to {limit} to compare</p>
+      <div className="bgp-cmp-chips" role="group" aria-label="Solutions to compare">
+        {products.map(([key, name, , logo]) => {
+          const on = shown.includes(key)
+          return <button key={key} type="button" className="bgp-cmp-chip" aria-pressed={on} onClick={() => toggle(key)}>
+            <Logo logo={logo} /><span>{name}</span>{on && <Check size={14} aria-hidden="true" />}
+          </button>
+        })}
+      </div>
+      {full && <span className="sr-only" aria-live="polite">Picking another replaces the oldest choice.</span>}
+    </div>}
+    <div className="bgp-cmp-body">
+      <div className="bgp-cmp-grid" style={{ '--cols': columns.length }}>
+        <div className="bgp-cmp-corner" aria-hidden="true" />
+        {columns.map(([key, name, , logo]) => <div key={key} className="bgp-cmp-col-head">
+          <Logo logo={logo} /><strong>{name}</strong>
+        </div>)}
+        {rows.map(([title, value]) => <div key={title} className="bgp-cmp-row" style={{ display: 'contents' }}>
+          <div className="bgp-cmp-label">{title}</div>
+          {columns.map(product => <div key={product[0]} className="bgp-cmp-cell" data-label={title}>{value(product)}</div>)}
+        </div>)}
+        <div className="bgp-cmp-corner" aria-hidden="true" />
+        {columns.map(([key, name]) => <div key={key} className="bgp-cmp-cell bgp-cmp-action">
+          <button className="bgp-secondary" aria-label={`View ${name}`} onClick={() => { dialogRef.current.close(); onSelect(key) }}>View details</button>
+        </div>)}
+      </div>
     </div>
-    <div className="bgp-table-wrap">
-      <table className="bgp-table" style={{ '--cols': products.length }}>
-        <thead><tr><th scope="col"><span className="sr-only">Detail</span></th>
-          {products.map(([key, name, , logo]) => <th key={key} scope="col"><Logo logo={logo} /><span>{name}</span></th>)}
-        </tr></thead>
-        <tbody>
-          <tr><th scope="row">What it does</th>{products.map(([key, , summary]) => <td key={key}>{summary}</td>)}</tr>
-          <tr><th scope="row">Rating</th>{products.map(([key]) => <td key={key}><span className="bgp-rating"><Icon file="60ab7.svg" /> 4.6 (59) · Sample</span></td>)}</tr>
-          <tr><th scope="row">Offer</th>{products.map(([key, , , , offer]) => <td key={key}><strong className="bgp-offer">{offer}</strong></td>)}</tr>
-          <tr className="bgp-table-actions"><td />{products.map(([key, name]) => <td key={key}>
-            <button className="bgp-secondary" aria-label={`Open ${name}`} onClick={() => { dialogRef.current.close(); onSelect(key) }}>Open</button>
-          </td>)}</tr>
-        </tbody>
-      </table>
-    </div>
-    <form method="dialog"><button className="bgp-close" aria-label="Close comparison">×</button></form>
   </dialog>
 }
 

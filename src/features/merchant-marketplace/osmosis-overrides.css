@@ -378,3 +378,52 @@
 .lim-store .bgp-check-mark .bgp-spinner{width:18px;height:18px}
 @media (max-width:1023px){.lim-store .bgp-check{min-height:calc(100dvh - 56px)}}
 @media (prefers-reduced-motion:reduce){.lim-store .bgp-check::before{animation:none}}
+
+/* Compare v2: pick which options to compare, the table never grows past 3 columns (2 on phones) */
+.lim-store dialog.bgp-cmp{width:min(960px,calc(100% - 48px));max-width:none;max-height:min(86dvh,820px);margin:auto;padding:0;border:0;border-radius:var(--radius-2xl);background:var(--card);color:var(--foreground);overflow:hidden;box-shadow:var(--shadow-xl)}
+.lim-store dialog.bgp-cmp[open]{display:flex;flex-direction:column;animation:bgp-cmp-in .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes bgp-cmp-in{from{opacity:0;transform:translateY(8px) scale(.99)}}
+.lim-store dialog.bgp-cmp::backdrop{background:#0c0c0966}
+.lim-store .bgp-cmp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 20px 16px 24px}
+.lim-store .bgp-cmp-head h2{margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+.lim-store .bgp-cmp-head p{margin:2px 0 0;color:var(--muted-foreground);font-size:14px;line-height:20px}
+.lim-store .bgp-cmp-head form{margin:0}
+.lim-store .bgp-cmp-pick{display:grid;gap:10px;padding:0 24px 16px;border-bottom:1px solid var(--muted)}
+.lim-store .bgp-cmp-pick p{margin:0;color:var(--muted-foreground);font-size:14px;line-height:20px}
+.lim-store .bgp-cmp-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:0 24px 2px}
+.lim-store .bgp-cmp-chips::-webkit-scrollbar{display:none}
+.lim-store .bgp-cmp-chip{flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 6px;border:1px solid var(--border);border-radius:var(--radius-pill);background:var(--card);color:var(--foreground);font:inherit;font-size:14px;font-weight:500;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease}
+.lim-store .bgp-cmp-chip:hover{border-color:var(--ring)}
+.lim-store .bgp-cmp-chip[aria-pressed=true]{border-color:var(--primary);background:color-mix(in oklab,var(--secondary) 60%,white)}
+.lim-store .bgp-cmp-chip svg{color:var(--primary)}
+.lim-store .bgp-cmp-chip .bgp-product-logo{width:28px;height:28px;border-radius:50%;background:var(--muted)}
+.lim-store .bgp-cmp-chip .bgp-product-logo img{width:18px;height:18px}
+.lim-store .bgp-cmp-body{overflow:auto;padding:8px 24px 24px}
+.lim-store .bgp-cmp-grid{display:grid;grid-template-columns:140px repeat(var(--cols),minmax(0,1fr));column-gap:16px}
+.lim-store .bgp-cmp-col-head{position:sticky;top:0;z-index:1;display:grid;justify-items:start;align-content:start;gap:10px;padding:12px 0 16px;background:var(--card)}
+.lim-store .bgp-cmp-col-head .bgp-product-logo{width:48px;height:48px;border-radius:var(--radius-lg);background:var(--muted)}
+.lim-store .bgp-cmp-col-head .bgp-product-logo img{width:32px;height:32px}
+.lim-store .bgp-cmp-col-head strong{font-size:16px;line-height:22px;font-weight:600}
+.lim-store .bgp-cmp-corner{position:sticky;top:0;background:var(--card)}
+.lim-store .bgp-cmp-label,.lim-store .bgp-cmp-cell{padding:14px 0;border-top:1px solid var(--muted);font-size:14px;line-height:20px}
+.lim-store .bgp-cmp-label{color:var(--muted-foreground);font-weight:500}
+.lim-store .bgp-cmp-cell{color:var(--foreground)}
+.lim-store .bgp-cmp-action{padding-top:16px}
+.lim-store .bgp-cmp-action .bgp-secondary{width:100%;height:36px}
+.lim-store .bgp-cmp .bgp-rating{display:inline-flex;align-items:center;gap:4px;color:var(--muted-foreground);font-size:14px}
+.lim-store .bgp-cmp .bgp-rating img{width:14px;height:14px}
+@media (max-width:639px){
+  .lim-store dialog.bgp-cmp{width:100%;max-height:90dvh;margin:auto 0 0;border-radius:24px 24px 0 0}
+  .lim-store dialog.bgp-cmp[open]{animation:bgp-sheet-in .28s cubic-bezier(.2,.8,.2,1)}
+  @keyframes bgp-sheet-in{from{transform:translateY(40px);opacity:.6}}
+  .lim-store .bgp-cmp-head{padding:16px 16px 12px 20px}
+  .lim-store .bgp-cmp-pick{padding:0 20px 12px}
+  .lim-store .bgp-cmp-chips{margin:0 -20px;padding:0 20px 2px}
+  .lim-store .bgp-cmp-body{padding:4px 20px calc(20px + env(safe-area-inset-bottom))}
+  .lim-store .bgp-cmp-grid{grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:12px}
+  .lim-store .bgp-cmp-corner,.lim-store .bgp-cmp-label{display:none}
+  .lim-store .bgp-cmp-cell[data-label]::before{content:attr(data-label);display:block;margin-bottom:4px;color:var(--muted-foreground);font-size:12px;font-weight:500}
+  .lim-store .bgp-cmp-col-head strong{font-size:14px;line-height:20px}
+}
+@media (prefers-reduced-motion:reduce){.lim-store dialog.bgp-cmp[open]{animation:none}}
+@media (min-width:640px){.lim-store .bgp-cmp-chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0}}
