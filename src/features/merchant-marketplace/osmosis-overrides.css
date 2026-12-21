@@ -427,3 +427,28 @@
 }
 @media (prefers-reduced-motion:reduce){.lim-store dialog.bgp-cmp[open]{animation:none}}
 @media (min-width:640px){.lim-store .bgp-cmp-chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0}}
+
+/* ---------- Breakpoints, Osmosis style (640 / 768 / 1024 / 1280) ---------- */
+/* Below 1024: section headings start on the left, like every Osmosis page */
+@media (max-width:1023px){
+  .lim-store .bgp-solutions-head{flex-direction:column;align-items:flex-start;gap:12px}
+  .lim-store .bgp-solutions-head h2{white-space:normal}
+  .lim-store .bgp-group-actions{padding-top:0}
+}
+/* 768 to 1023 (tablet): two columns of solutions, three challenge tiles, three how-it-works steps */
+@media (min-width:768px) and (max-width:1023px){
+  .lim-store .bgp-products{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lim-store .bgp-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lim-store .gl-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:none}
+  .lim-store .gl-step-art{height:170px}
+}
+/* 640 to 767 (large phone): two steps per row */
+@media (min-width:640px) and (max-width:767px){
+  .lim-store .gl-steps{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+}
+/* Side panel docked from 1280 shares the row; solutions drop to one column only when there's no room */
+@media (min-width:1280px){
+  .lim-store .bgp-content--split .bgp-products{grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}
+}
+.lim-store .gl-step,.lim-store .gl-step-art{min-width:0}
+@media (min-width:640px) and (max-width:1023px){.lim-store .gl-art-plan,.lim-store .gl-art-ask{transform:scale(.85)}}
