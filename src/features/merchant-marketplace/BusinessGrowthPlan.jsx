@@ -125,8 +125,8 @@ function PlanBuilder({ chosen, onDone }) {
   const STEP = 1100
   const steps = [
     { id: 'context', icon: <Store size={18} aria-hidden="true" />, label: 'Reading your business', chips: [merchantProfile.type, merchantProfile.area, merchantProfile.device] },
-    ...chosen.map(([id, label, icon]) => ({ id, icon: <Icon file={icon} />, label: `Matching tools for “${label.toLowerCase()}”` })),
-    { id: 'fit', icon: <ShieldTick size={18} aria-hidden="true" />, label: `Keeping tools that work with your ${merchantProfile.device}` },
+    ...chosen.map(([id, label, icon]) => ({ id, icon: <Icon file={icon} />, label: `Finding ways to ${outcomes[id][0].toLowerCase()}` })),
+    { id: 'fit', icon: <ShieldTick size={18} aria-hidden="true" />, label: `Checking what works with your ${merchantProfile.device}` },
   ]
   const ready = stage > steps.length
 
@@ -141,26 +141,26 @@ function PlanBuilder({ chosen, onDone }) {
   const state = index => ready || stage > index + 1 ? 'done' : stage === index + 1 ? 'active' : 'waiting'
   const matched = index => ready || stage > index + 1
 
-  return <section className={`bgp-builder2${ready ? ' is-ready' : ''}`} aria-labelledby="bgp-builder-title" aria-busy={!ready}>
-    <div className="bgp-builder-glow" aria-hidden="true" />
-    <div className="bgp-builder2-steps">
+  return <section className={`bgp-builder3${ready ? ' is-ready' : ''}`} aria-labelledby="bgp-builder-title" aria-busy={!ready}>
+    <header className="bgp-builder3-head">
       <h2 id="bgp-builder-title">{ready ? 'Your growth plan is ready' : 'Building your growth plan'}</h2>
-      <p className="bgp-builder-sub">For your {merchantProfile.type.toLowerCase()} in {merchantProfile.area}, around the {chosen.length === 1 ? 'challenge' : `${chosen.length} challenges`} you picked.</p>
+      <p>For your {merchantProfile.type.toLowerCase()} in {merchantProfile.area}</p>
+    </header>
+    <div className="bgp-preview" aria-hidden="true">
+      {chosen.map(([id, label, icon], index) => <div key={id} className={`bgp-preview-row${matched(index + 1) ? ' is-matched' : ''}${stage === index + 2 && !ready ? ' is-working' : ''}`}>
+        <span className="bgp-preview-icon"><Icon file={icon} /></span>
+        <span className="bgp-preview-text"><strong>{outcomes[id][0]}</strong><small>{label}</small></span>
+        <span className="bgp-build-logos">{productsFor(id).slice(0, 3).map(([key, , , logo], i) => <span key={key} style={{ '--i': i }}><Logo logo={logo} /></span>)}</span>
+      </div>)}
+    </div>
+    <div className="bgp-builder3-foot">
       <div className="bgp-build-progress" role="progressbar" aria-label="Building your plan" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={Math.min(stage, steps.length)}>
         <span style={{ width: `${ready ? 100 : Math.max(4, (Math.max(stage - 1, 0) + 0.5) / steps.length * 100)}%` }} />
       </div>
       <p className="bgp-build-status" aria-live="polite">
         <span className="bgp-build-status-icon" aria-hidden="true">{ready ? <Check size={16} /> : <span className="bgp-spinner" />}</span>
-        <span key={ready ? 'ready' : stage}>{ready ? 'Plan ready, opening it now' : steps[Math.max(stage - 1, 0)].label}</span>
+        <span key={ready ? 'ready' : stage}>{ready ? 'Opening your plan' : steps[Math.max(stage - 1, 0)].label}</span>
       </p>
-    </div>
-    <div className="bgp-preview" aria-hidden="true">
-      <span className="bgp-preview-label">Your plan</span>
-      {chosen.map(([id, label, icon], index) => <div key={id} className={`bgp-preview-row${matched(index + 1) ? ' is-matched' : ''}`}>
-        <span className="bgp-preview-icon"><Icon file={icon} /></span>
-        <span className="bgp-preview-text"><strong>{outcomes[id][0]}</strong><small>{label}</small></span>
-        <span className="bgp-build-logos">{productsFor(id).map(([key, , , logo], i) => <span key={key} style={{ '--i': i }}><Logo logo={logo} /></span>)}</span>
-      </div>)}
     </div>
   </section>
 }

@@ -323,3 +323,21 @@
   .lim-store .bgp-board{padding-bottom:84px}
   .lim-store .bgp-solutions-head h2{white-space:normal}
 }
+
+/* Builder v4: one centred column. Heading, the plan box filling in, progress under it. */
+.lim-store .bgp-builder3{display:grid;justify-items:center;align-content:center;gap:24px;min-height:calc(100dvh - 160px);padding:24px 0 48px}
+.lim-store .bgp-builder3-head{display:grid;gap:6px;text-align:center}
+.lim-store .bgp-builder3-head h2{margin:0;font-size:28px;line-height:36px;font-weight:600;letter-spacing:-.02em}
+.lim-store .bgp-builder3-head p{margin:0;color:var(--muted-foreground);font-size:16px;line-height:24px}
+.lim-store .bgp-builder3 .bgp-preview{width:min(560px,100%);padding:12px;gap:8px;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s ease}
+.lim-store .bgp-builder3 .bgp-preview-row{transition:background-color .3s ease,border-color .3s ease}
+.lim-store .bgp-builder3 .bgp-preview-row.is-working{border-color:var(--ring);background:var(--card)}
+.lim-store .bgp-builder3.is-ready .bgp-preview{transform:translateY(-6px) scale(1.01)}
+.lim-store .bgp-builder3-foot{display:grid;justify-items:center;gap:10px;width:min(420px,100%)}
+.lim-store .bgp-builder3 .bgp-build-progress{width:100%;margin:0}
+.lim-store .bgp-builder3 .bgp-build-status{text-align:center}
+@media (max-width:1023px){
+  .lim-store .bgp-builder3{min-height:calc(100dvh - 140px);gap:20px}
+  .lim-store .bgp-builder3-head h2{font-size:24px;line-height:32px}
+}
+@media (prefers-reduced-motion:reduce){.lim-store .bgp-builder3 .bgp-preview{transition:none;transform:none}}
