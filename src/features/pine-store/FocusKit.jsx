@@ -88,7 +88,7 @@ export function SolutionList({ title, onCompare, children }) {
 }
 
 // F7. Experimental shelf below the challenge cards, App Store style. Switchable.
-export function PopularShelf({ items, onView, note = 'Sample data for the demo.' }) {
+export function PopularShelf({ items, onView, note }) {
   return <section className="psk-pshelf" aria-labelledby="psk-pshelf-title">
     <h2 id="psk-pshelf-title" className="psk-h2">Popular with restaurants like yours</h2>
     <ul className="psk-pshelf-list">
