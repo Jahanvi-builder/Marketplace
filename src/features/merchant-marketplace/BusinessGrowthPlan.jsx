@@ -157,14 +157,14 @@ function PlanBuilder({ chosen, onDone }) {
 export function ProductCard({ product, index, started, active, onSelect }) {
   const [key, name, summary, logo, offer] = product
   return <li style={{ '--i': index }}>
-    <button className={`bgp-product bgp-listing${active ? ' is-active' : ''}`} onClick={() => onSelect(key)} aria-label={`${name}. ${offer}. Open details`}>
+    <button className={`bgp-product bgp-listing${active ? ' is-active' : ''}`} onClick={() => onSelect(key)} aria-label={`${name}. ${started ? (typeof started === 'string' ? started : 'Requested') : offer}. Open details`}>
       <span className="bgp-listing-art"><Logo logo={logo} /></span>
       <span className="bgp-product-copy">
         <strong>{name}</strong>
         <span>{summary}</span>
-        <span className="bgp-listing-meta"><span className="bgp-listing-users"><Users size={12} aria-hidden="true" /></span><span>{activeUsers(key)} active users</span><span className="bgp-badge">{offer}</span></span>
+        <span className="bgp-listing-meta"><span className="bgp-listing-users"><Users size={12} aria-hidden="true" /></span><span>{activeUsers(key)} active users</span>{started ? <span className="bgp-started bgp-started--meta">{typeof started === 'string' ? started : 'Requested'}</span> : <span className="bgp-badge">{offer}</span>}</span>
       </span>
-      {started ? <span className="bgp-started">{typeof started === 'string' ? started : 'Requested'}</span> : <span className="bgp-product-arrow" aria-hidden="true"><ChevronRight size={18} /></span>}
+      <span className="bgp-product-arrow" aria-hidden="true"><ChevronRight size={18} /></span>
     </button>
   </li>
 }
