@@ -37,7 +37,7 @@
   .lim-store .psk-focus-store .ps-header.has-action .ps-meta,.lim-store .psk-focus-store .ps-header.has-action .ps-guide:not(.ps-action){display:none}
   .lim-store .psk-focus-store .ps-header.has-action h1{white-space:normal;font-size:20px;line-height:28px}
   .lim-store .psk-focus-store .ps-header.has-action .ps-action{height:44px;padding:0 14px;border-radius:var(--radius-full,999px);background:var(--card)}
-  .lim-store .psk-focus-store .ps-header.has-action + .psk-fscreen{padding-top:16px}
+  /* same 24px top spacing as every other screen */
 }
 .lim-store .psk-focus-pick .psk-pickbar-note:empty{display:none}
 /* Web: the quick look splits the page (menu | page | panel) instead of covering it, so nothing is cut off */
@@ -96,3 +96,7 @@
    The heads now end in a short white fade instead of a hard line, so rows fade out as they pass under. */
 .lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-heads{border-bottom:0}
 .lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-heads::after{content:"";position:absolute;left:0;right:0;top:100%;height:24px;background:linear-gradient(#fff,rgb(255 255 255 / 0));pointer-events:none}
+/* Phones: the quick look is a full sheet, so it covers the bottom menu like any modal sheet */
+@media (max-width:1023px){.app-shell:has(.psk-focus-store.has-panel) :is(.m-bottom,.m-bottom-fade){display:none}}
+/* Phones: the pinned build button runs the full width of the page */
+@media (max-width:1023px){.lim-store .psk-focus-pick--bottom .psk-pickbar{align-items:stretch}.lim-store .psk-focus-pick--bottom .psk-pickbar .psk-btn{width:100%;max-width:none}}
