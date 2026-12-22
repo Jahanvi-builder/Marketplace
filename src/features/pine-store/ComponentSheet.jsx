@@ -93,7 +93,7 @@ function PanelDemo() {
       <p className="psk-body psk-muted">Page content sits beside the panel from 1024px. Below that the panel covers the screen.</p>
       {!open && <button type="button" className="psk-btn psk-btn--secondary" onClick={() => setOpen(true)}>Open panel</button>}
     </div>
-    {open && <SidePanel product={product} why="Why it fits: you picked online orders" facts={facts(product[0])}
+    {open && <SidePanel product={product} facts={facts(product[0])}
       requested={requested} closing={closing} onRequest={() => setRequested(true)} onFullPage={() => {}} onClose={close} />}
   </>
 }
@@ -171,7 +171,7 @@ export default function ComponentSheet() {
     </Section>
 
     <Section id="c11" title="Shelf, with C12 solution rows (PineOne listing card)" states="rows: default, hover, pressed, requested" notes="The shelf title opens all solutions and compare. Rows keep the PineOne hover: the row fills, art turns white, chevron top right.">
-      <Shelf title="Solutions for online orders" why="Why: you picked online orders" onOpenAll={() => {}}>
+      <Shelf title="Solutions for online orders" onOpenAll={() => {}}>
         {orders.slice(0, 4).map((product, index) => <SolutionRow key={product[0]} product={product} index={index} started={index === 2} onSelect={() => {}} />)}
       </Shelf>
     </Section>

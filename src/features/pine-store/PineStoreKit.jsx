@@ -32,11 +32,11 @@ export function ContextLine({ label = 'Your challenges', items, onEdit }) {
   </p>
 }
 
-// C3. Pick-up-to-3 tile. The whole tile toggles. At 3 picks the rest dim; desktop shows why on hover.
+// C3. Pick-up-to-3 tile. The whole tile toggles. At 3 picks the rest dim; desktop explains the limit on hover.
 export function ChallengeTile({ icon, label, selected = false, disabled = false, hidden = false, index = 0, onToggle, className }) {
   return <button type="button" className={cx('psk-tile', className)} style={{ '--i': index }}
     aria-pressed={selected} aria-disabled={disabled || undefined} inert={hidden || undefined}
-    data-why={disabled ? 'You can pick up to 3' : undefined} onClick={onToggle}>
+    data-hint={disabled ? 'You can pick up to 3' : undefined} onClick={onToggle}>
     <span className="psk-tile-top">
       <RoundIcon icon={icon} />
       <span className="psk-tile-mark" aria-hidden="true">{selected && <Check size={14} />}</span>
@@ -162,11 +162,10 @@ export function ChallengeCard({ icon, label, outcome, count, lead = false, start
 }
 
 // C11. The open challenge. The shelf title leads to all solutions and compare.
-export function Shelf({ title, why, onOpenAll, children }) {
+export function Shelf({ title, onOpenAll, children }) {
   return <section className="psk-shelf" aria-labelledby="psk-shelf-title">
     <header className="psk-shelf-head">
       <h2 id="psk-shelf-title" className="psk-h2"><button type="button" className="psk-shelf-title" onClick={onOpenAll}>{title}<ChevronRight size={18} aria-hidden="true" /></button></h2>
-      {why && <p className="psk-body psk-muted">{why}</p>}
     </header>
     <ul className="psk-shelf-rows bgp-products">{children}</ul>
   </section>
@@ -187,7 +186,7 @@ export function FactRow({ label, children, open }) {
 }
 
 // C14. Product quick look. 400px from the right from 1024px; a full-screen sheet below.
-export function SidePanel({ product, why, facts = [], requested = false, closing = false, onRequest, onFullPage, onClose }) {
+export function SidePanel({ product, facts = [], requested = false, closing = false, onRequest, onFullPage, onClose }) {
   const [key, name, summary, logo, offer] = product
   const close = useRef(null)
   useOverlay(onClose, close)
@@ -199,7 +198,6 @@ export function SidePanel({ product, why, facts = [], requested = false, closing
         <button ref={close} type="button" className="psk-icon-btn" aria-label="Close" onClick={onClose}><X size={18} aria-hidden="true" /></button>
       </header>
       <div className="psk-panel-body">
-        {why && <p className="psk-panel-why">{why}</p>}
         <p className="psk-body">{summary}</p>
         <p className="psk-panel-meta">
           <span className="bgp-listing-users"><Users size={12} aria-hidden="true" /></span>{activeUsers(key)} active users
