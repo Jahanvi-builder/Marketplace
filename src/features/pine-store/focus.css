@@ -130,3 +130,6 @@
    desktop window reads the same as a phone. */
 @media (max-width:1023px){.lim-store .psk-slist .bgp-listing .bgp-product-arrow{opacity:1;transform:none}}
 .lim-store .psk-icard-img .psk-glass{max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;display:block;line-height:22px}
+
+/* Light images: deeper scrim behind the copy */
+.lim-store .is-light .psk-fcard-scrim{background:linear-gradient(180deg,rgb(12 12 9 / .1) 0%,rgb(12 12 9 / .35) 35%,rgb(12 12 9 / .78) 100%)}

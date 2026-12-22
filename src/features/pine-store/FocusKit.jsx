@@ -9,6 +9,8 @@ import './focus.css'
 const images = import.meta.glob('../../assets/focus/*.jpg', { eager: true, import: 'default' })
 export const focusImage = id => images[`../../assets/focus/${id}.jpg`]
 // Wide cards (Start here, challenge banner) use a large, smooth image when one exists, so it stays sharp
+// Light images need a deeper scrim so white text stays readable
+const lightImages = new Set(['customers'])
 export const focusWide = id => images[`../../assets/focus/${id}-wide.jpg`] || focusImage(id)
 
 const cx = (...names) => names.filter(Boolean).join(' ')
@@ -49,9 +51,9 @@ export const FocusPickBar = ({ children }) => <div className="psk-focus-pick">{c
 export function FocusCard({ id, eyebrow, outcome, logos = [], more = 0, lead = false, onOpen }) {
   const [plain, highlight] = outcome
   return <li className={cx('psk-fcard-cell', lead && 'is-lead')}>
-    <button type="button" className={cx('psk-fcard', lead && 'is-lead')} onClick={() => onOpen?.(id)}
+    <button type="button" className={cx('psk-fcard', lead && 'is-lead', lightImages.has(id) && 'is-light')} onClick={() => onOpen?.(id)}
       aria-label={`${lead ? 'Start here. ' : ''}${eyebrow}. ${plain} ${highlight}. ${logos.length + more} solutions`}>
-      <span className="psk-fcard-img" style={{ backgroundImage: `url(${lead ? focusWide(id) : focusImage(id)})` }} aria-hidden="true" />
+      <span className="psk-fcard-img" style={{ backgroundImage: `url(${focusWide(id)})` }} aria-hidden="true" />
       <span className="psk-fcard-scrim" aria-hidden="true" />
       {lead && <GlassTag className="psk-fcard-tag">Start here</GlassTag>}
       <span className="psk-fcard-copy">
@@ -76,7 +78,7 @@ export function FocusGrid({ children }) {
 // F5. Challenge banner: the challenge and its outcome only, shorter than the card.
 export function ChallengeBanner({ id, eyebrow, outcome }) {
   const [plain, highlight] = outcome
-  return <header className="psk-cbanner" style={{ backgroundImage: `url(${focusWide(id)})` }}>
+  return <header className={cx('psk-cbanner', lightImages.has(id) && 'is-light')} style={{ backgroundImage: `url(${focusWide(id)})` }}>
     <span className="psk-fcard-scrim" aria-hidden="true" />
     <span className="psk-fcard-copy">
       <span className="psk-fcard-eyebrow">{eyebrow}</span>
