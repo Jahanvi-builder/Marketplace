@@ -12,7 +12,7 @@ import { GlassTag, ImageChallengeCard, ImageCardGrid, FocusCard, FocusGrid, Chal
 import './sheet.css'
 
 const titles = {
-  orders: ['Manage online orders', 'All your delivery apps in one place', 'Popular with restaurants'],
+  orders: ['Manage online orders', 'All your delivery apps in one place'],
   customers: ['Attract new customers', 'More people through your door'],
   kitchen: ['Run kitchen more efficiently', 'Fewer mistakes, faster tickets'],
   staff: ['Hire and retain staff', 'Plan shifts and pay with ease'],
@@ -117,12 +117,12 @@ export default function FocusSheet() {
 
     <Section id="f1" title="Glass tag" states="default (28px), small (24px)" notes="The frosted pill from the Figma product card. Only ever on an image. Falls back to a dark tint where blur isn’t supported.">
       <div className="psk-sheet-row">
-        <div className="psk-sheet-glass" style={{ backgroundImage: `url(${focusImage('orders')})` }}><GlassTag>Start here</GlassTag><GlassTag small>Popular with restaurants</GlassTag></div>
+        <div className="psk-sheet-glass" style={{ backgroundImage: `url(${focusImage('orders')})` }}><GlassTag>Start here</GlassTag></div>
         <div className="psk-sheet-glass" style={{ backgroundImage: `url(${focusImage('customers')})` }}><GlassTag>Start here</GlassTag></div>
       </div>
     </Section>
 
-    <Section id="f2" title="Landing image card, in the picker" states="default, hover, pressed, selected, disabled at 3, focus" notes="3 per row from 1024px, 2 below. Phones drop the second line. Tap anywhere to pick. Try it: pick, unpick, hit the limit, View all.">
+    <Section id="f2" title="Landing image card, in the picker" states="default, hover, pressed, selected, disabled at 3, focus" notes="Selected = the check fills with the PineOne lime accent and a teal tick; no ring around the image. 3 per row from 1024px, 2 below. Phones drop the second line. Tap anywhere to pick. Try it: pick, unpick, hit the limit, View all.">
       <Frame height={760}><PickerDemo /></Frame>
     </Section>
 

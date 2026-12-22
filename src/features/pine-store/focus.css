@@ -16,8 +16,7 @@
 .lim-store .psk-gcheck{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:28px;height:28px;border:1px solid rgb(255 255 255 / .6);border-radius:var(--radius-pill);background:rgb(255 255 255 / .22);color:transparent;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background-color .15s ease,color .15s ease}
 .lim-store .psk-icard-img .psk-glass{position:absolute;left:12px;bottom:12px}
 .lim-store .psk-icard-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
-.lim-store .psk-icard.is-selected .psk-icard-img{box-shadow:0 0 0 2px var(--background),0 0 0 4px var(--primary)}
-.lim-store .psk-icard.is-selected .psk-gcheck{border-color:var(--card);background:var(--card);color:var(--primary)}
+.lim-store .psk-icard.is-selected .psk-gcheck{border-color:var(--secondary);background:var(--secondary);color:var(--primary)}
 .lim-store .psk-icard.is-disabled .psk-icard-img{filter:saturate(.4);opacity:.7}
 .lim-store .psk-icard.is-disabled .psk-icard-copy{opacity:.6}
 .lim-store .psk-icard:active .psk-icard-img{transform:scale(.98)}
@@ -25,7 +24,6 @@
 .lim-store .psk-icard:focus-visible .psk-icard-img{outline:3px solid rgb(0 90 89 / .5);outline-offset:2px}
 @media (hover:hover){
   .lim-store .psk-icard:not(.is-disabled):not(.is-selected):hover .psk-gcheck{background:rgb(12 12 9 / .45)}
-  .lim-store .psk-icard:not(.is-selected):not(.is-disabled):hover .psk-icard-img{box-shadow:0 0 0 2px var(--background),0 0 0 4px var(--border)}
 }
 
 .lim-store .psk-icard-img::before{content:"";position:absolute;inset:0;background:var(--psk-img-dim);pointer-events:none}
