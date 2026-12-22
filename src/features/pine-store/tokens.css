@@ -6,6 +6,8 @@
      and the "Start here" bento card only. Lime tint to soft teal tint. */
   --surface-feature:linear-gradient(140deg,#f6fde0 0%,#eff8ee 55%,#e6f2f1 100%);
   --radius-feature:var(--radius-2xl);  /* 18px, PineOne rounded-2xl */
+  /* Pine Store: light teal for the highlighted words in a display heading (passes 3:1 for large text) */
+  --psk-highlight:#3b8c88;
   --psk-shell-bottom:0px;              /* height kept clear for the floating bottom bar below 1024 */
 
   /* Spacing (harness 3. Spacing), desktop values */
@@ -42,3 +44,6 @@
 @media (prefers-reduced-motion:reduce){
   .lim-store [class*="psk-"]{animation:none!important;transition:opacity .15s linear!important}
 }
+/* Display heading highlight: the key words in light teal; on phones they start their own line */
+.lim-store .psk-display .psk-hl{color:var(--psk-highlight)}
+@media (max-width:639px){.lim-store .psk-display .psk-hl{display:block}}
