@@ -14,6 +14,8 @@ export const focusImage = id => images[`../../assets/focus/${id}.jpg`]
 // Light images need a deeper scrim so white text stays readable
 const lightImages = new Set(['customers'])
 export const focusWide = id => images[`../../assets/focus/${id}-wide.jpg`] || focusImage(id)
+// Picker and builder: the smooth, grain-free versions, except the lilies, which stay as they are (her call)
+export const focusCardImage = id => ['orders', 'customers'].includes(id) ? focusImage(id) : focusWide(id)
 
 const cx = (...names) => names.filter(Boolean).join(' ')
 
@@ -26,7 +28,7 @@ export function ImageChallengeCard({ id, title, line, tag, selected = false, dis
   return <li className="psk-icard-cell">
     <button type="button" className={cx('psk-icard', selected && 'is-selected', disabled && 'is-disabled')}
       aria-pressed={selected} aria-disabled={disabled || undefined} onClick={() => onToggle?.(id)}>
-      <span className="psk-icard-img" style={{ backgroundImage: `url(${focusImage(id)})` }}>
+      <span className="psk-icard-img" style={{ backgroundImage: `url(${focusCardImage(id)})` }}>
         <span className="psk-gcheck" aria-hidden="true"><Check size={16} /></span>
         {tag && <GlassTag small>{tag}</GlassTag>}
       </span>
@@ -138,7 +140,7 @@ export function FocusBuilder({ items, stage }) {
     </h2>
     <ul className="psk-fbuild-list">
       {items.map(({ id, label }, index) => <li key={id} className={`is-${state(index)}`}>
-        <span className="psk-fbuild-img" style={{ backgroundImage: `url(${focusImage(id)})` }} aria-hidden="true" />
+        <span className="psk-fbuild-img" style={{ backgroundImage: `url(${focusCardImage(id)})` }} aria-hidden="true" />
         <span className="psk-fbuild-label">{label}</span>
         <span className="psk-builder-mark">{state(index) === 'done' ? <Check size={14} aria-label="Done" /> : state(index) === 'active' ? <span className="psk-spinner" aria-hidden="true" /> : null}</span>
       </li>)}
