@@ -65,9 +65,9 @@ function PlanHome({ picked, onOpen, onView }) {
 
 function Challenge({ id, onView, onCompare }) {
   const rows = productsFor(id)
-  return <div className="psk-fscreen">
+  return <div className="psk-fscreen psk-fscreen--challenge">
     <ChallengeBanner id={id} eyebrow={focusEyebrow[id]} outcome={outcomes[id]} />
-    <SolutionList title={`Tools that help with ${focusEyebrow[id].toLowerCase()}`} onCompare={rows.length > 1 ? onCompare : undefined}>
+    <SolutionList title="Tools that help" onCompare={rows.length > 1 ? onCompare : undefined}>
       {rows.map((p, i) => <SolutionRow key={p[0]} product={p} index={i} onSelect={() => onView(p[0])} />)}
     </SolutionList>
   </div>
@@ -88,30 +88,38 @@ export default function FocusCardsStore({ onOpenProduct, onGuide, startedIds = [
     if (step !== 'building') title.current?.focus({ preventScroll: true })
   }, [step, active])
 
-  const home = picked.length === 1 ? 'challenge' : 'plan'
+  // Navigation, phone first. Before a plan exists, the picker is the Pine Store home.
+  // Once it exists, the plan is the home (top level, bottom bar shown, no back arrow).
+  // Every other screen is a subpage whose back arrow goes exactly one level up:
+  // challenge -> plan, compare -> challenge, edit challenges -> plan.
+  const single = picked.length === 1
+  const home = !picked.length ? 'landing' : single ? 'challenge' : 'plan'
   const build = () => {
     const unchanged = picked.length && picked.join() === selected.join()
     setPicked(selected)
-    setActive(selected[0])
+    if (!unchanged) setActive(selected[0])
     setStep(unchanged ? (selected.length === 1 ? 'challenge' : 'plan') : 'building')
   }
   const open = id => { setActive(id); setStep('challenge') }
   const edit = () => { setSelected(picked); setStep('landing') }
   const view = key => { setClosing(false); setPanel(picked.flatMap(productsFor).find(([k]) => k === key)) }
   const close = () => { setClosing(true); setTimeout(() => { setPanel(null); setClosing(false) }, reducedMotion() ? 0 : 200) }
-  const toPlan = () => setStep(home === 'plan' ? 'plan' : 'challenge')
+  const toHome = () => { if (single) setActive(picked[0]); setStep(home) }
+  const editAction = ['Edit challenges', edit]
 
   const label = active && byId(active)[1]
-  const header = {
-    landing: picked.length ? { sub: true, title: 'Challenges', crumbs: [['Growth plan', toPlan], ['Challenges']], back: toPlan } : { title: 'Pine Store' },
-    building: { sub: true, title: 'Growth plan', crumbs: [['Challenges', edit], ['Growth plan']], back: edit },
-    plan: { sub: true, title: 'Growth plan', crumbs: [['Challenges', edit], ['Growth plan']], back: edit },
-    challenge: { sub: true, title: label, crumbs: home === 'plan' ? [['Challenges', edit], ['Growth plan', toPlan], [label]] : [['Challenges', edit], [label]], back: home === 'plan' ? toPlan : edit },
-    compare: { sub: true, title: 'Compare', crumbs: [['Challenges', edit], ...(home === 'plan' ? [['Growth plan', toPlan]] : []), [label, () => setStep('challenge')], ['Compare']], back: () => setStep('challenge') },
-  }[step]
+  const homeCrumb = single ? [label, toHome] : ['Growth plan', toHome]
+  const header = step === home
+    ? { title: step === 'landing' ? 'Pine Store' : step === 'plan' ? 'Growth plan' : label, action: picked.length ? editAction : undefined }
+    : {
+      landing: { sub: true, title: 'Edit challenges', crumbs: [single ? ['Growth plan', toHome] : homeCrumb, ['Edit challenges']], back: toHome },
+      building: { sub: true, title: 'Building your plan', crumbs: [['Pine Store', edit], ['Building your plan']], back: edit },
+      challenge: { sub: true, title: label, crumbs: [homeCrumb, [label]], back: toHome },
+      compare: { sub: true, title: 'Compare', crumbs: [...(single ? [] : [homeCrumb]), [label, () => setStep('challenge')], ['Compare']], back: () => setStep('challenge') },
+    }[step]
 
   return <div className={`psk-focus-store${header.sub ? '' : ' is-top'}`}>
-    <StoreHeader sub={header.sub} title={header.title} crumbs={header.crumbs} onBack={header.back} titleRef={title} onGuide={onGuide} />
+    <StoreHeader sub={header.sub} title={header.title} crumbs={header.crumbs} onBack={header.back} action={header.action} titleRef={title} onGuide={onGuide} />
     {step === 'landing' && <Landing selected={selected} setSelected={setSelected} onBuild={build} />}
     {step === 'building' && <Building picked={picked} onDone={() => setStep(picked.length === 1 ? 'challenge' : 'plan')} />}
     {step === 'plan' && <PlanHome picked={picked} onOpen={open} onView={view} />}

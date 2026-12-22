@@ -6,7 +6,7 @@ export const merchantProfile = { type: 'Restaurant', area: 'Mehrauli', device: '
 
 // Same page header as the rest of PineOne: title, a muted facts row, Ask Guide top right.
 // Subpages add a back button and breadcrumbs above the title.
-export default function StoreHeader({ title, crumbs, onBack, titleRef, onGuide, sub = false }) {
+export default function StoreHeader({ title, crumbs, onBack, titleRef, onGuide, sub = false, action }) {
   const guide = () => onGuide ? onGuide('Help me grow my restaurant') : window.dispatchEvent(new CustomEvent('guide:open'))
   const guideButton = <button className="ps-guide" aria-label="Ask Guide" onClick={guide}><img src={guideLogo} alt="" /><span>Ask Guide</span></button>
 
@@ -22,7 +22,7 @@ export default function StoreHeader({ title, crumbs, onBack, titleRef, onGuide, 
     {guideButton}
   </header>
 
-  return <header className="ps-header">
+  return <header className={`ps-header${action ? " has-action" : ""}`}>
     <div className="ps-header-main">
       <h1 id="lim-page-title" tabIndex={-1} ref={titleRef}>{title}</h1>
       <div className="ps-meta">
@@ -31,6 +31,6 @@ export default function StoreHeader({ title, crumbs, onBack, titleRef, onGuide, 
         <span><MapPoint size={16} aria-hidden="true" />{merchantProfile.area}</span>
       </div>
     </div>
-    {guideButton}
+    {action ? <div className="ps-actions"><button className="ps-guide ps-action" onClick={action[1]}>{action[0]}</button>{guideButton}</div> : guideButton}
   </header>
 }

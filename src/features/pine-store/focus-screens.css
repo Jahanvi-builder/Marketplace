@@ -23,3 +23,28 @@
 @media (max-width:1023px){.lim-store .psk-fscreen .bgp-cmpp-head .lim-primary{min-height:44px;height:44px}}
 /* The store page is white in the app, so the pick bar fades to white, not to the grey token */
 @media (max-width:1023px){.lim-store .psk-fscreen--landing .psk-focus-pick .psk-pickbar{background:linear-gradient(180deg,rgb(255 255 255 / 0),#fff 40%)}}
+/* Phones: the pick bar is a solid white strip with room above and below, so the button and the limit note always read.
+   On the top-level landing it runs under the floating bottom bar, so no cards peek between them. */
+@media (max-width:1023px){
+  .lim-store .psk-fscreen--landing .psk-focus-pick .psk-pickbar{gap:8px;padding:16px var(--psk-page) calc(16px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -12px 16px -4px rgb(255 255 255 / .95)}
+  .lim-store .psk-focus-store.is-top .psk-fscreen--landing .psk-focus-pick .psk-pickbar{bottom:0;padding-bottom:calc(96px + 8px + env(safe-area-inset-bottom))}
+  .lim-store .psk-focus-store.is-top{--psk-shell-bottom:0px}
+  .lim-store .psk-focus-store.is-top .psk-fscreen--landing{padding-bottom:220px}
+}
+/* Challenge page: sections spaced out so the page breathes and fills the screen */
+.lim-store .psk-fscreen--challenge{gap:48px;padding-top:24px;padding-bottom:48px}
+.lim-store .psk-fscreen--challenge .psk-slist{gap:24px}
+@media (max-width:1023px){.lim-store .psk-fscreen--challenge{gap:32px}.lim-store .psk-fscreen--challenge .psk-slist{gap:16px}}
+/* Titles break between the two halves of the outcome: the highlight never splits across lines */
+.lim-store .psk-fcard-title{text-wrap:balance}
+.lim-store .psk-fcard-title em{white-space:nowrap}
+/* Phones: the app top bar already says Pine Store, so the page header only shows once there is a plan:
+   the plan's name and the way to change challenges, right above the cards. Guide stays in the bottom bar. */
+@media (max-width:1023px){
+  .lim-store .psk-focus-store .ps-header.has-action{display:flex;align-items:center;padding:16px var(--psk-page) 0;border:0;background:none}
+  .lim-store .psk-focus-store .ps-header.has-action .ps-header-main{gap:0}
+  .lim-store .psk-focus-store .ps-header.has-action .ps-meta,.lim-store .psk-focus-store .ps-header.has-action .ps-guide:not(.ps-action){display:none}
+  .lim-store .psk-focus-store .ps-header.has-action h1{white-space:normal;font-size:20px;line-height:28px}
+  .lim-store .psk-focus-store .ps-header.has-action .ps-action{height:44px;padding:0 14px;border-radius:var(--radius-full,999px);background:var(--card)}
+  .lim-store .psk-focus-store .ps-header.has-action + .psk-fscreen{padding-top:16px}
+}
