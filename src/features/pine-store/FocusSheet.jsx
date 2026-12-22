@@ -141,7 +141,7 @@ export default function FocusSheet() {
       <FocusGrid>{focus('orders', true)}{focus('customers')}</FocusGrid>
     </Section>
 
-    <Section id="f5" title="Challenge banner, with F6 solution list" states="rows: default, hover, pressed" notes="The banner holds the challenge and its outcome only. Every solution sits in one list, all alike (no top pick for now). Rows are the PineOne listing card (shared), 2 columns from 1024px. Tap a row to open the quick look.">
+    <Section id="f5" title="Challenge banner, with F6 solution list" states="rows: default, hover, pressed" notes="The banner holds the challenge and its outcome only. Every solution sits in one list, all alike (no top pick for now). Rows are the PineOne listing card (shared), 2 columns from 1024px. Tap a row to open the quick look. Below 1024px the chevron is always shown; on desktop it appears on hover with the row fill.">
       <Frame height={720}><ChallengeDemo onOpen={setPanel} />
         {panel && <SidePanel product={panel} facts={facts(panel[0])} onRequest={() => {}} onFullPage={() => {}} onClose={() => setPanel(null)} />}</Frame>
     </Section>

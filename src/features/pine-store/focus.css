@@ -111,3 +111,6 @@
   .lim-store .psk-cbanner{height:200px}
   .lim-store .psk-cbanner .psk-fcard-copy{padding:0 16px 16px}
 }
+/* F6 rows below 1024px: the chevron is always shown (not only on touch screens), so a narrow
+   desktop window reads the same as a phone. */
+@media (max-width:1023px){.lim-store .psk-slist .bgp-listing .bgp-product-arrow{opacity:1;transform:none}}
