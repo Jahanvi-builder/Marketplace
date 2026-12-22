@@ -199,7 +199,7 @@ function useCompareLimit() {
 }
 
 // Square-style compare page: a few columns you can swap, rows grouped by the questions a merchant asks.
-export function ComparePage({ challenge, chosen, onOpenProduct }) {
+export function ComparePage({ challenge, chosen, onOpenProduct, image }) {
   const [cid, label] = challenge
   const products = productsFor(cid)
   const limit = useCompareLimit()
@@ -241,20 +241,24 @@ export function ComparePage({ challenge, chosen, onOpenProduct }) {
 
   return <section className="bgp-cmpp" aria-labelledby="bgp-cmpp-title" style={{ '--cols': columns.length }}>
     <header className="bgp-cmpp-intro">
+      {image && <span className="bgp-cmpp-icon" aria-hidden="true"><img src={image} alt="" /></span>}
+      <div className="bgp-cmpp-introtext">
       <h2 id="bgp-cmpp-title">{label}</h2>
       <p>{products.length > columns.length ? `Showing ${columns.length} of ${products.length} tools. Use the menus to swap one in.` : `${products.length} tools for this challenge.`}</p>
+      </div>
     </header>
     <div className="bgp-cmpp-heads" role="group" aria-label="Tools being compared">
       <span className="bgp-cmpp-gutter" aria-hidden="true" />
       {columns.map(([key, name, summary, logo], index) => <div key={index} className="bgp-cmpp-head">
         <span className="bgp-cmpp-art"><Logo logo={logo} /></span>
-        <label className="bgp-cmpp-switch">
+        {/* A swap menu only helps when there are more tools than columns */}
+        {products.length > columns.length ? <label className="bgp-cmpp-switch">
           <span className="sr-only">Tool {index + 1}</span>
           <select value={key} onChange={event => swap(index, event.target.value)}>
             {products.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
           </select>
           <ChevronDown size={16} aria-hidden="true" />
-        </label>
+        </label> : <h3 className="bgp-cmpp-name">{name}</h3>}
         <p>{summary}</p>
         <button className="lim-primary" onClick={() => onOpenProduct(key, 'compare')}>Full details</button>
       </div>)}

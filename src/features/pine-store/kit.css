@@ -265,3 +265,14 @@
 .lim-store .bgp-cmpp-group+.bgp-cmpp-group{margin-top:8px;border-top:1px solid var(--border)}
 /* Quick look: what happens after the merchant asks for a callback */
 .lim-store .psk-panel-done{margin:0 0 16px;padding:12px 14px;border-radius:10px;background:var(--secondary);color:var(--secondary-foreground);font-size:14px;line-height:20px}
+/* Compare: challenge image as an icon beside the title; plain tool name when there is nothing to swap */
+.lim-store .bgp-cmpp-intro:has(.bgp-cmpp-icon){display:flex;align-items:center;gap:16px}
+.lim-store .bgp-cmpp-introtext{display:grid;gap:4px;min-width:0}
+.lim-store .bgp-cmpp-icon{flex:none;width:64px;height:64px;border-radius:16px;overflow:hidden;background:var(--muted)}
+.lim-store .bgp-cmpp-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.lim-store .bgp-cmpp-name{margin:0;font-size:18px;line-height:24px;font-weight:600;color:var(--foreground);overflow-wrap:anywhere}
+@media (max-width:639px){.lim-store .bgp-cmpp-icon{width:48px;height:48px;border-radius:12px}.lim-store .bgp-cmpp-intro:has(.bgp-cmpp-icon){gap:12px}.lim-store .bgp-cmpp-name{font-size:16px;line-height:22px}}
+.lim-store .psk-fscreen .bgp-cmpp-intro{padding:16px 0 32px}
+.lim-store .psk-fscreen .bgp-cmpp-head{gap:12px}
+.lim-store .psk-fscreen .bgp-cmpp-head p{min-height:0;margin-bottom:4px}
+@media (min-width:1024px){.lim-store .psk-fscreen:has(.bgp-cmpp){padding-left:40px;padding-right:40px}}

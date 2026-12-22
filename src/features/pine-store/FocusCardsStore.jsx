@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { outcomes, productsFor, compareFacts } from '../merchant-marketplace/BusinessGrowthPlan'
 import StoreHeader from '../merchant-marketplace/StoreHeader'
 import { PickButton, SolutionRow, SidePanel, CompareGrid } from './PineStoreKit'
-import { ImageChallengeCard, ImageCardGrid, FocusPickBar, FocusCard, FocusGrid, ChallengeBanner, SolutionList, PopularShelf, FocusBuilder } from './FocusKit'
+import { ImageChallengeCard, ImageCardGrid, FocusPickBar, FocusCard, FocusGrid, ChallengeBanner, SolutionList, PopularShelf, FocusBuilder, focusImage } from './FocusKit'
 import { focusOrder, focusTitles, focusEyebrow, shelfLines } from './focusData'
 import './focus-screens.css'
 
@@ -146,7 +146,7 @@ export default function FocusCardsStore({ onOpenProduct, onGuide, startedIds = [
     {step === 'building' && <Building picked={picked} onDone={() => setStep(picked.length === 1 ? 'challenge' : 'plan')} />}
     {step === 'plan' && <PlanHome picked={picked} onOpen={open} onView={view} />}
     {step === 'challenge' && <Challenge id={active} onView={view} onCompare={() => { setPanel(null); setStep('compare') }} />}
-    {step === 'compare' && <div className="psk-fscreen"><CompareGrid challenge={[active, nameOf(active)]} chosen={picked.map(id => [id, focusEyebrow[id]])} onOpenProduct={onOpenProduct} /></div>}
+    {step === 'compare' && <div className="psk-fscreen"><CompareGrid image={focusImage(active)} challenge={[active, nameOf(active)]} chosen={picked.map(id => [id, focusEyebrow[id]])} onOpenProduct={onOpenProduct} /></div>}
     {panel && <SidePanel product={panel} facts={facts(panel[0], panel[1])} action={action(panel[0])} closing={closing}
       requested={requested.includes(panel[0]) || startedIds.includes(panel[0])}
       onRequest={key => setRequested(list => [...list, key])}
