@@ -10,7 +10,17 @@ import './focus-screens.css'
 
 const byId = id => challenges.find(([key]) => key === id)
 const logosFor = id => { const all = productsFor(id); return { logos: all.slice(0, 4).map(p => p[3]), more: Math.max(0, all.length - 4) } }
-const facts = key => { const f = compareFacts[key] || {}; return [['Pricing', f.price], ['Works with your POS', f.pos], ['How you start', f.start], ['Support', f.support]].filter(([, v]) => v) }
+// Quick look facts: sample detail for the demo, a sentence or two each. The first one opens by default.
+const facts = (key, name = 'the partner') => {
+  const f = compareFacts[key] || {}
+  const lower = t => t ? t[0].toLowerCase() + t.slice(1) : ''
+  return [
+    f.start && ['How you start', `${f.start}. It takes ${lower(f.time)}. Pine Store shares your ${lower(f.data)}, so you don’t fill them in again.`, true],
+    f.price && ['Pricing', `${f.price}. Billed by ${name}, with no extra fee from Pine Store. You can stop anytime.`],
+    f.pos && ['Works with your POS', f.pos === 'Not needed' ? 'Nothing to install. It runs on its own next to your Pine Labs POS.' : `${f.pos}. Orders and sales sync on their own, so there’s no double entry.`],
+    f.support && ['Support', `${f.support}. Pine Labs support can also help if you get stuck.`],
+  ].filter(Boolean)
+}
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 const STEP_MS = 1400
 
@@ -125,7 +135,7 @@ export default function FocusCardsStore({ onOpenProduct, onGuide, startedIds = [
     {step === 'plan' && <PlanHome picked={picked} onOpen={open} onView={view} />}
     {step === 'challenge' && <Challenge id={active} onView={view} onCompare={() => { setPanel(null); setStep('compare') }} />}
     {step === 'compare' && <div className="psk-fscreen"><CompareGrid challenge={byId(active)} chosen={picked.map(byId)} onOpenProduct={onOpenProduct} /></div>}
-    {panel && <SidePanel product={panel} facts={facts(panel[0])} closing={closing}
+    {panel && <SidePanel product={panel} facts={facts(panel[0], panel[1])} closing={closing}
       requested={requested.includes(panel[0]) || startedIds.includes(panel[0])}
       onRequest={key => setRequested(list => [...list, key])}
       onFullPage={key => { setPanel(null); onOpenProduct(key, 'plan') }} onClose={close} />}

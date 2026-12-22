@@ -5,9 +5,8 @@
 .lim-store .psk-fscreen-intro p{margin:0}
 .lim-store .psk-fscreen--landing{gap:24px}
 /* Builder: the page itself, tall enough that the dot field sits on the bottom edge */
-.lim-store .psk-fscreen--build{min-height:calc(100dvh - 140px);padding:0}
+.lim-store .psk-fscreen--build{padding:0}
 .lim-store .psk-fscreen--build .psk-fbuild{flex:1}
-@media (max-width:1023px){.lim-store .psk-fscreen--build{min-height:calc(100dvh - 56px)}}
 /* Pick bar: part of the page flow and sticky at the bottom on every width, so the page ends right
    after the last card (no empty scroll) and the bar is always in view while picking. */
 .lim-store .psk-fscreen--landing{padding-bottom:0}
@@ -53,3 +52,18 @@
 /* Tool rows size to the space they get (two columns only when each row has ~380px),
    so they reflow cleanly when the quick look takes part of the page */
 .lim-store .psk-slist .psk-slist-rows.bgp-products{grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}
+/* Builder fills the page exactly, so the dot field sits on the bottom edge on every screen */
+.main-panel:has(.psk-fscreen--build){display:flex;flex-direction:column}
+.main-panel:has(.psk-fscreen--build)>.mp-shell,
+.main-panel:has(.psk-fscreen--build)>.mp-shell>div,
+.main-panel:has(.psk-fscreen--build) .lim-store,
+.main-panel:has(.psk-fscreen--build) .psk-focus-store,
+.lim-store .psk-fscreen--build,.lim-store .psk-fscreen--build .psk-fbuild{display:flex;flex:1 0 auto;flex-direction:column}
+/* Builder spacing: clear steps between the mark, the title and the list; roomier rows */
+.lim-store .psk-fbuild{gap:0;justify-content:center;align-items:center;padding:64px var(--psk-page) 200px}
+.lim-store .psk-fbuild-logo{margin-bottom:24px}
+.lim-store .psk-fbuild-title{margin-bottom:32px;font-size:20px;line-height:28px}
+.lim-store .psk-fbuild-list{gap:12px;width:min(440px,100%)}
+.lim-store .psk-fbuild-list li{min-height:64px;padding:12px 16px 12px 12px;gap:16px}
+.lim-store .psk-fbuild-img{width:40px;height:40px}
+@media (max-width:1023px){.lim-store .psk-fbuild{padding:48px var(--psk-page) 160px}}

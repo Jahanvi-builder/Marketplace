@@ -203,7 +203,7 @@ export function SidePanel({ product, facts = [], requested = false, closing = fa
           <span className="bgp-listing-users"><Users size={12} aria-hidden="true" /></span>{activeUsers(key)} active users
           {requested ? <StartedChip>Requested</StartedChip> : <OfferBadge>{offer}</OfferBadge>}
         </p>
-        <div className="psk-facts">{facts.map(([label, value]) => <FactRow key={label} label={label}>{value}</FactRow>)}</div>
+        <div className="psk-facts">{facts.map(([label, value, open]) => <FactRow key={label} label={label} open={open}>{value}</FactRow>)}</div>
       </div>
       <footer className="psk-panel-foot">
         <Button variant="secondary" onClick={() => onFullPage(key)}>More details</Button>
