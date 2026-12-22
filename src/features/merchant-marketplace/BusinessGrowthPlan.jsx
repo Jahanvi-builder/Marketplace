@@ -154,7 +154,7 @@ function PlanBuilder({ chosen, onDone }) {
   </section>
 }
 
-function ProductCard({ product, index, started, active, onSelect }) {
+export function ProductCard({ product, index, started, active, onSelect }) {
   const [key, name, summary, logo, offer] = product
   return <li style={{ '--i': index }}>
     <button className={`bgp-product bgp-listing${active ? ' is-active' : ''}`} onClick={() => onSelect(key)} aria-label={`${name}. ${offer}. Open details`}>
@@ -170,7 +170,7 @@ function ProductCard({ product, index, started, active, onSelect }) {
 }
 
 // Sample comparison facts for the demo. Real partners will supply their own.
-const compareFacts = {
+export const compareFacts = {
   'google-ads': { start: 'Self setup in PineOne', time: 'About 15 minutes', pos: 'Not needed', price: 'You set a daily budget', support: 'Google support, chat and email', data: 'Business name, category and location' },
   'meta-ads': { start: 'Self setup in PineOne', time: 'About 10 minutes', pos: 'Not needed', price: 'You set a daily budget', support: 'Meta support, chat', data: 'Business name, menu photos and location' },
   'campaign-agent': { start: 'Activate the agent', time: 'Under 5 minutes', pos: 'Not needed', price: 'Free', support: 'Pine Labs support', data: 'Read-only campaign results' },
@@ -199,7 +199,7 @@ function useCompareLimit() {
 }
 
 // Square-style compare page: a few columns you can swap, rows grouped by the questions a merchant asks.
-function ComparePage({ challenge, chosen, onOpenProduct }) {
+export function ComparePage({ challenge, chosen, onOpenProduct }) {
   const [cid, label] = challenge
   const products = productsFor(cid)
   const limit = useCompareLimit()
