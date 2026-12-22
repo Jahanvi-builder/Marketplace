@@ -100,3 +100,16 @@
 @media (max-width:1023px){.app-shell:has(.psk-focus-store.has-panel) :is(.m-bottom,.m-bottom-fade){display:none}}
 /* Phones: the pinned build button runs the full width of the page */
 @media (max-width:1023px){.lim-store .psk-focus-pick--bottom .psk-pickbar{align-items:stretch}.lim-store .psk-focus-pick--bottom .psk-pickbar .psk-btn{width:100%;max-width:none}}
+/* Phones, picker: the bottom menu shows until the first pick. Once something is picked the menu gives way
+   to a full-width action bar pinned to the bottom, the way PineOne's action pages (agent detail) do it. */
+@media (max-width:1023px){
+  .lim-store .psk-fscreen--landing:not(.is-picking) .psk-focus-pick--bottom{display:none}
+  .lim-store .psk-focus-store.is-top .psk-fscreen--landing:not(.is-picking){padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+  .app-shell:has(.psk-fscreen--landing.is-picking) :is(.m-bottom,.m-bottom-fade){display:none}
+  .lim-store .psk-fscreen--landing.is-picking .psk-focus-pick--bottom .psk-pickbar,
+  .lim-store .psk-focus-store.is-top .psk-fscreen--landing.is-picking .psk-focus-pick .psk-pickbar{padding:12px var(--psk-page) calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--border);box-shadow:none}
+}
+.lim-store .psk-pickbar-row{display:flex;align-items:center;gap:8px;width:100%}
+.lim-store .psk-pickbar-row .psk-btn{flex:1;min-width:0!important;width:auto!important}
+.lim-store .psk-pickbar-clear{flex:none;height:44px;padding:0 16px;border:0;border-radius:var(--radius-lg);background:none;color:var(--primary);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.lim-store .psk-pickbar-clear:active{background:var(--muted)}

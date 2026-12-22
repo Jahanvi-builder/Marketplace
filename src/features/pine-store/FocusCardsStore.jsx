@@ -51,7 +51,7 @@ function Landing({ selected, setSelected, onBuild, editing }) {
     if (full) return setNote('Remove one to pick another.')
     setSelected(list => [...list, id])
   }
-  return <div className="psk-fscreen psk-fscreen--landing">
+  return <div className={`psk-fscreen psk-fscreen--landing${selected.length ? ' is-picking' : ''}`}>
     <div className="psk-fscreen-introrow">
       <div className="psk-fscreen-intro">
         <h2 className="psk-display">What’s slowing your <span className="psk-hl-line"><span className="psk-hl">restaurant</span> down?</span></h2>
@@ -64,7 +64,7 @@ function Landing({ selected, setSelected, onBuild, editing }) {
       {focusOrder.map(id => <ImageChallengeCard key={id} id={id} title={focusTitles[id][0]} line={focusTitles[id][1]}
         selected={selected.includes(id)} disabled={full && !selected.includes(id)} onToggle={toggle} />)}
     </ImageCardGrid>
-    <FocusPickBar className="psk-focus-pick--bottom"><PickButton count={selected.length} note={note} onClick={onBuild} /></FocusPickBar>
+    <FocusPickBar className="psk-focus-pick--bottom"><PickButton count={selected.length} note={note} onClick={onBuild} onClear={() => { setNote(''); setSelected([]) }} /></FocusPickBar>
   </div>
 }
 
