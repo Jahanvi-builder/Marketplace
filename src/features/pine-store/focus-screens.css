@@ -1,0 +1,98 @@
+/* Focus cards screens inside the PineOne shell */
+.lim-store .psk-fscreen{display:flex;flex-direction:column;gap:var(--psk-section);padding:var(--psk-page);padding-top:24px}
+.lim-store .psk-fscreen-intro{display:flex;flex-direction:column;gap:8px}
+.lim-store .psk-fscreen-intro h2{margin:0}
+.lim-store .psk-fscreen-intro p{margin:0}
+.lim-store .psk-fscreen--landing{gap:24px}
+/* Builder: the page itself, tall enough that the dot field sits on the bottom edge */
+.lim-store .psk-fscreen--build{padding:0}
+.lim-store .psk-fscreen--build .psk-fbuild{flex:1}
+/* Pick bar: part of the page flow and sticky at the bottom on every width, so the page ends right
+   after the last card (no empty scroll) and the bar is always in view while picking. */
+.lim-store .psk-fscreen--landing{padding-bottom:0}
+.lim-store .psk-fscreen--landing .psk-focus-pick{position:sticky;bottom:0;z-index:3;margin:0 calc(-1 * var(--psk-page))}
+.lim-store .psk-fscreen--landing .psk-focus-pick .psk-pickbar{position:static;gap:8px;padding:16px var(--psk-page) 20px;border:0;background:#fff;box-shadow:0 -16px 16px -2px #fff}
+/* Phones, top level: the pick bar carries 96px of white at its foot for the floating bottom bar to sit on,
+   so the button stays above it and no cards peek through. */
+@media (max-width:1023px){
+  .main-panel:has(.psk-focus-store.is-top .psk-fscreen--landing){padding-bottom:0}
+  .lim-store .psk-focus-store.is-top .psk-fscreen--landing .psk-focus-pick .psk-pickbar{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .lim-store .psk-focus-store.is-top{--psk-shell-bottom:0px}
+}
+/* Disabled pick button reads as a solid, calm button, not a faded teal one */
+.lim-store .psk-focus-pick .psk-btn:disabled{opacity:1;background:var(--muted);color:var(--muted-foreground);box-shadow:none}
+@media (max-width:1023px){.lim-store .psk-fscreen .bgp-cmpp-head .lim-primary{min-height:44px;height:44px}}
+/* Challenge page: sections spaced out so the page breathes and fills the screen */
+.lim-store .psk-fscreen--challenge{gap:48px;padding-top:24px;padding-bottom:48px}
+.lim-store .psk-fscreen--challenge .psk-slist{gap:24px}
+@media (max-width:1023px){.lim-store .psk-fscreen--challenge{gap:32px}.lim-store .psk-fscreen--challenge .psk-slist{gap:16px}}
+/* Titles break between the two halves of the outcome: the highlight never splits across lines */
+.lim-store .psk-fcard-title{text-wrap:balance}
+.lim-store .psk-fcard-title em{white-space:nowrap}
+/* Phones: the app top bar already says Pine Store, so the page header only shows once there is a plan:
+   the plan's name and the way to change challenges, right above the cards. Guide stays in the bottom bar. */
+@media (max-width:1023px){
+  .lim-store .psk-focus-store .ps-header.has-action{display:flex;align-items:center;padding:16px var(--psk-page) 0;border:0;background:none}
+  .lim-store .psk-focus-store .ps-header.has-action .ps-header-main{gap:0}
+  .lim-store .psk-focus-store .ps-header.has-action .ps-meta,.lim-store .psk-focus-store .ps-header.has-action .ps-guide:not(.ps-action){display:none}
+  .lim-store .psk-focus-store .ps-header.has-action h1{white-space:normal;font-size:20px;line-height:28px}
+  .lim-store .psk-focus-store .ps-header.has-action .ps-action{height:44px;padding:0 14px;border-radius:var(--radius-full,999px);background:var(--card)}
+  .lim-store .psk-focus-store .ps-header.has-action + .psk-fscreen{padding-top:16px}
+}
+.lim-store .psk-focus-pick .psk-pickbar-note:empty{display:none}
+/* Web: the quick look splits the page (menu | page | panel) instead of covering it, so nothing is cut off */
+@media (min-width:1280px){
+  .lim-store .psk-focus-store{transition:padding-right var(--psk-overlay,.25s) var(--psk-ease,ease)}
+  .lim-store .psk-focus-store.has-panel{padding-right:400px}
+}
+/* Smaller web widths have no room to split, so the panel sits over a dimmed page instead */
+@media (min-width:1024px) and (max-width:1279px){
+  .lim-store .psk-focus-store.has-panel::after{content:"";position:fixed;inset:0;z-index:39;background:rgb(0 0 0 / .24)}
+}
+/* Tool rows size to the space they get (two columns only when each row has ~380px),
+   so they reflow cleanly when the quick look takes part of the page */
+.lim-store .psk-slist .psk-slist-rows.bgp-products{grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}
+/* Builder fills the page exactly, so the dot field sits on the bottom edge on every screen */
+.main-panel:has(.psk-fscreen--build){display:flex;flex-direction:column}
+.main-panel:has(.psk-fscreen--build)>.mp-shell,
+.main-panel:has(.psk-fscreen--build)>.mp-shell>div,
+.main-panel:has(.psk-fscreen--build) .lim-store,
+.main-panel:has(.psk-fscreen--build) .psk-focus-store,
+.lim-store .psk-fscreen--build,.lim-store .psk-fscreen--build .psk-fbuild{display:flex;flex:1 0 auto;flex-direction:column}
+/* Builder spacing: clear steps between the mark, the title and the list; roomier rows */
+.lim-store .psk-fbuild{gap:0;justify-content:center;align-items:center;padding:64px var(--psk-page) 200px}
+.lim-store .psk-fbuild-logo{margin-bottom:24px}
+.lim-store .psk-fbuild-title{margin-bottom:32px;font-size:20px;line-height:28px}
+.lim-store .psk-fbuild-list{gap:12px;width:min(440px,100%)}
+.lim-store .psk-fbuild-list li{min-height:64px;padding:12px 16px 12px 12px;gap:16px}
+.lim-store .psk-fbuild-img{width:40px;height:40px}
+@media (max-width:1023px){.lim-store .psk-fbuild{padding:48px var(--psk-page) 160px}}
+/* Build button placement (her call, Dec 22): web = beside the heading; phones = pinned at the bottom */
+.lim-store .psk-fscreen-introrow{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.lim-store .psk-fscreen--landing .psk-focus-pick--top{position:static;flex:none;margin:0}
+.lim-store .psk-fscreen--landing .psk-focus-pick--top .psk-pickbar{position:static;flex-direction:column-reverse;align-items:flex-end;gap:6px;padding:0;background:none;box-shadow:none}
+.lim-store .psk-focus-pick--top .psk-pickbar .psk-btn{min-width:240px}
+.lim-store .psk-focus-pick--top .psk-pickbar-note{margin:0;text-align:right}
+@media (max-width:1023px){.lim-store .psk-focus-pick--top{display:none}}
+@media (min-width:1024px){.lim-store .psk-focus-pick--bottom{display:none}}
+/* Web: the limit note sits beside the button, to its left (her call, Dec 22) */
+.lim-store .psk-fscreen--landing .psk-focus-pick--top .psk-pickbar{flex-direction:row;align-items:center;gap:16px}
+/* Phones: a little more room between sections on plan home and challenge pages */
+@media (max-width:1023px){
+  .lim-store .psk-focus-store .psk-fscreen:not(.psk-fscreen--landing):not(.psk-fscreen--build){gap:40px}
+}
+/* Compare (her rule): no lines between rows, one thin line between sections, on every width */
+.lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-row{border-bottom:0}
+@media (max-width:1023px){
+  /* Room above the sticky product heads so the badges and dropdowns never touch the top bar */
+  .lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-heads{padding-top:20px;padding-bottom:12px}
+}
+/* Phones: the app's white fade above the bottom bar would wash over the Build button,
+   so it is switched off on the picker; the pick bar's own white strip does that job */
+@media (max-width:1023px){
+  .app-shell:has(.psk-fscreen--landing .psk-focus-pick--bottom) .m-bottom-fade{display:none}
+}
+/* Compare: while scrolling, rows slid under the sticky product heads and got sliced by its bottom line.
+   The heads now end in a short white fade instead of a hard line, so rows fade out as they pass under. */
+.lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-heads{border-bottom:0}
+.lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-heads::after{content:"";position:absolute;left:0;right:0;top:100%;height:24px;background:linear-gradient(#fff,rgb(255 255 255 / 0));pointer-events:none}

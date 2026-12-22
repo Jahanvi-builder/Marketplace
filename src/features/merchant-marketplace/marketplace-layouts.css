@@ -209,3 +209,15 @@
     font-size: 12px;
   }
 }
+
+/* Iteration 3: two layouts only. PineOne teal; below 1024px an icon button in the app top bar,
+   left of the avatar, so it never covers the bottom bar, the Guide orb or a sticky button. */
+.store-layout-fab{border-color:#005a59;background:#005a59;box-shadow:0 8px 24px rgb(0 90 89 / .2)}
+.store-layout-fab:hover{background:#004847}
+@media (max-width:1023px){
+  .store-layout-fab,.store-layout-fab--development{top:calc(env(safe-area-inset-top) + 6px);right:60px;bottom:auto;width:44px;min-height:44px;height:44px;padding:0;justify-content:center;box-shadow:none}
+  .store-layout-fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .store-layout-dialog{inset:64px 16px auto 16px;width:auto}
+}
+.store-layout-choice small{font-size:12px;line-height:16px}
+.store-layout-choice strong{font-size:14px;line-height:20px}

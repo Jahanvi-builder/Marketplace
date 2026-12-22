@@ -1,0 +1,625 @@
+/* Osmosis alignment: sizes, surfaces and motion from the Osmosis design system
+   (button.tsx, card.tsx, badge.tsx, tabs line variant, DESIGN.md motion rules).
+   Loaded last so it wins over the earlier Pine Store styles. */
+
+/* Headings: Geist, semibold, tight tracking */
+.lim-store :is(h1,h2,h3){font-family:var(--font-heading);font-weight:600;letter-spacing:-.025em}
+.lim-store .lim-header h1{letter-spacing:-.2px}
+
+/* Buttons: primary 40px (lg), secondary/outline 36px, 10px corners, 14px medium */
+.lim-store .lim-primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;height:40px;padding:0 14px;border:1px solid transparent;border-radius:var(--radius-lg);background:var(--primary);color:var(--primary-foreground);font-size:14px;line-height:20px;font-weight:500;transition:background .15s ease}
+.lim-store .lim-primary:hover{background:var(--primary-hover)}
+.lim-store .lim-primary:disabled,.lim-store .lim-primary[aria-disabled=true]{opacity:.5}
+.lim-store .lim-primary:focus-visible,.lim-store .bgp-secondary:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent)}
+.lim-store .bgp-secondary{display:inline-flex;align-items:center;gap:6px;min-height:36px;height:36px;padding:0 12px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);color:var(--foreground);font-size:14px;line-height:20px;font-weight:500;box-shadow:none;transition:background .15s ease}
+.lim-store .bgp-secondary:hover{background:var(--muted)}
+.lim-store .bgp-secondary img{width:16px;height:16px}
+.lim-store .gl-cta:hover,.lim-store .gl-cta:hover svg{transform:none;box-shadow:none}
+
+/* Badges and counts: 20px pill, 12px medium */
+.lim-store :is(.bgp-badge,.bgp-started){display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:var(--radius-pill);font-size:12px;line-height:16px;font-weight:500}
+.lim-store .bgp-count{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--radius-pill);background:var(--muted);color:var(--foreground);font-size:12px;font-weight:500}
+
+/* Cards: 12px corners, thin outline, no shadow, no lift on hover */
+.lim-store :is(.bgp-tile,.bgp-product,.bgp-side-card,.bgp-preview,.gl-step-art){border-radius:var(--radius-xl);border:1px solid var(--border);box-shadow:none;backdrop-filter:none}
+.lim-store .bgp-tile{background:var(--card)}
+.lim-store :is(.bgp-tile,.bgp-product,.bgp-challenge):hover{transform:none;box-shadow:none}
+.lim-store .bgp-tile:hover:not([aria-disabled=true]){border-color:var(--ring)}
+.lim-store .bgp-tile[aria-pressed=true]{background:var(--secondary);border-color:color-mix(in oklab,var(--primary) 30%,white)}
+.lim-store .bgp-tile-mark{border-color:var(--border)}
+.lim-store .bgp-tile[aria-pressed=true] .bgp-tile-mark{background:var(--card);border-color:color-mix(in oklab,var(--primary) 30%,white)}
+.lim-store :is(.bgp-tile-icon,.bgp-challenge-icon,.bgp-group-icon){border-radius:var(--radius-md);background:var(--muted)}
+.lim-store .bgp-tile[aria-pressed=true] .bgp-tile-icon{background:var(--card)}
+.lim-store .bgp-product:hover,.lim-store .bgp-product.is-active{border-color:var(--ring);background:var(--card)}
+.lim-store .bgp-product.is-active{box-shadow:0 0 0 1px var(--ring)}
+.lim-store .bgp-product-logo{border-radius:var(--radius-md)}
+.lim-store .gl-deck-card{border-radius:var(--radius-2xl);border:1px solid var(--border);box-shadow:var(--shadow-lg)}
+
+/* Challenge tabs: Osmosis line tabs, underline on the selected one */
+.lim-store .bgp-challenges{gap:0;border-bottom:1px solid var(--border)}
+.lim-store .bgp-challenge{min-height:0;padding:12px 4px 14px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--muted-foreground);transition:color .15s ease}
+.lim-store .bgp-challenge::after{content:'';position:absolute;left:4px;right:12px;bottom:-1px;height:2px;border-radius:2px;background:transparent;transition:background .15s ease}
+.lim-store .bgp-challenge:hover{color:var(--foreground);background:none}
+.lim-store .bgp-challenge[aria-selected=true]{background:none;border:0;box-shadow:none;color:var(--foreground)}
+.lim-store .bgp-challenge[aria-selected=true]::after{background:var(--foreground)}
+.lim-store .bgp-challenge[aria-selected=true] .bgp-challenge-num{color:var(--primary)}
+.lim-store .bgp-challenge[aria-selected=true] .bgp-challenge-icon{background:var(--secondary)}
+.lim-store .bgp-challenge-label{font-size:14px;line-height:20px}
+
+/* Side panel and dialogs use the same surfaces */
+.lim-store .bgp-side-foot .lim-primary{width:100%}
+
+/* Motion: no hover lifts anywhere in Pine Store */
+.lim-store :is(button,a):hover{translate:none}
+
+/* Tabs already draw the divider above the solutions */
+.lim-store .bgp-solutions{border-top:0;padding-top:28px}
+/* Selected tile: a soft lime tint, the check carries the state */
+.lim-store .bgp-tile[aria-pressed=true]{background:color-mix(in oklab,var(--secondary) 55%,white)}
+/* Side panel title stays 16px medium, as in Osmosis */
+.lim-store .bgp-side-title h2{font-family:inherit;font-weight:500;letter-spacing:0}
+@media (max-width:767px){
+  .lim-store .bgp-tile{gap:10px;padding:12px;min-height:116px;height:auto}
+  .lim-store .bgp-tile-icon{width:36px;height:36px}
+}
+
+/* ---- Second pass ------------------------------------------------------- */
+
+/* Product cards follow the Guide recommendation listing (CompactListing,
+   same as the Osmosis marketplace card): borderless row, 96px art tile,
+   16px title, two-line muted summary, star chip and offer, hover fill. */
+.lim-store .bgp-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+.lim-store .bgp-product.bgp-listing{position:relative;display:flex;align-items:center;gap:16px;min-height:120px;padding:12px;border:1px solid transparent;border-radius:var(--radius-2xl);background:none;box-shadow:none;text-align:left;transition:background-color .18s ease-in}
+.lim-store .bgp-product.bgp-listing:hover,.lim-store .bgp-product.bgp-listing:focus-visible{border-color:transparent;background:var(--muted);box-shadow:none}
+.lim-store .bgp-product.bgp-listing.is-active{border-color:transparent;background:var(--muted);box-shadow:none}
+.lim-store .bgp-listing-art{flex:none;display:grid;place-items:center;width:96px;height:96px;border-radius:var(--radius-xl);background:var(--muted);transition:background-color .18s ease-in}
+.lim-store .bgp-listing:hover .bgp-listing-art,.lim-store .bgp-listing.is-active .bgp-listing-art{background:var(--card)}
+.lim-store .bgp-listing-art .bgp-product-logo{width:56px;height:56px;border-radius:0;background:none}
+.lim-store .bgp-listing-art .bgp-product-logo img{width:56px;height:56px;object-fit:contain}
+.lim-store .bgp-listing .bgp-product-copy{display:grid;gap:4px;min-width:0;padding-right:24px}
+.lim-store .bgp-listing .bgp-product-copy strong{font-size:16px;line-height:24px;font-weight:500;color:var(--foreground)}
+.lim-store .bgp-listing .bgp-product-copy>span:not(.bgp-listing-meta){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:384px;color:var(--muted-foreground);font-size:14px;line-height:20px}
+.lim-store .bgp-listing-meta{display:flex;align-items:center;gap:6px;margin-top:4px;color:var(--muted-foreground);font-size:14px;line-height:20px}
+.lim-store .bgp-listing-meta i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6}
+.lim-store .bgp-listing-star{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fef3c6}
+.lim-store .bgp-listing-star img{width:12px;height:11px}
+.lim-store .bgp-listing .bgp-product-arrow{position:absolute;right:12px;top:12px;width:18px;height:18px;border:0;background:none;opacity:0;transform:translate(-3px,3px);transition:opacity .18s ease-in,transform .18s ease-in}
+.lim-store .bgp-listing:hover .bgp-product-arrow,.lim-store .bgp-listing:focus-visible .bgp-product-arrow,.lim-store .bgp-listing.is-active .bgp-product-arrow{opacity:1;transform:none}
+.lim-store .bgp-listing .bgp-product-arrow img{width:18px;height:18px}
+.lim-store .bgp-listing .bgp-started{position:absolute;right:12px;top:12px;background:var(--secondary);color:var(--secondary-foreground)}
+.lim-store .bgp-content--split .bgp-products{grid-template-columns:minmax(0,1fr)}
+@media (max-width:767px){.lim-store .bgp-products{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:767px){
+  .lim-store .bgp-product.bgp-listing{gap:12px;min-height:0;padding:10px}
+  .lim-store .bgp-listing-art{width:72px;height:72px}
+  .lim-store .bgp-listing-art .bgp-product-logo,.lim-store .bgp-listing-art .bgp-product-logo img{width:44px;height:44px}
+}
+
+/* Challenge picker: Osmosis surfaces and checkbox */
+.lim-store .bgp-board{border-radius:var(--radius-xl);background:linear-gradient(180deg,var(--muted) 0%,var(--card) 72%);border:1px solid var(--border)}
+.lim-store .bgp-board-glow,.lim-store .bgp-builder-glow{display:none}
+.lim-store .bgp-tile-mark{width:16px;height:16px;border:1px solid var(--ring);border-radius:4px;background:var(--card);color:var(--primary-foreground);transform:none;transition:background-color .15s ease,border-color .15s ease}
+.lim-store .bgp-tile[aria-pressed=true] .bgp-tile-mark{background:var(--primary);border-color:var(--primary);transform:none}
+.lim-store .bgp-tile-mark svg{width:12px;height:12px}
+.lim-store .bgp-board .bgp-reveal{height:36px;padding:0 12px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);box-shadow:none;font-size:14px;font-weight:500}
+
+/* Plan builder: Osmosis work markers (16px icon, 14px text, spinner while working) */
+.lim-store .bgp-builder2{border-radius:var(--radius-xl);border:1px solid var(--border);background:linear-gradient(180deg,var(--muted) 0%,var(--card) 72%);box-shadow:none}
+.lim-store .bgp-builder2-steps h2{margin-bottom:20px}
+.lim-store .bgp-timeline{gap:14px}
+.lim-store .bgp-timeline::before{display:none}
+.lim-store .bgp-timeline li{grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:start;opacity:1}
+.lim-store .bgp-timeline-dot{width:16px;height:16px;margin-top:2px;border:0;border-radius:0;background:none;box-shadow:none;animation:none;color:var(--muted-foreground)}
+.lim-store .bgp-timeline li.is-active .bgp-timeline-dot,.lim-store .bgp-timeline li.is-done .bgp-timeline-dot{background:none;border:0;box-shadow:none;animation:none}
+.lim-store .bgp-timeline li.is-done .bgp-timeline-dot{color:var(--primary)}
+.lim-store .bgp-timeline-dot img{width:16px;height:16px;filter:none;opacity:.5}
+.lim-store .bgp-timeline-dot svg{width:16px;height:16px}
+.lim-store .bgp-timeline-label{padding-top:0;font-size:14px;line-height:20px;font-weight:400;color:var(--muted-foreground);transition:color .3s ease,opacity .3s ease}
+.lim-store .bgp-timeline li.is-waiting .bgp-timeline-label{opacity:.5}
+.lim-store .bgp-timeline li.is-active .bgp-timeline-label{color:var(--foreground)}
+.lim-store .bgp-spinner{display:block;width:14px;height:14px;margin:1px;border:2px solid color-mix(in oklab,var(--primary) 20%,transparent);border-top-color:var(--primary);border-radius:50%;animation:bgp-spin .8s linear infinite}
+@keyframes bgp-spin{to{transform:rotate(360deg)}}
+.lim-store .bgp-timeline .bgp-build-chips{margin-top:8px;gap:6px}
+.lim-store .bgp-timeline .bgp-build-chips>span{height:20px;padding:0 8px;display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:var(--radius-pill);background:var(--card);color:var(--foreground);font-size:12px;font-weight:500}
+.lim-store .bgp-timeline li:is(.is-active,.is-done) .bgp-build-chips>span{opacity:1;transform:none}
+.lim-store .bgp-preview{border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);box-shadow:none;backdrop-filter:none}
+.lim-store .bgp-preview-row{border:1px solid transparent;border-radius:var(--radius-lg);background:var(--muted)}
+.lim-store .bgp-preview-row.is-matched{border-color:var(--border);background:var(--card)}
+.lim-store .bgp-preview-icon{border-radius:var(--radius-md)}
+.lim-store .bgp-preview-text strong{color:var(--foreground)}
+@media (prefers-reduced-motion:reduce){.lim-store .bgp-spinner{animation:none}}
+/* Picked tile: the checkbox carries the state, the tile only gets a teal outline */
+.lim-store .bgp-tile[aria-pressed=true]{background:var(--card);border-color:color-mix(in oklab,var(--primary) 45%,white)}
+.lim-store .bgp-tile[aria-pressed=true] .bgp-tile-icon{background:var(--secondary)}
+.lim-store .bgp-listing-meta{flex-wrap:wrap;row-gap:2px}
+.lim-store .bgp-listing-meta>span{white-space:nowrap}
+
+/* ---- Responsive (Osmosis breakpoints: 640 / 768 / 1024 / 1280) ---------- */
+@media (max-width:1023px){
+  /* Main tab title row */
+  .lim-store .lim-header:not(.bgp-header){min-height:0;padding:4px 16px 12px;border-bottom:0}
+  .lim-store .lim-header:not(.bgp-header) h1{font-size:20px;line-height:28px}
+  .lim-store .lim-entry{padding:0 16px 24px}
+  /* Growth plan pages: Osmosis subpage header, back + title on one 56px row */
+  .lim-store .lim-header.bgp-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:4px;min-height:56px;padding:8px 16px 8px 4px;background:var(--card);border-bottom:1px solid var(--border)}
+  .lim-store .bgp-header nav{display:contents}
+  .lim-store .bgp-header nav>:not(:first-child){display:none}
+  .lim-store .bgp-header nav>.bgp-back:first-child{width:40px;height:40px;border-radius:50%}
+  .lim-store .bgp-header h1{overflow:hidden;margin:0;font-size:18px;line-height:28px;text-overflow:ellipsis;white-space:nowrap}
+  .lim-store .bgp-content{padding:16px 16px 24px}
+  .lim-store .gl-hero{border-radius:var(--radius-xl)}
+}
+@media (max-width:767px){
+  /* Picker: Proceed moves to a fixed bottom action bar */
+  .lim-store .bgp-board{padding:20px 16px 24px;margin-bottom:72px}
+  .lim-store .bgp-board .bgp-actions{position:fixed;inset:auto 0 0;z-index:30;display:flex;align-items:center;gap:12px;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--border)}
+  .lim-store .bgp-board .bgp-actions .lim-primary{flex:1}
+  /* Builder: keep a compact plan preview under the steps */
+  .lim-store .bgp-builder2{gap:20px;padding:20px 16px}
+  .lim-store .bgp-preview{display:grid;gap:8px;padding:12px}
+  .lim-store .bgp-preview-row{grid-template-columns:32px minmax(0,1fr) auto;gap:10px;padding:8px}
+  .lim-store .bgp-preview-icon{width:32px;height:32px}
+  .lim-store .bgp-preview-icon img{width:16px;height:16px}
+  .lim-store .bgp-preview-text small{display:none}
+  /* Plan page */
+  .lim-store .bgp-hero-top{flex-wrap:wrap;gap:12px}
+  .lim-store .bgp-challenges{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:16px;margin:0 -16px;padding:0 16px}
+  .lim-store .bgp-challenge{flex:0 0 min(240px,72%);scroll-snap-align:start}
+  .lim-store .bgp-challenges::-webkit-scrollbar{display:none}
+}
+@media (max-width:639px){
+  /* Dialogs become bottom sheets below sm, as in Osmosis */
+  .lim-store dialog.bgp-compare{width:100%;max-width:100%;max-height:88dvh;margin:auto 0 0;border-radius:24px 24px 0 0}
+  .lim-store .bgp-table-wrap{overflow-x:auto;margin-inline:-16px;padding-inline:16px}
+  .lim-store .bgp-table{min-width:520px}
+  .lim-store .bgp-table th:first-child,.lim-store .bgp-table td:first-child{position:sticky;left:0;z-index:1;background:var(--card)}
+}
+
+/* ---- Plan builder v3: full width, no outer box ------------------------- */
+.lim-store .bgp-builder2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;max-width:1180px;min-height:min(560px,calc(100dvh - 220px));margin:0 auto;padding:24px 0;border:0;border-radius:0;background:none;box-shadow:none}
+.lim-store .bgp-builder2-steps{display:grid;gap:12px;max-width:440px}
+.lim-store .bgp-builder2-steps h2{margin:0;font-size:30px;line-height:36px}
+.lim-store .bgp-builder-sub{margin:0;color:var(--muted-foreground);font-size:16px;line-height:24px}
+.lim-store .bgp-build-progress{position:relative;height:6px;margin-top:20px;border-radius:var(--radius-pill);background:var(--muted);overflow:hidden}
+.lim-store .bgp-build-progress span{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:var(--primary);transition:width .9s cubic-bezier(.4,0,.2,1)}
+.lim-store .bgp-build-status{display:flex;align-items:center;gap:8px;min-height:20px;margin:0;color:var(--muted-foreground);font-size:14px;line-height:20px}
+.lim-store .bgp-build-status-icon{display:grid;place-items:center;width:16px;height:16px;flex:none;color:var(--primary)}
+.lim-store .bgp-build-status>span:last-child{animation:bgp-status-in .35s ease both}
+@keyframes bgp-status-in{from{opacity:0;transform:translateY(4px)}}
+.lim-store .bgp-preview{padding:20px;gap:10px}
+@media (max-width:1023px){
+  .lim-store .bgp-builder2{grid-template-columns:minmax(0,1fr);gap:32px;min-height:0;padding:16px 0}
+  .lim-store .bgp-builder2-steps{max-width:none}
+}
+@media (max-width:767px){
+  .lim-store .bgp-builder2{padding:8px 0}
+  .lim-store .bgp-builder2-steps h2{font-size:24px;line-height:32px}
+}
+@media (prefers-reduced-motion:reduce){.lim-store .bgp-build-progress span,.lim-store .bgp-build-status>span:last-child{transition:none;animation:none}}
+
+/* ---------- Agentation round 1 ---------- */
+/* Page header: same pattern as the rest of PineOne */
+.lim-store .ps-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px;border-bottom:1px solid var(--muted);background:var(--card)}
+.lim-store .ps-header-main{display:grid;gap:12px;min-width:0}
+.lim-store .ps-crumbs{display:flex;align-items:center;gap:8px;min-height:24px;color:var(--muted-foreground);font-size:14px;line-height:20px}
+.lim-store .ps-back{display:inline-grid;place-items:center;width:28px;height:28px;margin-left:-6px;padding:0;border:0;border-radius:50%;background:none;color:var(--foreground)}
+.lim-store .ps-back:hover{background:var(--muted)}
+.lim-store .ps-crumb{display:flex;align-items:center;gap:8px;min-width:0}
+.lim-store .ps-crumb button{padding:0;border:0;background:none;color:inherit;font:inherit}
+.lim-store .ps-crumb button:hover{color:var(--foreground)}
+.lim-store .ps-crumb [aria-current]{color:var(--foreground)}
+.lim-store .ps-header h1{margin:0;overflow:hidden;color:var(--foreground);font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.2px;text-overflow:ellipsis;white-space:nowrap}
+.lim-store .ps-header h1:focus{outline:none}
+.lim-store .ps-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;color:var(--muted-foreground);font-size:14px;line-height:20px}
+.lim-store .ps-meta span{display:flex;align-items:center;gap:6px}
+.lim-store .ps-meta i{width:1px;height:16px;background:var(--border)}
+.lim-store .ps-guide{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--background);color:var(--foreground);font:inherit;font-size:14px;font-weight:500}
+.lim-store .ps-guide:hover{background:var(--muted)}
+.lim-store .ps-guide img{width:20px;height:20px}
+
+/* Full width content, same 20px gutters as the header */
+.lim-store .lim-entry{max-width:none;padding:20px}
+.lim-store .bgp-content{padding:20px 20px 48px}
+.lim-store .bgp-board,.lim-store .bgp-results{max-width:none}
+
+/* Challenge picker: no box, clear order (question, choices, action bar) */
+.lim-store .bgp-content:has(.bgp-board){padding-bottom:0}
+.lim-store .bgp-board{gap:24px;padding:12px 0 0;border:0;border-radius:0;background:none;overflow:visible}
+.lim-store .bgp-board-head{display:grid;gap:8px}
+.lim-store .bgp-board-head h2{font-size:clamp(26px,2.4vw,34px);line-height:1.15}
+.lim-store .bgp-board-head p{margin:0;color:var(--muted-foreground);font-size:16px;line-height:24px}
+.lim-store .bgp-tiles{gap:12px}
+.lim-store .bgp-board .bgp-reveal{gap:6px;padding:0 12px 0 14px}
+.lim-store .bgp-reveal svg{transition:transform .2s ease}
+.lim-store .bgp-reveal[aria-expanded=true] svg{transform:rotate(180deg)}
+.lim-store .bgp-board .bgp-actions{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:0 -20px;padding:12px 20px;border-top:1px solid var(--muted);background:var(--card)}
+.lim-store .bgp-count{height:28px;padding:0 12px;border-radius:var(--radius-pill);background:var(--muted);color:var(--muted-foreground);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.lim-store .bgp-count--on{background:var(--secondary);color:var(--primary)}
+
+/* Plan: challenges sit in their own band, solutions follow below */
+.lim-store .bgp-hero{gap:16px;padding:20px;border-radius:var(--radius-xl);background:var(--muted)}
+.lim-store .bgp-hero-title{display:grid;gap:4px}
+.lim-store .bgp-hero h2{color:var(--foreground);font-size:18px;line-height:28px;font-weight:600;letter-spacing:-.01em;text-transform:none}
+.lim-store .bgp-hero-title p{margin:0;color:var(--muted-foreground);font-size:14px;line-height:20px}
+.lim-store .bgp-ring{background:var(--card)}
+.lim-store .bgp-hero .bgp-edit{background:var(--card)}
+.lim-store .bgp-challenges{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;border:0}
+.lim-store .bgp-challenge{min-height:0;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);color:var(--foreground);transition:border-color .15s ease,background-color .15s ease}
+.lim-store .bgp-challenge:hover{border-color:var(--ring);background:var(--card)}
+.lim-store .bgp-challenge::after{display:none}
+.lim-store .bgp-challenge[aria-selected=true]{border-color:var(--primary);background:var(--card);box-shadow:0 0 0 1px var(--primary)}
+.lim-store .bgp-challenge[aria-selected=true] .bgp-challenge-icon{background:var(--secondary)}
+.lim-store .bgp-challenge-meta{color:var(--muted-foreground)}
+.lim-store .bgp-solutions{gap:20px;padding:32px 0 36px;border-top:0}
+.lim-store .bgp-solutions-head{align-items:flex-end}
+.lim-store .bgp-solutions-head>div:first-child{display:grid;gap:6px}
+.lim-store .bgp-solutions-eyebrow{color:var(--muted-foreground);font-size:14px;line-height:20px;font-weight:500}
+.lim-store .bgp-products{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
+.lim-store .bgp-content--split .bgp-products{grid-template-columns:minmax(0,1fr)}
+.lim-store .bgp-listing .bgp-product-arrow{display:grid;place-items:center;color:var(--muted-foreground)}
+
+/* Touch screens: no hover reveal. The chevron is always there and the row darkens while pressed. */
+@media (hover:none){
+  .lim-store .bgp-product.bgp-listing:hover{background:none}
+  .lim-store .bgp-listing:hover .bgp-listing-art{background:var(--muted)}
+  .lim-store .bgp-product.bgp-listing:active{background:var(--muted)}
+  .lim-store .bgp-listing .bgp-product-arrow{top:50%;opacity:1;transform:translateY(-50%)}
+  .lim-store .bgp-challenge:hover{border-color:var(--border)}
+  .lim-store .bgp-challenge[aria-selected=true]:hover{border-color:var(--primary)}
+}
+
+@media (max-width:1023px){
+  .lim-store .ps-header:not(.ps-header--sub){display:none}
+  .lim-store .ps-header--sub{position:sticky;top:0;z-index:20;align-items:center;gap:4px;min-height:56px;padding:8px 8px 8px 4px;border-bottom:1px solid var(--border)}
+  .lim-store .ps-header--sub .ps-header-main{display:flex;align-items:center;gap:4px;flex:1}
+  .lim-store .ps-header--sub .ps-crumbs{display:contents}
+  .lim-store .ps-header--sub .ps-crumb,.lim-store .ps-header--sub .ps-meta{display:none}
+  .lim-store .ps-header--sub .ps-back{width:40px;height:40px;margin:0}
+  .lim-store .ps-header--sub .ps-back svg{width:20px;height:20px}
+  .lim-store .ps-header--sub h1{flex:1;font-size:18px;line-height:28px}
+  .lim-store .ps-header--sub .ps-guide{width:40px;height:40px;padding:0;justify-content:center;border:0;border-radius:50%;background:none}
+  .lim-store .ps-header--sub .ps-guide img{width:24px;height:24px}
+  .lim-store .ps-header--sub .ps-guide span{display:none}
+  .lim-store .lim-entry{padding:0 16px 24px}
+  .lim-store .bgp-content{padding:16px 16px 40px}
+  .lim-store .bgp-board .bgp-actions{margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .lim-store .bgp-hero{padding:16px;margin-inline:-4px}
+  .lim-store .bgp-challenges{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:16px;margin:0 -16px;padding:2px 16px}
+  .lim-store .bgp-challenge{flex:0 0 min(240px,72%);scroll-snap-align:start}
+  .lim-store .bgp-solutions-head{align-items:flex-start}
+}
+@media (max-width:767px){
+  .lim-store .bgp-board-head h2{font-size:24px}
+  .lim-store .bgp-tile{min-height:132px;gap:8px}
+  .lim-store .bgp-tile-icon{width:32px;height:32px}
+  .lim-store .bgp-choices-wrap--collapsed .bgp-tiles{max-height:calc(132px * 3.45 + 12px * 3)}
+  .lim-store .bgp-solutions{padding-top:24px}
+}
+
+/* ---------- Agentation round 2 ---------- */
+/* Subpage header: a single row, the page name is the last breadcrumb */
+.lim-store .ps-header--sub{align-items:center;padding:14px 20px}
+.lim-store .ps-header--sub .ps-crumbs{min-width:0;flex:1}
+.lim-store .ps-header--sub h1{min-width:0;font-size:14px;line-height:20px;font-weight:500;letter-spacing:0;color:var(--foreground)}
+/* Picker: count and Proceed sit beside the question */
+.lim-store .bgp-board-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.lim-store .bgp-board-title{display:grid;gap:8px;min-width:0}
+.lim-store .bgp-board .bgp-actions{position:static;flex:none;margin:0;padding:0;border:0;background:none}
+/* Plan: icon only on challenge cards, outcome heading on one line, no closing band */
+.lim-store .bgp-challenge{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto;align-items:center;column-gap:12px;row-gap:2px}
+.lim-store .bgp-challenge-icon{grid-column:1;grid-row:1/3;width:36px;height:36px}
+.lim-store .bgp-challenge-label{grid-column:2;grid-row:1}
+.lim-store .bgp-challenge-meta{grid-column:2;grid-row:2}
+.lim-store .bgp-solutions-head{align-items:center}
+.lim-store .bgp-solutions-head>div:first-child{min-width:0}
+.lim-store .bgp-solutions-head h2{max-width:none;overflow:hidden;font-size:clamp(22px,2.2vw,32px);text-overflow:ellipsis;white-space:nowrap}
+.lim-store .bgp-group-actions{flex:none}
+@media (max-width:1023px){
+  .lim-store .ps-header--sub{padding:8px 8px 8px 4px}
+  .lim-store .ps-header--sub .ps-crumbs>h1{display:block;flex:1;overflow:hidden;font-size:18px;line-height:28px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+  .lim-store .bgp-board-head{display:grid}
+  .lim-store .bgp-board .bgp-actions{position:fixed;inset:auto 0 0;z-index:30;display:flex;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:var(--card)}
+  .lim-store .bgp-board .bgp-actions .lim-primary{flex:1}
+  .lim-store .bgp-board{padding-bottom:84px}
+  .lim-store .bgp-solutions-head h2{white-space:normal}
+}
+
+/* Builder v4: one centred column. Heading, the plan box filling in, progress under it. */
+.lim-store .bgp-builder3{display:grid;justify-items:center;align-content:center;gap:24px;min-height:calc(100dvh - 160px);padding:24px 0 48px}
+.lim-store .bgp-builder3-head{display:grid;gap:6px;text-align:center}
+.lim-store .bgp-builder3-head h2{margin:0;font-size:28px;line-height:36px;font-weight:600;letter-spacing:-.02em}
+.lim-store .bgp-builder3-head p{margin:0;color:var(--muted-foreground);font-size:16px;line-height:24px}
+.lim-store .bgp-builder3 .bgp-preview{width:min(560px,100%);padding:12px;gap:8px;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s ease}
+.lim-store .bgp-builder3 .bgp-preview-row{transition:background-color .3s ease,border-color .3s ease}
+.lim-store .bgp-builder3 .bgp-preview-row.is-working{border-color:var(--ring);background:var(--card)}
+.lim-store .bgp-builder3.is-ready .bgp-preview{transform:translateY(-6px) scale(1.01)}
+.lim-store .bgp-builder3-foot{display:grid;justify-items:center;gap:10px;width:min(420px,100%)}
+.lim-store .bgp-builder3 .bgp-build-progress{width:100%;margin:0}
+.lim-store .bgp-builder3 .bgp-build-status{text-align:center}
+@media (max-width:1023px){
+  .lim-store .bgp-builder3{min-height:calc(100dvh - 140px);gap:20px}
+  .lim-store .bgp-builder3-head h2{font-size:24px;line-height:32px}
+}
+@media (prefers-reduced-motion:reduce){.lim-store .bgp-builder3 .bgp-preview{transition:none;transform:none}}
+
+/* Builder v5: short focused checklist. Picked challenges tick off one by one. */
+.lim-store .bgp-check{display:grid;justify-items:center;align-content:center;gap:24px;min-height:calc(100dvh - 160px);padding:24px 0 64px}
+.lim-store .bgp-check h2{margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em;text-align:center}
+.lim-store .bgp-check-list{display:grid;gap:4px;width:min(420px,100%);margin:0;padding:0;list-style:none}
+.lim-store .bgp-check-list li{display:grid;grid-template-columns:32px minmax(0,1fr) 20px;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--radius-lg);color:var(--muted-foreground);font-size:14px;line-height:20px;opacity:0;animation:bgp-check-in .4s ease both;animation-delay:calc(var(--i) * 80ms);transition:color .3s ease,background-color .3s ease}
+@keyframes bgp-check-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.lim-store .bgp-check-list li.is-active{background:var(--muted);color:var(--foreground)}
+.lim-store .bgp-check-list li.is-done{color:var(--foreground)}
+.lim-store .bgp-check-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:var(--radius-md);background:var(--muted);transition:background-color .3s ease}
+.lim-store .bgp-check-icon img{width:16px;height:16px}
+.lim-store li.is-done .bgp-check-icon{background:var(--secondary)}
+.lim-store .bgp-check-mark{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;color:var(--primary-foreground)}
+.lim-store li.is-done .bgp-check-mark{background:var(--primary);animation:bgp-pop .3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes bgp-pop{from{transform:scale(.4)}to{transform:none}}
+.lim-store .bgp-check-mark .bgp-spinner{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){.lim-store .bgp-check-list li,.lim-store li.is-done .bgp-check-mark{animation:none;opacity:1}}
+
+/* Builder v5.1: bigger, fluid type and a soft gradient that warms up while the plan is prepared */
+.lim-store .bgp-content:has(.bgp-check){padding:0}
+.lim-store .bgp-check{position:relative;isolation:isolate;overflow:hidden;gap:clamp(24px,3vw,40px);min-height:calc(100dvh - 100px);padding:clamp(32px,5vw,64px) 20px}
+.lim-store .bgp-check::before,.lim-store .bgp-check::after{content:'';position:absolute;z-index:-1;inset:-20%;pointer-events:none;transition:opacity 1s ease}
+.lim-store .bgp-check::before{background:radial-gradient(ellipse 45% 40% at 30% 35%,color-mix(in oklab,var(--secondary) 90%,transparent),transparent 70%),radial-gradient(ellipse 40% 45% at 72% 65%,color-mix(in oklab,var(--primary) 12%,transparent),transparent 70%);animation:bgp-drift 9s ease-in-out infinite alternate}
+.lim-store .bgp-check::after{background:radial-gradient(ellipse 50% 45% at 50% 50%,color-mix(in oklab,var(--lime) 35%,transparent),transparent 70%);opacity:0}
+.lim-store .bgp-check.is-ready::after{opacity:1}
+@keyframes bgp-drift{from{transform:translate(-3%,-2%) scale(1)}to{transform:translate(3%,2%) scale(1.06)}}
+.lim-store .bgp-check h2{font-size:clamp(26px,2.4vw,40px);line-height:1.2}
+.lim-store .bgp-check-list{gap:clamp(6px,.6vw,10px);width:min(clamp(360px,36vw,560px),100%)}
+.lim-store .bgp-check-list li{grid-template-columns:clamp(36px,3vw,48px) minmax(0,1fr) 24px;gap:clamp(12px,1.2vw,16px);padding:clamp(10px,1vw,14px) clamp(12px,1.2vw,16px);font-size:clamp(16px,1.15vw,20px);line-height:1.4}
+.lim-store .bgp-check-list li.is-active{background:color-mix(in oklab,var(--card) 80%,transparent)}
+.lim-store .bgp-check-icon{width:clamp(36px,3vw,48px);height:clamp(36px,3vw,48px);background:color-mix(in oklab,var(--card) 70%,var(--muted))}
+.lim-store .bgp-check-icon img{width:clamp(18px,1.4vw,22px);height:clamp(18px,1.4vw,22px)}
+.lim-store .bgp-check-mark{width:24px;height:24px}
+.lim-store .bgp-check-mark svg{width:16px;height:16px}
+.lim-store .bgp-check-mark .bgp-spinner{width:18px;height:18px}
+@media (max-width:1023px){.lim-store .bgp-check{min-height:calc(100dvh - 56px)}}
+@media (prefers-reduced-motion:reduce){.lim-store .bgp-check::before{animation:none}}
+
+/* Compare v2: pick which options to compare, the table never grows past 3 columns (2 on phones) */
+.lim-store dialog.bgp-cmp{width:min(960px,calc(100% - 48px));max-width:none;max-height:min(86dvh,820px);margin:auto;padding:0;border:0;border-radius:var(--radius-2xl);background:var(--card);color:var(--foreground);overflow:hidden;box-shadow:var(--shadow-xl)}
+.lim-store dialog.bgp-cmp[open]{display:flex;flex-direction:column;animation:bgp-cmp-in .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes bgp-cmp-in{from{opacity:0;transform:translateY(8px) scale(.99)}}
+.lim-store dialog.bgp-cmp::backdrop{background:#0c0c0966}
+.lim-store .bgp-cmp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 20px 16px 24px}
+.lim-store .bgp-cmp-head h2{margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+.lim-store .bgp-cmp-head p{margin:2px 0 0;color:var(--muted-foreground);font-size:14px;line-height:20px}
+.lim-store .bgp-cmp-head form{margin:0}
+.lim-store .bgp-cmp-pick{display:grid;gap:10px;padding:0 24px 16px;border-bottom:1px solid var(--muted)}
+.lim-store .bgp-cmp-pick p{margin:0;color:var(--muted-foreground);font-size:14px;line-height:20px}
+.lim-store .bgp-cmp-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:0 24px 2px}
+.lim-store .bgp-cmp-chips::-webkit-scrollbar{display:none}
+.lim-store .bgp-cmp-chip{flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 6px;border:1px solid var(--border);border-radius:var(--radius-pill);background:var(--card);color:var(--foreground);font:inherit;font-size:14px;font-weight:500;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease}
+.lim-store .bgp-cmp-chip:hover{border-color:var(--ring)}
+.lim-store .bgp-cmp-chip[aria-pressed=true]{border-color:var(--primary);background:color-mix(in oklab,var(--secondary) 60%,white)}
+.lim-store .bgp-cmp-chip svg{color:var(--primary)}
+.lim-store .bgp-cmp-chip .bgp-product-logo{width:28px;height:28px;border-radius:50%;background:var(--muted)}
+.lim-store .bgp-cmp-chip .bgp-product-logo img{width:18px;height:18px}
+.lim-store .bgp-cmp-body{overflow:auto;padding:8px 24px 24px}
+.lim-store .bgp-cmp-grid{display:grid;grid-template-columns:140px repeat(var(--cols),minmax(0,1fr));column-gap:16px}
+.lim-store .bgp-cmp-col-head{position:sticky;top:0;z-index:1;display:grid;justify-items:start;align-content:start;gap:10px;padding:12px 0 16px;background:var(--card)}
+.lim-store .bgp-cmp-col-head .bgp-product-logo{width:48px;height:48px;border-radius:var(--radius-lg);background:var(--muted)}
+.lim-store .bgp-cmp-col-head .bgp-product-logo img{width:32px;height:32px}
+.lim-store .bgp-cmp-col-head strong{font-size:16px;line-height:22px;font-weight:600}
+.lim-store .bgp-cmp-corner{position:sticky;top:0;background:var(--card)}
+.lim-store .bgp-cmp-label,.lim-store .bgp-cmp-cell{padding:14px 0;border-top:1px solid var(--muted);font-size:14px;line-height:20px}
+.lim-store .bgp-cmp-label{color:var(--muted-foreground);font-weight:500}
+.lim-store .bgp-cmp-cell{color:var(--foreground)}
+.lim-store .bgp-cmp-action{padding-top:16px}
+.lim-store .bgp-cmp-action .bgp-secondary{width:100%;height:36px}
+.lim-store .bgp-cmp .bgp-rating{display:inline-flex;align-items:center;gap:4px;color:var(--muted-foreground);font-size:14px}
+.lim-store .bgp-cmp .bgp-rating img{width:14px;height:14px}
+@media (max-width:639px){
+  .lim-store dialog.bgp-cmp{width:100%;max-height:90dvh;margin:auto 0 0;border-radius:24px 24px 0 0}
+  .lim-store dialog.bgp-cmp[open]{animation:bgp-sheet-in .28s cubic-bezier(.2,.8,.2,1)}
+  @keyframes bgp-sheet-in{from{transform:translateY(40px);opacity:.6}}
+  .lim-store .bgp-cmp-head{padding:16px 16px 12px 20px}
+  .lim-store .bgp-cmp-pick{padding:0 20px 12px}
+  .lim-store .bgp-cmp-chips{margin:0 -20px;padding:0 20px 2px}
+  .lim-store .bgp-cmp-body{padding:4px 20px calc(20px + env(safe-area-inset-bottom))}
+  .lim-store .bgp-cmp-grid{grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:12px}
+  .lim-store .bgp-cmp-corner,.lim-store .bgp-cmp-label{display:none}
+  .lim-store .bgp-cmp-cell[data-label]::before{content:attr(data-label);display:block;margin-bottom:4px;color:var(--muted-foreground);font-size:12px;font-weight:500}
+  .lim-store .bgp-cmp-col-head strong{font-size:14px;line-height:20px}
+}
+@media (prefers-reduced-motion:reduce){.lim-store dialog.bgp-cmp[open]{animation:none}}
+@media (min-width:640px){.lim-store .bgp-cmp-chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0}}
+
+/* ---------- Breakpoints, Osmosis style (640 / 768 / 1024 / 1280) ---------- */
+/* Below 1024: section headings start on the left, like every Osmosis page */
+@media (max-width:1023px){
+  .lim-store .bgp-solutions-head{flex-direction:column;align-items:flex-start;gap:12px}
+  .lim-store .bgp-solutions-head h2{white-space:normal}
+  .lim-store .bgp-group-actions{padding-top:0}
+}
+/* 768 to 1023 (tablet): two columns of solutions, three challenge tiles, three how-it-works steps */
+@media (min-width:768px) and (max-width:1023px){
+  .lim-store .bgp-products{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lim-store .bgp-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lim-store .gl-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:none}
+  .lim-store .gl-step-art{height:170px}
+}
+/* 640 to 767 (large phone): two steps per row */
+@media (min-width:640px) and (max-width:767px){
+  .lim-store .gl-steps{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+}
+/* Side panel docked from 1280 shares the row; solutions drop to one column only when there's no room */
+@media (min-width:1280px){
+  .lim-store .bgp-content--split .bgp-products{grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}
+}
+.lim-store .gl-step,.lim-store .gl-step-art{min-width:0}
+@media (min-width:640px) and (max-width:1023px){.lim-store .gl-art-plan,.lim-store .gl-art-ask{transform:scale(.85)}}
+
+/* ---------- Mobile round (notes 10 to 16) ---------- */
+/* Landing: CTA keeps its natural width; below 1024 the bottom bar's own fade does the job, so no extra blur */
+.lim-store .gl-cta{width:auto;justify-self:start}
+@media (max-width:1023px){.lim-store .gl-fold{display:none}}
+
+/* Challenge cards: icon lines up with the first line of the title, title clamps to two lines */
+.lim-store .bgp-challenge{align-items:start}
+.lim-store .bgp-challenge-icon{align-self:start}
+.lim-store .bgp-challenge-label{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-top:2px}
+
+/* Solution rows follow the existing PineOne listing card (Discover): row fills on hover, art turns white, arrow appears top right */
+.lim-store .bgp-listing .bgp-product-copy strong{font-weight:600}
+.lim-store .bgp-listing-users{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:#fce7f3;color:#db2777}
+.lim-store .bgp-listing-users svg{width:12px;height:12px}
+.lim-store .bgp-rating{display:inline-flex;align-items:center;gap:6px}
+@media (max-width:767px){
+  .lim-store .bgp-product.bgp-listing{align-items:flex-start;padding:10px 0}
+  .lim-store .bgp-listing .bgp-product-arrow{right:0}
+  .lim-store .bgp-listing-art{width:80px;height:80px}
+  .lim-store .bgp-listing-art .bgp-product-logo,.lim-store .bgp-listing-art .bgp-product-logo img{width:48px;height:48px}
+}
+@media (hover:none) and (max-width:767px){
+  .lim-store .bgp-listing .bgp-product-arrow{top:14px;transform:none}
+}
+
+/* Side panel sections follow the product detail page: plain lists, round icons, no boxes */
+.lim-store .bgp-side-section h3{margin:0 0 16px;color:var(--foreground);font-size:16px;line-height:24px;font-weight:600;letter-spacing:0;text-transform:none}
+.lim-store .ps-benefits,.lim-store .ps-steps{display:grid;gap:20px;margin:0;padding:0;list-style:none}
+.lim-store .ps-benefits li,.lim-store .ps-steps li{display:flex;align-items:flex-start;gap:14px}
+.lim-store .ps-benefit-icon,.lim-store .ps-steps li>span{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--muted);color:var(--primary)}
+.lim-store .ps-steps li>span{font-size:13px;font-weight:600}
+.lim-store .ps-benefits strong,.lim-store .ps-steps strong{display:block;margin:0 0 4px;color:var(--foreground);font-size:14px;line-height:20px;font-weight:500}
+.lim-store .ps-steps strong{margin:8px 0 0}
+.lim-store .ps-benefits p{margin:0;color:var(--muted-foreground);font-size:14px;line-height:24px}
+@media (min-width:1280px){.lim-store .bgp-content.bgp-content--split{padding-right:468px}}
+.lim-store .bgp-content--split .bgp-solutions-head h2{font-size:clamp(20px,1.7vw,26px)}
+
+/* ---------- Compare page (Square-style) ---------- */
+.lim-store .bgp-cmpp{--gutter:200px;display:grid;gap:0;padding-bottom:24px}
+.lim-store .bgp-cmpp-intro{display:grid;gap:4px;padding:12px 0 24px}
+.lim-store .bgp-cmpp-intro h2{margin:0;font-size:clamp(24px,2.2vw,32px);line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.lim-store .bgp-cmpp-intro p{margin:0;color:var(--muted-foreground);font-size:16px;line-height:24px}
+.lim-store .bgp-cmpp-heads,.lim-store .bgp-cmpp-row{display:grid;grid-template-columns:var(--gutter) repeat(var(--cols),minmax(0,1fr));column-gap:24px}
+.lim-store .bgp-cmpp-heads{position:sticky;top:0;z-index:5;padding:16px 0 20px;background:var(--card);border-bottom:1px solid var(--border)}
+.lim-store .bgp-cmpp-head{display:grid;align-content:start;gap:12px;min-width:0}
+.lim-store .bgp-cmpp-art{display:grid;place-items:center;width:72px;height:72px;border-radius:var(--radius-xl);background:var(--muted)}
+.lim-store .bgp-cmpp-art .bgp-product-logo{width:44px;height:44px;background:none}
+.lim-store .bgp-cmpp-art .bgp-product-logo img{width:44px;height:44px;object-fit:contain}
+.lim-store .bgp-cmpp-switch{position:relative;display:block;min-width:0}
+.lim-store .bgp-cmpp-switch select{width:100%;height:40px;padding:0 36px 0 12px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);color:var(--foreground);font:inherit;font-size:16px;font-weight:600;appearance:none;text-overflow:ellipsis;cursor:pointer}
+.lim-store .bgp-cmpp-switch select:hover{border-color:var(--ring)}
+.lim-store .bgp-cmpp-switch svg{position:absolute;right:12px;top:12px;pointer-events:none;color:var(--muted-foreground)}
+.lim-store .bgp-cmpp-head p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px;margin:0;color:var(--muted-foreground);font-size:14px;line-height:20px}
+.lim-store .bgp-cmpp-head .lim-primary{justify-self:start;min-height:36px;height:36px;padding:0 14px;border-radius:var(--radius-lg);font-size:14px}
+.lim-store .bgp-cmpp-group{display:grid;padding-top:28px}
+.lim-store .bgp-cmpp-group h3{margin:0 0 4px;font-size:18px;line-height:28px;font-weight:600}
+.lim-store .bgp-cmpp-row{padding:14px 0;border-bottom:1px solid var(--muted);font-size:14px;line-height:20px}
+.lim-store .bgp-cmpp-label{color:var(--muted-foreground);font-weight:500}
+.lim-store .bgp-cmpp-cell{min-width:0;color:var(--foreground)}
+.lim-store .bgp-cmpp-tags{display:flex;flex-wrap:wrap;gap:6px}
+.lim-store .bgp-cmpp-tags span{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--radius-pill);background:var(--muted);font-size:12px;font-weight:500}
+.lim-store .bgp-cmpp .bgp-offer{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--radius-pill);background:var(--secondary);color:var(--primary);font-size:12px;font-weight:600}
+.lim-store .bgp-cmpp-note{margin:24px 0 0;color:var(--muted-foreground);font-size:12px;line-height:16px}
+@media (max-width:1023px){
+  .lim-store .bgp-cmpp{--gutter:140px}
+  .lim-store .bgp-cmpp-heads{top:56px}
+}
+@media (max-width:767px){
+  .lim-store .bgp-cmpp-heads,.lim-store .bgp-cmpp-row{grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:12px}
+  .lim-store .bgp-cmpp-gutter,.lim-store .bgp-cmpp-label{display:none}
+  .lim-store .bgp-cmpp-cell::before{content:attr(data-label);display:block;margin-bottom:4px;color:var(--muted-foreground);font-size:12px;font-weight:500}
+  .lim-store .bgp-cmpp-heads{padding:12px 0 14px}
+  .lim-store .bgp-cmpp-art{width:56px;height:56px}
+  .lim-store .bgp-cmpp-art .bgp-product-logo,.lim-store .bgp-cmpp-art .bgp-product-logo img{width:36px;height:36px}
+  .lim-store .bgp-cmpp-switch select{height:40px;font-size:14px;padding:0 30px 0 10px}
+  .lim-store .bgp-cmpp-switch svg{right:8px}
+  .lim-store .bgp-cmpp-head p{display:none}
+  .lim-store .bgp-cmpp-head .lim-primary{width:100%;justify-self:stretch}
+}
+
+/* Dec 21: challenges band as Osmosis line tabs (icon + name, dark underline on the selected one) */
+.lim-store .bgp-challenges{display:flex;gap:24px;margin:0;padding:0;border:0;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;scroll-snap-type:none}
+.lim-store .bgp-challenges::-webkit-scrollbar{display:none}
+.lim-store .bgp-challenge{position:relative;flex:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 0 10px;border:0;border-radius:0;background:none;box-shadow:none;color:var(--muted-foreground);white-space:nowrap;animation:none;transition:color .15s ease}
+.lim-store .bgp-challenge:hover,.lim-store .bgp-challenge[aria-selected=true]:hover{border:0;background:none;box-shadow:none;color:var(--foreground)}
+.lim-store .bgp-challenge::after{content:'';display:block;position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:0;background:transparent;transition:background .15s ease}
+.lim-store .bgp-challenge[aria-selected=true]{border:0;background:none;box-shadow:none;color:var(--foreground)}
+.lim-store .bgp-challenge[aria-selected=true]::after{background:var(--foreground)}
+.lim-store .bgp-challenge-icon{flex:none;align-self:center;width:28px;height:28px;border-radius:var(--radius-md);background:var(--card)}
+.lim-store .bgp-challenge-icon img{width:16px;height:16px}
+.lim-store .bgp-challenge[aria-selected=true] .bgp-challenge-icon{background:var(--secondary)}
+.lim-store .bgp-challenge-label{display:block;padding:0;font-size:14px;line-height:20px;font-weight:500;overflow:visible;-webkit-line-clamp:none}
+.lim-store .bgp-challenge-meta{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:var(--muted-foreground)}
+@media (max-width:1023px){.lim-store .bgp-challenges{margin:0 -16px;padding:0 16px}}
+
+/* Dec 21: offer as the Osmosis outline badge (neutral) */
+.lim-store .bgp-badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;border:1px solid var(--border);border-radius:999px;color:var(--foreground);font-size:12px;line-height:16px;font-weight:500;white-space:nowrap}
+.lim-store .bgp-listing-meta{gap:8px}
+
+/* Dec 21: compare like Square: no label column, products share the full width, each cell carries its row label */
+.lim-store .bgp-cmpp-heads,.lim-store .bgp-cmpp-row{grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:32px}
+.lim-store .bgp-cmpp-gutter,.lim-store .bgp-cmpp-label{display:none}
+.lim-store .bgp-cmpp-cell::before{content:attr(data-label);display:block;margin-bottom:6px;color:var(--muted-foreground);font-size:12px;line-height:16px;font-weight:500}
+.lim-store .bgp-cmpp-row{padding:16px 0}
+@media (max-width:767px){.lim-store .bgp-cmpp-heads,.lim-store .bgp-cmpp-row{column-gap:12px}.lim-store .bgp-cmpp-row{padding:12px 0}}
+.lim-store .bgp-cmpp .bgp-offer{height:20px;padding:0 8px;border:1px solid var(--border);background:none;color:var(--foreground);font-weight:500}
+
+/* Dec 21: challenges band = one tab bar. Tabs sit on the band's bottom edge, progress and Edit on the right. */
+.lim-store .bgp-hero.bgp-hero--tabs{display:flex;align-items:flex-end;gap:24px;padding:12px 20px 0;border-radius:var(--radius-xl);background:var(--muted)}
+.lim-store .bgp-hero--tabs .bgp-challenges{flex:1;min-width:0;gap:28px;border-bottom:0}
+.lim-store .bgp-hero--tabs .bgp-challenge{min-height:56px;padding:0;gap:10px;font-size:16px}
+.lim-store .bgp-hero--tabs .bgp-challenge-label{font-size:16px;line-height:24px;font-weight:500}
+.lim-store .bgp-hero--tabs .bgp-challenge-icon{width:32px;height:32px}
+.lim-store .bgp-hero--tabs .bgp-challenge-icon img{width:18px;height:18px}
+.lim-store .bgp-hero--tabs .bgp-challenge::after{height:3px;border-radius:3px 3px 0 0;bottom:0}
+.lim-store .bgp-hero--tabs .bgp-dot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--primary)}
+.lim-store .bgp-hero--tabs .bgp-hero-tools{display:flex;align-items:center;gap:8px;flex:none;align-self:center;padding-bottom:0}
+@media (max-width:767px){
+  .lim-store .bgp-hero.bgp-hero--tabs{flex-direction:column-reverse;align-items:stretch;gap:12px;padding:12px 16px 0;margin-inline:0}
+  .lim-store .bgp-hero--tabs .bgp-hero-tools{justify-content:space-between;align-self:stretch}
+  .lim-store .bgp-hero--tabs .bgp-challenges{margin:0 -16px;padding:0 16px;gap:22px}
+  .lim-store .bgp-hero--tabs .bgp-challenge{min-height:52px}
+  .lim-store .bgp-hero--tabs .bgp-challenge-label{font-size:15px}
+  .lim-store .bgp-hero--tabs .bgp-challenge-icon{width:28px;height:28px}
+}
+/* Dec 21: phones: compact sticky product row, row label shown once across both columns */
+@media (max-width:767px){
+  .lim-store .bgp-cmpp-intro{padding:4px 0 16px}
+  .lim-store .bgp-cmpp-heads{padding:10px 0 12px}
+  .lim-store .bgp-cmpp-head{grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:center}
+  .lim-store .bgp-cmpp-art{width:32px;height:32px;border-radius:var(--radius-md)}
+  .lim-store .bgp-cmpp-art .bgp-product-logo,.lim-store .bgp-cmpp-art .bgp-product-logo img{width:22px;height:22px}
+  .lim-store .bgp-cmpp-switch select{height:36px;font-size:13px;padding:0 26px 0 8px}
+  .lim-store .bgp-cmpp-switch svg{top:10px;right:6px}
+  .lim-store .bgp-cmpp-head .lim-primary{grid-column:1/-1;height:32px;min-height:32px;font-size:13px}
+  .lim-store .bgp-cmpp-label{display:block;grid-column:1/-1;margin-bottom:4px;font-size:12px;line-height:16px}
+  .lim-store .bgp-cmpp-cell::before{display:none}
+  .lim-store .bgp-cmpp-group{padding-top:20px}
+  .lim-store .bgp-cmpp-group h3{font-size:16px;line-height:24px}
+}
+
+/* Dec 21: plan page = one card per challenge (Home overview card pattern): top 3 solutions, the rest open in place */
+.lim-store .bgp-results--cards{display:grid;gap:16px}
+.lim-store .bgp-plan-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lim-store .bgp-plan-bar .bgp-edit{background:var(--card)}
+.lim-store .bgp-ccard{display:grid;gap:16px;padding:20px 24px 12px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--card);animation:none}
+.lim-store .bgp-ccard-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.lim-store .bgp-ccard-title{display:grid;gap:6px;min-width:0}
+.lim-store .bgp-ccard-eyebrow{display:flex;align-items:center;gap:8px;margin:0;color:var(--muted-foreground);font-size:14px;line-height:20px;font-weight:500}
+.lim-store .bgp-ccard-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:var(--radius-md);background:var(--secondary)}
+.lim-store .bgp-ccard-icon img{width:16px;height:16px}
+.lim-store .bgp-ccard-started{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:var(--secondary);color:var(--primary);font-size:12px;font-weight:500}
+.lim-store .bgp-ccard h2{margin:0;color:var(--foreground);font-size:clamp(20px,1.6vw,24px);line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.lim-store .bgp-ccard h2 span{color:var(--primary)}
+.lim-store .bgp-ccard .bgp-group-actions{flex:none;display:flex;align-items:center;gap:12px}
+.lim-store .bgp-ccard-products{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:4px 24px;margin:0 -12px}
+.lim-store .bgp-content--split .bgp-ccard-products{grid-template-columns:minmax(0,1fr)}
+.lim-store .bgp-ccard-more{justify-self:start;display:inline-flex;align-items:center;gap:6px;height:36px;margin:-4px 0 4px;padding:0;border:0;background:none;color:var(--primary);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.lim-store .bgp-ccard-more[aria-expanded=true] svg{transform:rotate(180deg)}
+.lim-store .bgp-ccard-more:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:6px}
+@media (max-width:1023px){
+  .lim-store .bgp-ccard-head{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:767px){
+  .lim-store .bgp-results--cards{gap:12px}
+  .lim-store .bgp-ccard{gap:12px;padding:16px 16px 8px}
+  .lim-store .bgp-ccard h2{font-size:18px}
+  .lim-store .bgp-ccard-products{margin:0}
+}
+.lim-store .ps-actions{flex:none;display:flex;align-items:center;gap:8px}

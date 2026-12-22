@@ -1,0 +1,34 @@
+/* Osmosis design tokens (from the PineOne Osmosis repo, app/globals.css),
+   scoped to the Pine Store screens. Use these instead of hard-coded values. */
+@import '@fontsource/geist/500.css';
+@import '@fontsource/geist/600.css';
+
+.lim-store,.device-detail{
+  --primary:#005a59;            /* Pine Labs teal */
+  --primary-hover:#004847;
+  --primary-foreground:#fcfcfa;
+  --secondary:#eefcbf;          /* lime tint, selected and positive states */
+  --secondary-foreground:#272a21;
+  --lime:#bbf500;
+  --background:#f8f8f6;
+  --foreground:#0c0c09;
+  --card:#fff;
+  --muted:#f4f4f0;
+  --muted-foreground:#7c7c67;
+  --border:#e8e8e3;
+  --ring:#abab9c;
+  --ring-card:0 0 0 1px rgb(12 12 9 / .1);   /* card outline: ring-1 ring-foreground/10 */
+  --radius-md:8px;
+  --radius-lg:10px;             /* buttons */
+  --radius-xl:12px;             /* cards and panels */
+  --radius-2xl:18px;
+  --radius-pill:999px;
+  --shadow-xs:0 1px 2px 0 rgb(29 29 22 / .05);
+  --shadow-sm:0 1px 3px 0 rgb(29 29 22 / .1),0 1px 2px -1px rgb(29 29 22 / .1);
+  --shadow-md:0 4px 6px -1px rgb(29 29 22 / .1),0 2px 4px -2px rgb(29 29 22 / .1);
+  --shadow-lg:0 10px 15px -3px rgb(29 29 22 / .1),0 4px 6px -4px rgb(29 29 22 / .1);
+  --shadow-xl:0 20px 25px -5px rgb(29 29 22 / .1),0 8px 10px -6px rgb(29 29 22 / .1);
+  --font-heading:'Geist',Inter,sans-serif;
+  color:var(--foreground);
+}
+.lim-store :is(h1,h2,h3){font-family:var(--font-heading)}

@@ -1,11 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
+import GrowthLanding from './GrowthLanding'
+import StoreHeader from './StoreHeader'
 import background from '../../assets/figma/store-intro/6d7ac.png'
 import merchant from '../../assets/figma/store-intro/7266a.png'
 import play from '../../assets/figma/growth-plan/4da34.svg'
 import campaign from '../../assets/figma/growth-plan/0243f.svg'
 import meta from '../../assets/figma/visual-store/096de.png'
 import BusinessGrowthPlan from './BusinessGrowthPlan'
+import FocusCardsStore from '../pine-store/FocusCardsStore'
+import './osmosis-tokens.css'
 import './less-is-more.css'
+import './osmosis-overrides.css'
 
 function StoreHero({ onExplore, onOpenProduct }) {
   const walkthrough = useRef(null)
@@ -43,19 +48,23 @@ function StoreHero({ onExplore, onOpenProduct }) {
   </section>
 }
 
-export default function LessIsMoreStore({ onOpenProduct, onGuide }) {
+export default function LessIsMoreStore({ onOpenProduct, onGuide, lookupProduct, startedIds = [], landing = 'banner' }) {
   const [planning, setPlanning] = useState(false)
 
   useEffect(() => {
     if (planning) document.getElementById('lim-page-title')?.focus()
   }, [planning])
 
+  if (landing === 'focus') return <div className="lim-store"><FocusCardsStore onOpenProduct={onOpenProduct} onGuide={onGuide} startedIds={startedIds} /></div>
+
   return <div className="lim-store">
     {planning
-      ? <BusinessGrowthPlan onExit={() => setPlanning(false)} onOpenProduct={onOpenProduct} onGuide={onGuide} />
+      ? <BusinessGrowthPlan onExit={() => setPlanning(false)} onOpenProduct={onOpenProduct} onGuide={onGuide} lookupProduct={lookupProduct} startedIds={startedIds} />
       : <>
-        <header className="lim-header"><h1>Pine Store</h1></header>
-        <div className="lim-entry"><StoreHero onExplore={() => setPlanning(true)} onOpenProduct={onOpenProduct} /></div>
+        {landing === 'growth' ? <StoreHeader title="Pine Store" onGuide={onGuide} /> : <header className="lim-header"><h1>Pine Store</h1></header>}
+        <div className="lim-entry">{landing === 'growth'
+          ? <GrowthLanding onStart={() => setPlanning(true)} />
+          : <StoreHero onExplore={() => setPlanning(true)} onOpenProduct={onOpenProduct} />}</div>
       </>}
   </div>
 }
