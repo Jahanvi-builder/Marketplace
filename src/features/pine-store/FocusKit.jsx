@@ -57,7 +57,7 @@ export function FocusCard({ id, eyebrow, outcome, logos = [], more = 0, lead = f
   const [plain, highlight] = outcome
   return <li className={cx('psk-fcard-cell', lead && 'is-lead')}>
     <button type="button" className={cx('psk-fcard', lead && 'is-lead', lightImages.has(id) && 'is-light')} onClick={() => onOpen?.(id)}
-      aria-label={`${lead ? 'Start here. ' : ''}${eyebrow}. ${plain} ${highlight}. ${logos.length + more} solutions`}>
+      aria-label={`${lead ? 'Start here. ' : ''}${eyebrow}. ${plain} ${highlight}. ${logos.length + more} tools`}>
       <span className="psk-fcard-img" style={{ backgroundImage: `url(${focusWide(id)})` }} aria-hidden="true" />
       <span className="psk-fcard-scrim" aria-hidden="true" />
       {lead && <GlassTag className="psk-fcard-tag">Start here</GlassTag>}
@@ -136,7 +136,7 @@ export function FocusBuilder({ items, stage }) {
       <img src={pineLogo} alt="" />
     </span>
     <h2 id="psk-fbuild-title" className="psk-h2 psk-fbuild-title" aria-live="polite">
-      <span className={cx(!done && 'is-on')}>Building your growth plan</span>
+      <span className={cx(!done && 'is-on')}>Matching tools to your challenges</span>
       <span className={cx(done && 'is-on')}>Your growth plan is ready</span>
     </h2>
     <ul className="psk-fbuild-list">
