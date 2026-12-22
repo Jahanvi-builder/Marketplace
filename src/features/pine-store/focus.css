@@ -205,3 +205,4 @@
   .lim-store .psk-band-logo{width:36px;height:36px}
   .lim-store .psk-band-logo .bgp-product-logo,.lim-store .psk-band-logo img{width:24px;height:24px}
 }
+.lim-store .psk-fcard-tags{display:flex;gap:8px}

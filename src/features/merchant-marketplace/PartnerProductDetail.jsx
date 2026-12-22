@@ -9,9 +9,9 @@ import './payment-device-detail.css'
 import './partner-offering-detail.css'
 
 // Pine Store detail page for partner products, following the Google Ads page layout.
-export default function PartnerProductDetail({ product, onBack, backLabel, onGuide, onCallback, onViewRequests }) {
+export default function PartnerProductDetail({ product, onBack, backLabel, onGuide, onCallback, onViewRequests, openCallback = false }) {
   const [openFaq, setOpenFaq] = useState(0)
-  const [callbackOpen, setCallbackOpen] = useState(false)
+  const [callbackOpen, setCallbackOpen] = useState(openCallback)
   const back = backLabel === 'Store' ? 'Discover' : backLabel
   // Sample facts shared with the quick look and compare, so every screen tells the same story.
   const f = compareFacts[product.id] || {}

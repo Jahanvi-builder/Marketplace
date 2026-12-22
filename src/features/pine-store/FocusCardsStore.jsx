@@ -78,31 +78,41 @@ function Building({ picked, onDone }) {
   return <div className="psk-fscreen psk-fscreen--build"><FocusBuilder items={items} stage={stage} /></div>
 }
 
-function PlanHome({ picked, onOpen, onView }) {
+// One example of each kind of start has its full flow in the demo; the rest are shortened.
+const fullDemo = { urbanpiper: 1, 'google-ads': 1, 'campaign-agent': 1 }
+const demoNote = key => fullDemo[key] ? { full: true } : { text: 'This flow is shortened in the demo. For every step, try UrbanPiper, Google Ads or Campaign Analyser.' }
+
+// What the merchant has started for a challenge, read from My products: "1 live" wins over "2 requested".
+const progressFor = (id, statuses) => {
+  const s = productsFor(id).map(([k]) => statuses[k]).filter(Boolean)
+  const live = s.filter(x => x === 'Live').length
+  return live ? `${live} live` : s.length ? `${s.length} requested` : undefined
+}
+
+function PlanHome({ picked, statuses, onOpen, onView }) {
   return <div className="psk-fscreen">
-    <FocusGrid>{picked.map((id, i) => <FocusCard key={id} id={id} lead={i === 0} eyebrow={focusEyebrow[id]} outcome={outcomes[id]} {...logosFor(id)} onOpen={onOpen} />)}</FocusGrid>
+    <FocusGrid>{picked.map((id, i) => <FocusCard key={id} id={id} lead={i === 0} status={progressFor(id, statuses)} eyebrow={focusEyebrow[id]} outcome={outcomes[id]} {...logosFor(id)} onOpen={onOpen} />)}</FocusGrid>
     <PopularShelf items={popularFor(picked)} onView={onView} />
   </div>
 }
 
-function Challenge({ id, onView, onCompare }) {
+function Challenge({ id, statuses, onView, onCompare }) {
   const rows = productsFor(id)
   return <div className="psk-fscreen psk-fscreen--challenge">
     <ChallengeBanner id={id} eyebrow={focusEyebrow[id]} outcome={outcomes[id]} />
     <SolutionList title="Tools that help" onCompare={rows.length > 1 ? onCompare : undefined}>
-      {rows.map((p, i) => <SolutionRow key={p[0]} product={p} index={i} onSelect={() => onView(p[0])} />)}
+      {rows.map((p, i) => <SolutionRow key={p[0]} product={p} index={i} started={statuses[p[0]]} onSelect={() => onView(p[0])} />)}
     </SolutionList>
   </div>
 }
 
-export default function FocusCardsStore({ onOpenProduct, onGuide, startedIds = [] }) {
+export default function FocusCardsStore({ onOpenProduct, onStartProduct, onGuide, statuses = {} }) {
   const [step, setStep] = useState('landing')
   const [selected, setSelected] = useState([])
   const [picked, setPicked] = useState([])
   const [active, setActive] = useState(null)
   const [panel, setPanel] = useState(null)
   const [closing, setClosing] = useState(false)
-  const [requested, setRequested] = useState([])
   const title = useRef(null)
 
   useEffect(() => {
@@ -144,12 +154,12 @@ export default function FocusCardsStore({ onOpenProduct, onGuide, startedIds = [
     <StoreHeader sub={header.sub} title={header.title} crumbs={header.crumbs} onBack={header.back} action={header.action} titleRef={title} onGuide={onGuide} />
     {step === 'landing' && <Landing selected={selected} setSelected={setSelected} onBuild={build} editing={!!picked.length} />}
     {step === 'building' && <Building picked={picked} onDone={() => setStep(picked.length === 1 ? 'challenge' : 'plan')} />}
-    {step === 'plan' && <PlanHome picked={picked} onOpen={open} onView={view} />}
-    {step === 'challenge' && <Challenge id={active} onView={view} onCompare={() => { setPanel(null); setStep('compare') }} />}
+    {step === 'plan' && <PlanHome picked={picked} statuses={statuses} onOpen={open} onView={view} />}
+    {step === 'challenge' && <Challenge id={active} statuses={statuses} onView={view} onCompare={() => { setPanel(null); setStep('compare') }} />}
     {step === 'compare' && <div className="psk-fscreen"><CompareGrid image={focusImage(active)} challenge={[active, nameOf(active)]} chosen={picked.map(id => [id, focusEyebrow[id]])} onOpenProduct={onOpenProduct} /></div>}
     {panel && <SidePanel product={panel} facts={facts(panel[0], panel[1])} action={action(panel[0])} closing={closing}
-      requested={requested.includes(panel[0]) || startedIds.includes(panel[0])}
-      onRequest={key => setRequested(list => [...list, key])}
+      requested={!!statuses[panel[0]]} status={statuses[panel[0]]} demo={demoNote(panel[0])}
+      onRequest={key => { setPanel(null); onStartProduct?.(key) }}
       onFullPage={key => { setPanel(null); onOpenProduct(key, 'plan') }} onClose={close} />}
   </div>
 }

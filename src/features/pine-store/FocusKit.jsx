@@ -53,14 +53,14 @@ export const FocusPickBar = ({ className, children }) => <div className={cx("psk
 
 // F3. Focus card on plan home. The whole card opens the challenge. Logos only signal that
 // there are several solutions inside; they are not buttons.
-export function FocusCard({ id, eyebrow, outcome, logos = [], more = 0, lead = false, onOpen }) {
+export function FocusCard({ id, eyebrow, outcome, logos = [], more = 0, lead = false, status, onOpen }) {
   const [plain, highlight] = outcome
   return <li className={cx('psk-fcard-cell', lead && 'is-lead')}>
     <button type="button" className={cx('psk-fcard', lead && 'is-lead', lightImages.has(id) && 'is-light')} onClick={() => onOpen?.(id)}
-      aria-label={`${lead ? 'Start here. ' : ''}${eyebrow}. ${plain} ${highlight}. ${logos.length + more} tools`}>
+      aria-label={`${lead ? 'Start here. ' : ''}${status ? status + '. ' : ''}${eyebrow}. ${plain} ${highlight}. ${logos.length + more} tools`}>
       <span className="psk-fcard-img" style={{ backgroundImage: `url(${focusWide(id)})` }} aria-hidden="true" />
       <span className="psk-fcard-scrim" aria-hidden="true" />
-      {lead && <GlassTag className="psk-fcard-tag">Start here</GlassTag>}
+      {(lead || status) && <span className="psk-fcard-tag psk-fcard-tags">{lead && <GlassTag>Start here</GlassTag>}{status && <GlassTag>{status}</GlassTag>}</span>}
       <span className="psk-fcard-copy">
         <span className="psk-fcard-eyebrow">{eyebrow}</span>
         <span className={cx('psk-fcard-title', lead ? 'psk-display' : 'psk-title')}>{plain} <em>{highlight}</em></span>
