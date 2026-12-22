@@ -67,3 +67,11 @@
 .lim-store .psk-fbuild-list li{min-height:64px;padding:12px 16px 12px 12px;gap:16px}
 .lim-store .psk-fbuild-img{width:40px;height:40px}
 @media (max-width:1023px){.lim-store .psk-fbuild{padding:48px var(--psk-page) 160px}}
+/* Build button placement (her call, Dec 22): web = beside the heading; phones = pinned at the bottom */
+.lim-store .psk-fscreen-introrow{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.lim-store .psk-fscreen--landing .psk-focus-pick--top{position:static;flex:none;margin:0}
+.lim-store .psk-fscreen--landing .psk-focus-pick--top .psk-pickbar{position:static;flex-direction:column-reverse;align-items:flex-end;gap:6px;padding:0;background:none;box-shadow:none}
+.lim-store .psk-focus-pick--top .psk-pickbar .psk-btn{min-width:240px}
+.lim-store .psk-focus-pick--top .psk-pickbar-note{margin:0;text-align:right}
+@media (max-width:1023px){.lim-store .psk-focus-pick--top{display:none}}
+@media (min-width:1024px){.lim-store .psk-focus-pick--bottom{display:none}}

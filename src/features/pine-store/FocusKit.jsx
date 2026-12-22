@@ -46,7 +46,7 @@ export const ImageCardGrid = ({ children, collapsed, viewAll }) =>
   </div>
 
 // Focus landing action: centred at the bottom (Bloom), not stretched across the page.
-export const FocusPickBar = ({ children }) => <div className="psk-focus-pick">{children}</div>
+export const FocusPickBar = ({ className, children }) => <div className={cx("psk-focus-pick", className)}>{children}</div>
 
 // F3. Focus card on plan home. The whole card opens the challenge. Logos only signal that
 // there are several solutions inside; they are not buttons.

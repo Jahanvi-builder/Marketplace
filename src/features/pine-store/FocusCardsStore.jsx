@@ -44,15 +44,19 @@ function Landing({ selected, setSelected, onBuild }) {
     setSelected(list => [...list, id])
   }
   return <div className="psk-fscreen psk-fscreen--landing">
-    <div className="psk-fscreen-intro">
-      <h2 className="psk-display">What’s slowing your restaurant down?</h2>
-      <p className="psk-body psk-muted">Pick up to 3 and we’ll build a plan around them.</p>
+    <div className="psk-fscreen-introrow">
+      <div className="psk-fscreen-intro">
+        <h2 className="psk-display">What’s slowing your restaurant down?</h2>
+        <p className="psk-body psk-muted">Pick up to 3 and we’ll build a plan around them.</p>
+      </div>
+      {/* Web: the button sits beside the heading, where the eye already is */}
+      <div className="psk-focus-pick psk-focus-pick--top"><PickButton count={selected.length} note={note} onClick={onBuild} /></div>
     </div>
     <ImageCardGrid>
       {focusOrder.map(id => <ImageChallengeCard key={id} id={id} title={focusTitles[id][0]} line={focusTitles[id][1]}
         selected={selected.includes(id)} disabled={full && !selected.includes(id)} onToggle={toggle} />)}
     </ImageCardGrid>
-    <FocusPickBar><PickButton count={selected.length} note={note} onClick={onBuild} /></FocusPickBar>
+    <FocusPickBar className="psk-focus-pick--bottom"><PickButton count={selected.length} note={note} onClick={onBuild} /></FocusPickBar>
   </div>
 }
 
