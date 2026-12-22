@@ -12,7 +12,8 @@ const images = import.meta.glob('../../assets/focus/*.jpg', { eager: true, impor
 export const focusImage = id => images[`../../assets/focus/${id}.jpg`]
 // Wide cards (Start here, challenge banner) use a large, smooth image when one exists, so it stays sharp
 // Light images need a deeper scrim so white text stays readable
-const lightImages = new Set(['customers'])
+// Images whose lower half is pale (mean luminance over 140 of 255): they get a stronger text fade
+const lightImages = new Set(['customers', 'posters', 'bookings', 'stock', 'staff'])
 export const focusWide = id => images[`../../assets/focus/${id}-wide.jpg`] || focusImage(id)
 // Picker and builder: the smooth, grain-free versions, except the lilies, which stay as they are (her call)
 export const focusCardImage = id => ['orders', 'customers'].includes(id) ? focusImage(id) : focusWide(id)

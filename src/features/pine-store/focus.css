@@ -188,3 +188,10 @@
   .lim-store .psk-icard-copy{padding:12px 12px 14px}
   .lim-store .psk-icard .psk-card-title{font-size:16px;line-height:22px}
 }
+/* Plan cards and challenge banners (her call, Dec 22): no tint, images in their real colour.
+   A dark fade sits only behind the text; pale images (measured, see lightImages) get a stronger one
+   so white text stays readable. */
+.lim-store .psk-fcard-img,.lim-store .psk-cbanner{background-color:var(--muted);background-blend-mode:normal}
+.lim-store .psk-fcard-img{filter:none}
+.lim-store .psk-fcard-scrim{background:linear-gradient(180deg,rgb(12 12 9 / 0) 0%,rgb(12 12 9 / 0) 35%,rgb(12 12 9 / .45) 70%,rgb(12 12 9 / .7) 100%)}
+.lim-store .is-light .psk-fcard-scrim{background:linear-gradient(180deg,rgb(12 12 9 / .12) 0%,rgb(12 12 9 / .32) 35%,rgb(12 12 9 / .62) 65%,rgb(12 12 9 / .8) 100%)}
