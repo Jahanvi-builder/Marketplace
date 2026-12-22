@@ -1,5 +1,5 @@
 /* Focus cards screens inside the PineOne shell */
-.lim-store .psk-fscreen{display:flex;flex-direction:column;gap:var(--psk-section);padding:var(--psk-page);padding-top:8px}
+.lim-store .psk-fscreen{display:flex;flex-direction:column;gap:var(--psk-section);padding:var(--psk-page);padding-top:24px}
 .lim-store .psk-fscreen-intro{display:flex;flex-direction:column;gap:8px}
 .lim-store .psk-fscreen-intro h2{margin:0}
 .lim-store .psk-fscreen-intro p{margin:0}
@@ -17,7 +17,9 @@
 /* Desktop: the pick bar stays in view at the bottom of the page while the cards scroll */
 @media (min-width:1024px){
   .lim-store .psk-fscreen--landing .psk-focus-pick{position:sticky;bottom:0;z-index:3;margin-top:-24px}
-  .lim-store .psk-fscreen--landing .psk-focus-pick .psk-pickbar{position:static;padding:24px 0 20px;background:linear-gradient(180deg,rgb(248 248 246 / 0),var(--background) 45%)}
+  .lim-store .psk-fscreen--landing .psk-focus-pick .psk-pickbar{position:static;padding:24px 0 20px;background:linear-gradient(180deg,rgb(255 255 255 / 0),#fff 45%)}
   .lim-store .psk-fscreen--landing{padding-bottom:0}
 }
 @media (max-width:1023px){.lim-store .psk-fscreen .bgp-cmpp-head .lim-primary{min-height:44px;height:44px}}
+/* The store page is white in the app, so the pick bar fades to white, not to the grey token */
+@media (max-width:1023px){.lim-store .psk-fscreen--landing .psk-focus-pick .psk-pickbar{background:linear-gradient(180deg,rgb(255 255 255 / 0),#fff 40%)}}

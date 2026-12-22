@@ -81,7 +81,7 @@
 /* F7 experimental shelf */
 .lim-store .psk-pshelf{display:flex;flex-direction:column;gap:12px}
 .lim-store .psk-pshelf-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin:0;padding:0;list-style:none}
-.lim-store .psk-arow{display:flex;align-items:center;gap:12px;width:100%;min-height:80px;padding:12px 0;border:0;border-bottom:1px solid var(--border);background:none;color:var(--foreground);font:inherit;text-align:left;cursor:pointer}
+.lim-store .psk-arow{display:flex;align-items:center;gap:12px;width:100%;min-height:80px;padding:12px 0;border:0;background:none;color:var(--foreground);font:inherit;text-align:left;cursor:pointer}
 .lim-store .psk-arow-icon{display:grid;place-items:center;flex:none;width:56px;height:56px;overflow:hidden;border-radius:var(--radius-xl);background:var(--card);box-shadow:var(--ring-card)}
 .lim-store .psk-arow-icon .bgp-product-logo,.lim-store .psk-arow-icon img{width:40px;height:40px;background:none;object-fit:contain}
 .lim-store .psk-arow-copy{display:flex;flex:1;flex-direction:column;min-width:0}
@@ -162,3 +162,8 @@
 @keyframes psk-fbuild-tick{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.lim-store .psk-fbuild-ring circle+circle,.lim-store .psk-fbuild-title span{transition:none}.lim-store .psk-fbuild-list li.is-done .psk-builder-mark{animation:none}}
 @media (min-width:1024px){.lim-store .psk-icard-img{aspect-ratio:2/1}}
+
+/* Card corners stay round while the image zooms (Safari drops overflow radius on transformed children) */
+.lim-store .psk-fcard,.lim-store .psk-cbanner{clip-path:inset(0 round var(--radius-feature));-webkit-mask-image:-webkit-radial-gradient(white,black)}
+/* Solution list: section heading clearly above the product names */
+.lim-store .psk-slist{gap:16px}

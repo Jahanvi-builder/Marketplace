@@ -93,7 +93,7 @@ export function ChallengeBanner({ id, eyebrow, outcome }) {
 export function SolutionList({ title, onCompare, children }) {
   return <section className="psk-slist" aria-labelledby="psk-slist-title">
     <header className="psk-slist-head">
-      <h2 id="psk-slist-title" className="psk-h2">{title}</h2>
+      <h2 id="psk-slist-title" className="psk-title">{title}</h2>
       {onCompare && <button type="button" className="psk-link" onClick={onCompare}>Compare</button>}
     </header>
     <ul className="psk-slist-rows bgp-products">{children}</ul>

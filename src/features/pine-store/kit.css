@@ -204,8 +204,8 @@
 .lim-store .psk-panel-head h2{flex:1;min-width:0}
 .lim-store .psk-panel-body{display:flex;flex:1;flex-direction:column;gap:12px;overflow:auto;padding:var(--psk-card)}
 .lim-store .psk-panel-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px;color:var(--muted-foreground);font-size:14px;line-height:20px}
-.lim-store .psk-panel-foot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px var(--psk-card) calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--border)}
-.lim-store .psk-panel-foot .psk-btn{width:100%}
+.lim-store .psk-panel-foot{display:flex;align-items:center;gap:8px;padding:16px var(--psk-card) calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--border)}
+.lim-store .psk-panel-foot .psk-btn{flex:1;min-width:0}
 .lim-store .psk-panel-foot .psk-link{min-height:24px;font-size:14px}
 @media (max-width:1023px){
   .lim-store .psk-overlay--side{width:100%}

@@ -206,8 +206,8 @@ export function SidePanel({ product, facts = [], requested = false, closing = fa
         <div className="psk-facts">{facts.map(([label, value]) => <FactRow key={label} label={label}>{value}</FactRow>)}</div>
       </div>
       <footer className="psk-panel-foot">
+        <Button variant="secondary" onClick={() => onFullPage(key)}>More details</Button>
         <Button disabled={requested} onClick={() => onRequest(key)}>{requested ? 'Requested' : 'Request a callback'}</Button>
-        <button type="button" className="psk-link" onClick={() => onFullPage(key)}>Full page</button>
       </footer>
     </aside>
   </div>

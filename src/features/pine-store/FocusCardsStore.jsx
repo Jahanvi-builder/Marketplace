@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { challenges, outcomes, productsFor, compareFacts } from '../merchant-marketplace/BusinessGrowthPlan'
 import StoreHeader from '../merchant-marketplace/StoreHeader'
-import { ContextLine, ViewAll, PickButton, SolutionRow, SidePanel, CompareGrid } from './PineStoreKit'
+import { PickButton, SolutionRow, SidePanel, CompareGrid } from './PineStoreKit'
 import { ImageChallengeCard, ImageCardGrid, FocusPickBar, FocusCard, FocusGrid, ChallengeBanner, SolutionList, PopularShelf, FocusBuilder } from './FocusKit'
 import { focusOrder, focusTitles, focusEyebrow, shelfLines } from './focusData'
 import './focus-screens.css'
@@ -26,7 +26,6 @@ function popularFor(picked) {
 }
 
 function Landing({ selected, setSelected, onBuild }) {
-  const [expanded, setExpanded] = useState(false)
   const [note, setNote] = useState('')
   const full = selected.length >= 3
   const toggle = id => {
@@ -39,7 +38,7 @@ function Landing({ selected, setSelected, onBuild }) {
       <h2 className="psk-display">What’s slowing your restaurant down?</h2>
       <p className="psk-body psk-muted">Pick up to 3 and we’ll build a plan around them.</p>
     </div>
-    <ImageCardGrid collapsed={!expanded} viewAll={<ViewAll expanded={expanded} controls="psk-focus-cards" onToggle={() => setExpanded(v => !v)} />}>
+    <ImageCardGrid>
       {focusOrder.map(id => <ImageChallengeCard key={id} id={id} title={focusTitles[id][0]} line={focusTitles[id][1]}
         selected={selected.includes(id)} disabled={full && !selected.includes(id)} onToggle={toggle} />)}
     </ImageCardGrid>
@@ -57,9 +56,8 @@ function Building({ picked, onDone }) {
   return <div className="psk-fscreen psk-fscreen--build"><FocusBuilder items={items} stage={stage} /></div>
 }
 
-function PlanHome({ picked, onOpen, onEdit, onView }) {
+function PlanHome({ picked, onOpen, onView }) {
   return <div className="psk-fscreen">
-    <ContextLine items={picked.map(id => focusEyebrow[id])} onEdit={onEdit} />
     <FocusGrid>{picked.map((id, i) => <FocusCard key={id} id={id} lead={i === 0} eyebrow={focusEyebrow[id]} outcome={outcomes[id]} {...logosFor(id)} onOpen={onOpen} />)}</FocusGrid>
     <PopularShelf items={popularFor(picked)} onView={onView} />
   </div>
@@ -69,7 +67,7 @@ function Challenge({ id, onView, onCompare }) {
   const rows = productsFor(id)
   return <div className="psk-fscreen">
     <ChallengeBanner id={id} eyebrow={focusEyebrow[id]} outcome={outcomes[id]} />
-    <SolutionList title={`${rows.length} ${rows.length === 1 ? 'solution' : 'solutions'} for ${focusEyebrow[id].toLowerCase()}`} onCompare={rows.length > 1 ? onCompare : undefined}>
+    <SolutionList title={`Tools that help with ${focusEyebrow[id].toLowerCase()}`} onCompare={rows.length > 1 ? onCompare : undefined}>
       {rows.map((p, i) => <SolutionRow key={p[0]} product={p} index={i} onSelect={() => onView(p[0])} />)}
     </SolutionList>
   </div>
@@ -105,18 +103,18 @@ export default function FocusCardsStore({ onOpenProduct, onGuide, startedIds = [
 
   const label = active && byId(active)[1]
   const header = {
-    landing: picked.length ? { sub: true, title: 'Edit challenges', crumbs: [['Pine Store', () => setStep('landing')], ['Growth plan', toPlan], ['Edit challenges']], back: toPlan } : { title: 'Pine Store' },
-    building: { sub: true, title: 'Growth plan', crumbs: [['Pine Store', edit], ['Growth plan']], back: edit },
-    plan: { sub: true, title: 'Growth plan', crumbs: [['Pine Store', edit], ['Growth plan']], back: edit },
-    challenge: { sub: true, title: label, crumbs: home === 'plan' ? [['Pine Store', edit], ['Growth plan', toPlan], [label]] : [['Pine Store', edit], [label]], back: home === 'plan' ? toPlan : edit },
-    compare: { sub: true, title: 'Compare', crumbs: [['Pine Store', edit], ...(home === 'plan' ? [['Growth plan', toPlan]] : []), [label, () => setStep('challenge')], ['Compare']], back: () => setStep('challenge') },
+    landing: picked.length ? { sub: true, title: 'Challenges', crumbs: [['Growth plan', toPlan], ['Challenges']], back: toPlan } : { title: 'Pine Store' },
+    building: { sub: true, title: 'Growth plan', crumbs: [['Challenges', edit], ['Growth plan']], back: edit },
+    plan: { sub: true, title: 'Growth plan', crumbs: [['Challenges', edit], ['Growth plan']], back: edit },
+    challenge: { sub: true, title: label, crumbs: home === 'plan' ? [['Challenges', edit], ['Growth plan', toPlan], [label]] : [['Challenges', edit], [label]], back: home === 'plan' ? toPlan : edit },
+    compare: { sub: true, title: 'Compare', crumbs: [['Challenges', edit], ...(home === 'plan' ? [['Growth plan', toPlan]] : []), [label, () => setStep('challenge')], ['Compare']], back: () => setStep('challenge') },
   }[step]
 
   return <div className={`psk-focus-store${header.sub ? '' : ' is-top'}`}>
     <StoreHeader sub={header.sub} title={header.title} crumbs={header.crumbs} onBack={header.back} titleRef={title} onGuide={onGuide} />
     {step === 'landing' && <Landing selected={selected} setSelected={setSelected} onBuild={build} />}
     {step === 'building' && <Building picked={picked} onDone={() => setStep(picked.length === 1 ? 'challenge' : 'plan')} />}
-    {step === 'plan' && <PlanHome picked={picked} onOpen={open} onEdit={edit} onView={view} />}
+    {step === 'plan' && <PlanHome picked={picked} onOpen={open} onView={view} />}
     {step === 'challenge' && <Challenge id={active} onView={view} onCompare={() => { setPanel(null); setStep('compare') }} />}
     {step === 'compare' && <div className="psk-fscreen"><CompareGrid challenge={byId(active)} chosen={picked.map(byId)} onOpenProduct={onOpenProduct} /></div>}
     {panel && <SidePanel product={panel} facts={facts(panel[0])} closing={closing}
