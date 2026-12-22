@@ -48,3 +48,5 @@
 @media (max-width:1023px){.psk-sheet-pickerframe{padding-right:120px}}
 @media (max-width:1023px){.psk-sheet-nav a{height:44px;padding:0 14px}}
 .psk-sheet-glass::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(rgb(12 12 9 / .14),rgb(12 12 9 / .14))}
+
+@media (min-width:768px){.psk-sheet-row--builder.psk-sheet-row--two{grid-template-columns:repeat(2,minmax(0,1fr))}}
