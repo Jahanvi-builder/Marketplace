@@ -266,6 +266,9 @@
 .lim-store .bgp-cmpp-group+.bgp-cmpp-group{margin-top:8px;border-top:1px solid var(--border)}
 /* Quick look: what happens after the merchant asks for a callback */
 .lim-store .psk-panel-done{margin:0 0 16px;padding:12px 14px;border-radius:10px;background:var(--secondary);color:var(--secondary-foreground);font-size:14px;line-height:20px}
+.lim-store .psk-panel-demo{margin:0 0 16px;font-size:13px;line-height:18px;color:var(--muted-foreground)}
+.lim-store .psk-panel-demo.is-full{color:var(--foreground)}
+.lim-store .psk-panel-demo strong{font-weight:600}
 /* Compare: challenge image as an icon beside the title; plain tool name when there is nothing to swap */
 .lim-store .bgp-cmpp-intro:has(.bgp-cmpp-icon){display:flex;align-items:center;gap:16px}
 .lim-store .bgp-cmpp-introtext{display:grid;gap:4px;min-width:0}
