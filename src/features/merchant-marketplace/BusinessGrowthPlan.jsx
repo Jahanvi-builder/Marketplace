@@ -154,13 +154,11 @@ function PlanBuilder({ chosen, onDone }) {
   </section>
 }
 
-export function ProductCard({ product, index, started, active, onSelect, topPick }) {
+export function ProductCard({ product, index, started, active, onSelect }) {
   const [key, name, summary, logo, offer] = product
   return <li style={{ '--i': index }}>
-    <button className={`bgp-product bgp-listing${active ? ' is-active' : ''}`} onClick={() => onSelect(key)} aria-label={`${name}.${topPick ? ' Top pick.' : ''} ${offer}. Open details`}>
-      {topPick
-        ? <span className="bgp-listing-art psk-toppick-art" style={{ backgroundImage: `url(${topPick})` }}><span className="psk-toppick-logo"><Logo logo={logo} /></span><span className="psk-glass psk-glass--sm">Top pick</span></span>
-        : <span className="bgp-listing-art"><Logo logo={logo} /></span>}
+    <button className={`bgp-product bgp-listing${active ? ' is-active' : ''}`} onClick={() => onSelect(key)} aria-label={`${name}. ${offer}. Open details`}>
+      <span className="bgp-listing-art"><Logo logo={logo} /></span>
       <span className="bgp-product-copy">
         <strong>{name}</strong>
         <span>{summary}</span>

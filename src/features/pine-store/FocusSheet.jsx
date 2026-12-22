@@ -79,7 +79,7 @@ function ChallengeDemo({ onOpen }) {
   return <div className="psk-frame-page psk-sheet-stack">
     <ChallengeBanner id="orders" eyebrow="Online orders" outcome={outcomes.orders} />
     <SolutionList title={`${rows.length} solutions for online orders`} onCompare={() => {}}>
-      {rows.map((p, i) => <SolutionRow key={p[0] + i} product={p} index={i} topPick={i === 0 ? focusImage('orders') : undefined} onSelect={() => onOpen(p)} />)}
+      {rows.map((p, i) => <SolutionRow key={p[0] + i} product={p} index={i} onSelect={() => onOpen(p)} />)}
     </SolutionList>
   </div>
 }
@@ -117,8 +117,8 @@ export default function FocusSheet() {
 
     <Section id="f1" title="Glass tag" states="default (28px), small (24px)" notes="The frosted pill from the Figma product card. Only ever on an image. Falls back to a dark tint where blur isn’t supported.">
       <div className="psk-sheet-row">
-        <div className="psk-sheet-glass" style={{ backgroundImage: `url(${focusImage('orders')})` }}><GlassTag>Start here</GlassTag><GlassTag small>Top pick</GlassTag><GlassTag small>Popular with restaurants</GlassTag></div>
-        <div className="psk-sheet-glass" style={{ backgroundImage: `url(${focusImage('customers')})` }}><GlassTag>Start here</GlassTag><GlassTag small>Top pick</GlassTag></div>
+        <div className="psk-sheet-glass" style={{ backgroundImage: `url(${focusImage('orders')})` }}><GlassTag>Start here</GlassTag><GlassTag small>Popular with restaurants</GlassTag></div>
+        <div className="psk-sheet-glass" style={{ backgroundImage: `url(${focusImage('customers')})` }}><GlassTag>Start here</GlassTag></div>
       </div>
     </Section>
 
@@ -141,7 +141,7 @@ export default function FocusSheet() {
       <FocusGrid>{focus('orders', true)}{focus('customers')}</FocusGrid>
     </Section>
 
-    <Section id="f5" title="Challenge banner, with F6 solution list" states="rows: default, hover, pressed, top pick" notes="The banner holds the challenge and its outcome only. Every solution sits in one list; the first carries the challenge image and a glass Top pick tag. Rows are the PineOne listing card (shared), 2 columns from 1024px. Tap a row to open the quick look.">
+    <Section id="f5" title="Challenge banner, with F6 solution list" states="rows: default, hover, pressed" notes="The banner holds the challenge and its outcome only. Every solution sits in one list, all alike (no top pick for now). Rows are the PineOne listing card (shared), 2 columns from 1024px. Tap a row to open the quick look.">
       <Frame height={720}><ChallengeDemo onOpen={setPanel} />
         {panel && <SidePanel product={panel} facts={facts(panel[0])} onRequest={() => {}} onFullPage={() => {}} onClose={() => setPanel(null)} />}</Frame>
     </Section>

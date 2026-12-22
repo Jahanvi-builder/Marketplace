@@ -62,14 +62,10 @@
 .lim-store .psk-cbanner{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:220px;overflow:hidden;border-radius:var(--radius-feature);background:var(--muted) center 35%/cover no-repeat;color:#fff;isolation:isolate}
 .lim-store .psk-cbanner .psk-fcard-copy{padding:0 24px 24px}
 
-/* F6 solution list + top pick art */
+/* F6 solution list */
 .lim-store .psk-slist{display:flex;flex-direction:column;gap:12px}
 .lim-store .psk-slist-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 .lim-store .psk-slist-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin:0;padding:0;list-style:none}
-.lim-store .bgp-listing .psk-toppick-art,.lim-store .bgp-listing:hover .psk-toppick-art,.lim-store .bgp-listing.is-active .psk-toppick-art{position:relative;background-color:var(--muted);background-size:cover;background-position:center;background-repeat:no-repeat}
-.lim-store .psk-toppick-logo{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--radius-xl);background:var(--card);box-shadow:0 2px 8px rgb(0 0 0 / .15)}
-.lim-store .bgp-listing-art .psk-toppick-logo .bgp-product-logo,.lim-store .bgp-listing-art .psk-toppick-logo .bgp-product-logo img{width:36px;height:36px}
-.lim-store .psk-toppick-art .psk-glass{position:absolute;left:6px;bottom:6px}
 
 /* F7 experimental shelf */
 .lim-store .psk-pshelf{display:flex;flex-direction:column;gap:12px}
@@ -114,8 +110,4 @@
   .lim-store .psk-band-logo .bgp-product-logo,.lim-store .psk-band-logo img{width:24px;height:24px}
   .lim-store .psk-cbanner{height:200px}
   .lim-store .psk-cbanner .psk-fcard-copy{padding:0 16px 16px}
-}
-@media (max-width:639px){
-  .lim-store .psk-toppick-logo{width:40px;height:40px;border-radius:var(--radius-lg)}
-  .lim-store .bgp-listing-art .psk-toppick-logo .bgp-product-logo,.lim-store .bgp-listing-art .psk-toppick-logo .bgp-product-logo img{width:30px;height:30px}
 }
