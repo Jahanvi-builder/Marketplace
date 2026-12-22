@@ -167,3 +167,8 @@
 .lim-store .psk-fcard,.lim-store .psk-cbanner{clip-path:inset(0 round var(--radius-feature));-webkit-mask-image:-webkit-radial-gradient(white,black)}
 /* Solution list: section heading clearly above the product names */
 .lim-store .psk-slist{gap:16px}
+/* Light teal tint over every challenge image (her pick, Dec 22): images sit back and text leads.
+   Multiply blend with a pale teal keeps the image's own colours, just calmer and tied to PineOne teal. */
+.lim-store .psk-icard-img,.lim-store .psk-fcard-img,.lim-store .psk-cbanner,.lim-store .psk-build-row img{background-color:#c7dbdb;background-blend-mode:multiply}
+.lim-store .psk-icard-img,.lim-store .psk-fcard-img{filter:saturate(.7)}
+.lim-store .psk-icard.is-disabled .psk-icard-img{filter:saturate(.3);opacity:.7}
