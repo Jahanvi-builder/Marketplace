@@ -92,3 +92,7 @@
 @media (max-width:1023px){
   .app-shell:has(.psk-fscreen--landing .psk-focus-pick--bottom) .m-bottom-fade{display:none}
 }
+/* Compare: while scrolling, rows slid under the sticky product heads and got sliced by its bottom line.
+   The heads now end in a short white fade instead of a hard line, so rows fade out as they pass under. */
+.lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-heads{border-bottom:0}
+.lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-heads::after{content:"";position:absolute;left:0;right:0;top:100%;height:24px;background:linear-gradient(#fff,rgb(255 255 255 / 0));pointer-events:none}
