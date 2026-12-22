@@ -72,7 +72,7 @@ export default function App() {
   const previewStore = ['growth-plan', 'focus-cards'].includes(previewLayout)
   const [selected, setSelected] = useState(previewStore ? 'Marketplace' : 'Home')
   const [navCollapsed, setNavCollapsed] = useState(false)
-  const [layout, setLayout] = useState(previewStore ? previewLayout : 'growth-plan')
+  const [layout, setLayout] = useState(previewStore ? previewLayout : 'guide')
   const [showStoreIntro, setShowStoreIntro] = useState(false)
   const [animateStoreNavigation, setAnimateStoreNavigation] = useState(false)
   const [category, setCategory] = useState('all')

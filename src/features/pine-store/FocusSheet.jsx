@@ -37,7 +37,7 @@ const popular = [
 function Section({ id, title, states, notes, shared, children }) {
   return <section className="psk-sheet-section" id={id} aria-labelledby={`${id}-t`}>
     <header className="psk-sheet-head">
-      <span className="psk-sheet-id">{id.toUpperCase()}{shared ? ' · Shared with Guided journey' : ''}</span>
+      <span className="psk-sheet-id">{id.toUpperCase()}{shared ? ' · Shared with Growth plan' : ''}</span>
       <h2 id={`${id}-t`}>{title}</h2>
       {states && <p>States: {states}</p>}
       {notes && <p>{notes}</p>}
@@ -96,7 +96,7 @@ function QuickLookDemo() {
 }
 const PopularShelfInFrame = ({ onView }) => <div className="psk-frame-page"><PopularShelf items={popular} onView={onView} /></div>
 
-// Building your plan: the same checklist as Guided journey, looping so every stage can be seen
+// Building your plan: the same checklist as Growth plan, looping so every stage can be seen
 const builderItems = ['orders', 'customers', 'kitchen'].map(id => { const c = challenges.find(([key]) => key === id); return { id, label: c[1], icon: c[2] } })
 function BuilderDemo() {
   const [stage, setStage] = useState(0)
@@ -122,7 +122,7 @@ export default function FocusSheet() {
     </header>
 
     <Section id="f0" title="Layout picker" states="closed, open, chosen" notes="Only two layouts. Each one also opens from its own link: ?layout=growth-plan or ?layout=focus-cards. Desktop: a pill bottom right. Below 1024px: an icon button in the top bar, left of the avatar, so it never covers the bottom bar, the Guide orb or the sticky Build button.">
-      <Frame height={420}><div className="psk-frame-page psk-sheet-pickerframe"><p className="psk-body psk-muted">Chosen: {layout === 'focus-cards' ? 'Focus cards' : 'Guided journey'}. Tap “Store layout” to switch.</p></div>
+      <Frame height={420}><div className="psk-frame-page psk-sheet-pickerframe"><p className="psk-body psk-muted">Chosen: {layout === 'focus-cards' ? 'Focus cards' : 'Growth plan'}. Tap “Store layout” to switch.</p></div>
         <MarketplaceLayoutSwitcher layout={layout} onLayoutChange={setLayout} /></Frame>
     </Section>
 
@@ -137,7 +137,7 @@ export default function FocusSheet() {
       <Frame height={760}><PickerDemo /></Frame>
     </Section>
 
-    <Section id="f2b" title="Building your plan" states="first item, middle, done, live" notes="Shown right after Build my plan, before plan home. No card around it: it is the page, with a dot field rising from the bottom edge, full width. The Pine logo spins in the middle; each challenge shows its own image instead of an icon. Guided journey keeps its own builder.">
+    <Section id="f2b" title="Building your plan" states="first item, middle, done, live" notes="Shown right after Build my plan, before plan home. No card around it: it is the page, with a dot field rising from the bottom edge, full width. The Pine logo spins in the middle; each challenge shows its own image instead of an icon. Growth plan keeps its own builder.">
       <Frame height={560}><BuilderDemo /></Frame>
       <div className="psk-sheet-row psk-sheet-row--builder">
         <div className="psk-sheet-state"><Frame height={520}><FocusBuilder items={builderItems} stage={0} /></Frame><Label>First item</Label></div>

@@ -61,7 +61,11 @@ export function MarketplaceNavigation({ category, onCategory, onExit }) {
 }
 
 const layouts = [
-  { id: 'growth-plan', title: 'Guided journey', description: 'Pick challenges, build a plan, then work through it step by step.', icon: Sprout },
+  { id: 'less-is-more', title: 'Less is more', description: 'Explore a short list of tools for your restaurant.', icon: PanelsTopLeft },
+  { id: 'guide', title: 'Guided Store', description: 'Find solutions with help from Guide.', icon: Sparkles },
+  { id: 'separate', title: 'Separate pages', description: 'Browse each category on its own page.', icon: LayoutGrid },
+  { id: 'visual', title: 'Visual Store', description: 'Browse by illustrated business objectives.', icon: PanelsTopLeft },
+  { id: 'growth-plan', title: 'Growth plan', description: 'Pick challenges, build a plan, then work through it step by step.', icon: Sprout },
   { id: 'focus-cards', title: 'Focus cards', description: 'Pick challenges, then open one card at a time to see its solutions.', icon: PanelsTopLeft },
 ]
 

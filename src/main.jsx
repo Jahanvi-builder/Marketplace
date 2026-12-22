@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import App from './app/App.jsx'
 import './styles/index.css'
 
-// ?sheet=components opens the Guided journey component sheet; ?sheet=focus the Focus cards one.
+// ?sheet=components opens the Growth plan component sheet; ?sheet=focus the Focus cards one.
 const wantsSheet = import.meta.env.VITE_SHEET === '1' || /sheet=components/.test(window.location.search + window.location.hash)
 const wantsFocusSheet = import.meta.env.VITE_SHEET === 'focus' || /sheet=focus/.test(window.location.search + window.location.hash)
 const ComponentSheet = wantsFocusSheet
