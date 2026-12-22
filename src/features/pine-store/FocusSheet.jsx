@@ -8,7 +8,7 @@ import '../merchant-marketplace/less-is-more.css'
 import '../merchant-marketplace/osmosis-overrides.css'
 import '../merchant-marketplace/marketplace-layouts.css'
 import { PageHeader, ContextLine, ViewAll, PickButton, SolutionRow, SidePanel, CompareGrid } from './PineStoreKit'
-import { GlassTag, ImageChallengeCard, ImageCardGrid, FocusCard, FocusGrid, ChallengeBanner, SolutionList, PopularShelf, focusImage } from './FocusKit'
+import { GlassTag, ImageChallengeCard, ImageCardGrid, FocusPickBar, FocusCard, FocusGrid, ChallengeBanner, SolutionList, PopularShelf, focusImage } from './FocusKit'
 import './sheet.css'
 
 const titles = {
@@ -64,13 +64,12 @@ function PickerDemo() {
       <p className="psk-body psk-muted">Pick up to 3 and we’ll build a plan around them.</p>
     </div>
     <div>
-      <ImageCardGrid collapsed={!expanded}>
+      <ImageCardGrid collapsed={!expanded} viewAll={<ViewAll expanded={expanded} onToggle={() => setExpanded(v => !v)} />}>
         {order.map(id => <ImageChallengeCard key={id} id={id} title={titles[id][0]} line={titles[id][1]} tag={titles[id][2]}
           selected={selected.includes(id)} disabled={full && !selected.includes(id)} onToggle={toggle} />)}
       </ImageCardGrid>
-      <ViewAll expanded={expanded} onToggle={() => setExpanded(v => !v)} />
     </div>
-    <PickButton count={selected.length} note={note} onClick={() => {}} />
+    <FocusPickBar><PickButton count={selected.length} note={note} onClick={() => {}} /></FocusPickBar>
   </div>
 }
 
@@ -122,7 +121,7 @@ export default function FocusSheet() {
       </div>
     </Section>
 
-    <Section id="f2" title="Landing image card, in the picker" states="default, hover, pressed, selected, disabled at 3, focus" notes="Selected = the check fills with the PineOne lime accent and a teal tick; no ring around the image. 3 per row from 1024px, 2 below. Phones drop the second line. Tap anywhere to pick. Try it: pick, unpick, hit the limit, View all.">
+    <Section id="f2" title="Landing image card, in the picker" states="default, hover, pressed, selected, disabled at 3, focus" notes="Selected = the check fills with the PineOne lime accent and a teal tick; no ring around the image. 3 per row from 1024px, 2 below. Phones drop the second line. Collapsed, the next row peeks under a fade with View all centred on it; Build my plan sits centred at the bottom. Tap anywhere to pick. Try it: pick, unpick, hit the limit, View all.">
       <Frame height={760}><PickerDemo /></Frame>
     </Section>
 

@@ -9,7 +9,17 @@
 
 /* F2 landing image card */
 .lim-store .psk-icards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px;margin:0;padding:0;list-style:none}
-.lim-store .psk-icards--collapsed>li:nth-child(n+7){display:none}
+/* Collapsed: 6 cards, then a peek of the next row under a fade, View all centred on it. */
+.lim-store .psk-icards-wrap{position:relative}
+.lim-store .psk-icards--collapsed>li:nth-child(n+10){display:none}
+.lim-store .psk-icards--collapsed>li:nth-child(n+7){max-height:96px;overflow:hidden;pointer-events:none}
+.lim-store .psk-icards-wrap.is-collapsed::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,rgb(248 248 246 / .2),var(--background) 50%);pointer-events:none}
+.lim-store .psk-icards-more{display:flex;justify-content:center;margin-top:8px}
+.lim-store .psk-icards-wrap.is-collapsed .psk-icards-more{position:absolute;left:0;right:0;bottom:0;z-index:1;margin:0}
+.lim-store .psk-icards-more .psk-viewall{padding:0 16px;border-radius:var(--radius-pill);background:var(--card);box-shadow:var(--ring-card)}
+/* Centred action */
+.lim-store .psk-focus-pick .psk-pickbar{justify-content:center;flex-direction:column;align-items:center;gap:8px}
+.lim-store .psk-focus-pick .psk-pickbar .psk-btn{min-width:280px}
 .lim-store .psk-icard-cell{display:flex;min-width:0}
 .lim-store .psk-icard{display:flex;flex:1;flex-direction:column;gap:12px;min-width:0;padding:0;border:0;background:none;color:var(--foreground);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lim-store .psk-icard-img{position:relative;display:block;background-blend-mode:normal;aspect-ratio:16/10;overflow:hidden;border-radius:var(--radius-xl);background:var(--muted) center/cover no-repeat;transition:box-shadow .15s ease,transform .15s var(--psk-ease),filter .15s ease}
@@ -83,6 +93,7 @@
 
 /* Tablet */
 @media (max-width:1023px){
+  .lim-store .psk-focus-pick .psk-pickbar{border-top:0;background:linear-gradient(180deg,rgb(248 248 246 / 0),var(--background) 40%)}
   .lim-store .psk-icards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lim-store .psk-fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lim-store .psk-fgrid--2{grid-template-columns:minmax(0,1fr)}
@@ -94,6 +105,10 @@
 
 /* Phone */
 @media (max-width:639px){
+  .lim-store .psk-icards--collapsed>li:nth-child(n+9){display:none}
+  .lim-store .psk-icards--collapsed>li:nth-child(n+7){max-height:72px}
+  .lim-store .psk-focus-pick .psk-pickbar{align-items:center}
+  .lim-store .psk-focus-pick .psk-pickbar .psk-btn{width:auto;min-width:min(100%,300px)}
   .lim-store .psk-icards{gap:16px 12px}
   .lim-store .psk-icard-img{aspect-ratio:4/3}
   .lim-store .psk-icard-line{display:none}

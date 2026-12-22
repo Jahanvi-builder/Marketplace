@@ -32,8 +32,15 @@ export function ImageChallengeCard({ id, title, line, tag, selected = false, dis
   </li>
 }
 
-export const ImageCardGrid = ({ children, collapsed }) =>
-  <ul className={cx('psk-icards', collapsed && 'psk-icards--collapsed')}>{children}</ul>
+// The grid peeks at the next row under a fade while collapsed; View all sits centred over it.
+export const ImageCardGrid = ({ children, collapsed, viewAll }) =>
+  <div className={cx('psk-icards-wrap', collapsed && 'is-collapsed')}>
+    <ul className={cx('psk-icards', collapsed && 'psk-icards--collapsed')}>{children}</ul>
+    {viewAll && <div className="psk-icards-more">{viewAll}</div>}
+  </div>
+
+// Focus landing action: centred at the bottom (Bloom), not stretched across the page.
+export const FocusPickBar = ({ children }) => <div className="psk-focus-pick">{children}</div>
 
 // F3. Focus card on plan home. The whole card opens the challenge. Logos only signal that
 // there are several solutions inside; they are not buttons.
