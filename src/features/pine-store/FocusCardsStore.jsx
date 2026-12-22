@@ -51,7 +51,7 @@ function Landing({ selected, setSelected, onBuild, editing }) {
     if (full) return setNote('Remove one to pick another.')
     setSelected(list => [...list, id])
   }
-  return <div className="psk-fscreen psk-fscreen--landing">
+  return <div className={`psk-fscreen psk-fscreen--landing${selected.length ? ' is-picking' : ''}`}>
     <div className="psk-fscreen-introrow">
       <div className="psk-fscreen-intro">
         <h2 className="psk-display">What’s slowing your <span className="psk-hl-line"><span className="psk-hl">restaurant</span> down?</span></h2>
