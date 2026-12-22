@@ -54,10 +54,12 @@ export function ViewAll({ expanded, controls, onToggle }) {
 
 // C5. The picker's one primary action. The label carries the reason when it can't be used yet.
 // Sticky at the bottom of the left column on desktop; fixed to the bottom of the screen below 1024.
-export function PickButton({ count, max = 3, note, onClick }) {
+export function PickButton({ count, max = 3, note, onClick, onClear }) {
+  const build = <Button disabled={!count} onClick={onClick}>{count ? `Build my plan (${count} of ${max})` : 'Pick a challenge to start'}</Button>
   return <div className="psk-pickbar">
     <p className="psk-pickbar-note" aria-live="polite">{note}</p>
-    <Button disabled={!count} onClick={onClick}>{count ? `Build my plan (${count} of ${max})` : 'Pick a challenge to start'}</Button>
+    {/* Phones: "Clear" unpicks everything, which also brings the bottom menu back */}
+    {onClear && count ? <div className="psk-pickbar-row"><button type="button" className="psk-pickbar-clear" onClick={onClear}>Clear</button>{build}</div> : build}
   </div>
 }
 

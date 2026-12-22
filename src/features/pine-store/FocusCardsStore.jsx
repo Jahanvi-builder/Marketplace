@@ -64,7 +64,7 @@ function Landing({ selected, setSelected, onBuild, editing }) {
       {focusOrder.map(id => <ImageChallengeCard key={id} id={id} title={focusTitles[id][0]} line={focusTitles[id][1]}
         selected={selected.includes(id)} disabled={full && !selected.includes(id)} onToggle={toggle} />)}
     </ImageCardGrid>
-    <FocusPickBar className="psk-focus-pick--bottom"><PickButton count={selected.length} note={note} onClick={onBuild} /></FocusPickBar>
+    <FocusPickBar className="psk-focus-pick--bottom"><PickButton count={selected.length} note={note} onClick={onBuild} onClear={() => { setNote(''); setSelected([]) }} /></FocusPickBar>
   </div>
 }
 

@@ -109,3 +109,7 @@
   .lim-store .psk-fscreen--landing.is-picking .psk-focus-pick--bottom .psk-pickbar,
   .lim-store .psk-focus-store.is-top .psk-fscreen--landing.is-picking .psk-focus-pick .psk-pickbar{padding:12px var(--psk-page) calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--border);box-shadow:none}
 }
+.lim-store .psk-pickbar-row{display:flex;align-items:center;gap:8px;width:100%}
+.lim-store .psk-pickbar-row .psk-btn{flex:1;min-width:0!important;width:auto!important}
+.lim-store .psk-pickbar-clear{flex:none;height:44px;padding:0 16px;border:0;border-radius:var(--radius-lg);background:none;color:var(--primary);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.lim-store .psk-pickbar-clear:active{background:var(--muted)}
