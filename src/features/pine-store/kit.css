@@ -278,3 +278,21 @@
 @media (max-width:639px){.lim-store .psk-fscreen .bgp-cmpp-intro{padding-bottom:24px}.lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-heads{padding-top:20px}}
 .lim-store .psk-fscreen .bgp-cmpp-head{gap:12px}
 .lim-store .psk-fscreen .bgp-cmpp-head p{min-height:0;margin-bottom:4px}
+/* Compare on phones (Dec 22 review): icon top-aligned with a wrapped title; each tool column stacks
+   logo, full name (wraps, never cut) with a swap chevron, then Full details, all on one left edge. */
+.lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-switch-name{display:none}
+@media (max-width:767px){
+  .lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-intro:has(.bgp-cmpp-icon){align-items:flex-start}
+  .lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-heads{padding-top:20px;padding-bottom:0}
+  .lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-head{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+  .lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-art{width:44px;height:44px;border-radius:12px}
+  .lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-art .bgp-product-logo,.lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-art .bgp-product-logo img{width:30px;height:30px}
+  .lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-switch{position:relative;display:flex;align-items:flex-start;gap:4px;width:100%;min-height:44px;padding-top:2px}
+  .lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-switch-name{display:block;flex:1;min-width:0;font-size:15px;line-height:20px;font-weight:600;color:var(--foreground)}
+  .lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-switch select{position:absolute;inset:0;width:100%;height:100%;min-height:44px;opacity:0;cursor:pointer}
+  .lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-switch svg{position:static;flex:none;margin-top:2px}
+  .lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-name{font-size:15px;line-height:20px}
+  .lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-head .lim-primary{align-self:flex-start;width:auto;justify-content:flex-start;text-align:left;padding:0;margin-top:auto}
+  .lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-head{height:100%}
+  .lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-group{padding-top:24px}
+}
