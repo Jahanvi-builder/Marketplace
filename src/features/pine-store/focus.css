@@ -172,3 +172,19 @@
 .lim-store .psk-icard-img,.lim-store .psk-fcard-img,.lim-store .psk-cbanner,.lim-store .psk-build-row img{background-color:#c7dbdb;background-blend-mode:multiply}
 .lim-store .psk-icard-img,.lim-store .psk-fcard-img{filter:saturate(.7)}
 .lim-store .psk-icard.is-disabled .psk-icard-img{filter:saturate(.3);opacity:.7}
+/* Picker cards, option B (her pick, Dec 22): soft tile, short image strip, title leads.
+   No tint on picker images; a pick shows only the accent check, never an outline. */
+.lim-store .psk-icards{gap:16px}
+.lim-store .psk-icard{gap:0;overflow:hidden;border-radius:var(--radius-xl);background:var(--card);box-shadow:var(--ring-card)}
+.lim-store .psk-icard-img{aspect-ratio:3/1;border-radius:0;background-color:transparent;background-blend-mode:normal;filter:none}
+.lim-store .psk-icard.is-disabled .psk-icard-img{filter:saturate(.4)}
+.lim-store .psk-icard-copy{gap:4px;padding:16px 16px 20px}
+.lim-store .psk-icard .psk-card-title{font-size:18px;line-height:26px;font-weight:600}
+.lim-store .psk-icard:focus-visible{outline:3px solid rgb(0 90 89 / .5);outline-offset:2px}
+.lim-store .psk-icard:focus-visible .psk-icard-img{outline:none}
+@media (max-width:1023px){
+  .lim-store .psk-icards{gap:12px}
+  .lim-store .psk-icard-img{aspect-ratio:2/1}
+  .lim-store .psk-icard-copy{padding:12px 12px 14px}
+  .lim-store .psk-icard .psk-card-title{font-size:16px;line-height:22px}
+}
