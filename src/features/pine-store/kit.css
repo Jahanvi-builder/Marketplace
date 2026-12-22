@@ -200,7 +200,8 @@
 .lim-store .psk-overlay--side.is-closing .psk-panel{animation:psk-slide-out 200ms ease-in both}
 .lim-store .psk-panel-head{display:flex;align-items:center;gap:12px;padding:16px var(--psk-card);border-bottom:1px solid var(--border)}
 .lim-store .psk-panel-head .bgp-product-logo{display:grid;flex:none;place-items:center;width:40px;height:40px;overflow:hidden;border-radius:var(--radius-xl);background:var(--muted)}
-.lim-store .psk-panel-head .bgp-product-logo img{width:100%;height:100%;object-fit:cover}
+.lim-store .psk-panel-head .bgp-product-logo{background:var(--muted)}
+.lim-store .psk-panel-head .bgp-product-logo img{width:28px;height:28px;object-fit:contain;border-radius:0}
 .lim-store .psk-panel-head h2{flex:1;min-width:0}
 .lim-store .psk-panel-body{display:flex;flex:1;flex-direction:column;gap:12px;overflow:auto;padding:var(--psk-card)}
 .lim-store .psk-panel-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px;color:var(--muted-foreground);font-size:14px;line-height:20px}
@@ -272,7 +273,8 @@
 .lim-store .bgp-cmpp-icon img{width:100%;height:100%;object-fit:cover;display:block}
 .lim-store .bgp-cmpp-name{margin:0;font-size:18px;line-height:24px;font-weight:600;color:var(--foreground);overflow-wrap:anywhere}
 @media (max-width:639px){.lim-store .bgp-cmpp-icon{width:48px;height:48px;border-radius:12px}.lim-store .bgp-cmpp-intro:has(.bgp-cmpp-icon){gap:12px}.lim-store .bgp-cmpp-name{font-size:16px;line-height:22px}}
-.lim-store .psk-fscreen .bgp-cmpp-intro{padding:16px 0 32px}
+.lim-store .psk-fscreen .bgp-cmpp-intro{padding:0 0 32px;border-bottom:1px solid var(--border)}
+.lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-heads{padding-top:32px}
+@media (max-width:639px){.lim-store .psk-fscreen .bgp-cmpp-intro{padding-bottom:24px}.lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-heads{padding-top:20px}}
 .lim-store .psk-fscreen .bgp-cmpp-head{gap:12px}
 .lim-store .psk-fscreen .bgp-cmpp-head p{min-height:0;margin-bottom:4px}
-@media (min-width:1024px){.lim-store .psk-fscreen:has(.bgp-cmpp){padding-left:40px;padding-right:40px}}

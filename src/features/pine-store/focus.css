@@ -195,3 +195,13 @@
 .lim-store .psk-fcard-img{filter:none}
 .lim-store .psk-fcard-scrim{background:linear-gradient(180deg,rgb(12 12 9 / 0) 0%,rgb(12 12 9 / 0) 35%,rgb(12 12 9 / .45) 70%,rgb(12 12 9 / .7) 100%)}
 .lim-store .is-light .psk-fcard-scrim{background:linear-gradient(180deg,rgb(12 12 9 / .12) 0%,rgb(12 12 9 / .32) 35%,rgb(12 12 9 / .62) 65%,rgb(12 12 9 / .8) 100%)}
+/* Logos sit inside their tile with breathing room; the tile is the shape, never the logo, so nothing gets cropped */
+.lim-store .psk-band-logo .bgp-product-logo,.lim-store .psk-arow-icon .bgp-product-logo,.lim-store .bgp-cmpp-art .bgp-product-logo{border-radius:0;overflow:visible}
+.lim-store .psk-band-logo{width:40px;height:40px}
+.lim-store .psk-band-logo .bgp-product-logo,.lim-store .psk-band-logo img{width:28px;height:28px;border-radius:0}
+.lim-store .psk-arow-icon .bgp-product-logo,.lim-store .psk-arow-icon img{width:38px;height:38px;border-radius:0}
+.lim-store .bgp-cmpp-art .bgp-product-logo img{border-radius:0}
+@media (max-width:639px){
+  .lim-store .psk-band-logo{width:36px;height:36px}
+  .lim-store .psk-band-logo .bgp-product-logo,.lim-store .psk-band-logo img{width:24px;height:24px}
+}
