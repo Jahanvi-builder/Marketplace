@@ -1,0 +1,121 @@
+/* Focus cards layout components (F1 to F7). Tokens only: see tokens.css and osmosis-tokens.css.
+   Image cards carry white type on a scrim; the outcome takes the lime tint (--secondary). */
+.lim-store{--psk-glass-bg:rgb(255 255 255 / .18);--psk-glass-line:rgb(255 255 255 / .5);--psk-scrim:linear-gradient(180deg,rgb(12 12 9 / 0) 30%,rgb(12 12 9 / .55) 100%)}
+
+/* F1 glass tag */
+.lim-store .psk-glass{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 12px;border:1px solid var(--psk-glass-line);border-radius:var(--radius-pill);background:var(--psk-glass-bg);box-shadow:inset 0 1px 0 rgb(255 255 255 / .35);color:#fff;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+.lim-store .psk-glass--sm{height:24px;padding:0 8px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.lim-store .psk-glass{background:rgb(12 12 9 / .45)}}
+
+/* F2 landing image card */
+.lim-store .psk-icards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px;margin:0;padding:0;list-style:none}
+.lim-store .psk-icards--collapsed>li:nth-child(n+7){display:none}
+.lim-store .psk-icard-cell{display:flex;min-width:0}
+.lim-store .psk-icard{display:flex;flex:1;flex-direction:column;gap:12px;min-width:0;padding:0;border:0;background:none;color:var(--foreground);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lim-store .psk-icard-img{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:var(--radius-xl);background:var(--muted) center/cover no-repeat;transition:box-shadow .15s ease,transform .15s var(--psk-ease),filter .15s ease}
+.lim-store .psk-gcheck{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:28px;height:28px;border:1px solid rgb(255 255 255 / .6);border-radius:var(--radius-pill);background:rgb(255 255 255 / .22);color:transparent;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background-color .15s ease,color .15s ease}
+.lim-store .psk-icard-img .psk-glass{position:absolute;left:12px;bottom:12px}
+.lim-store .psk-icard-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lim-store .psk-icard.is-selected .psk-icard-img{box-shadow:0 0 0 2px var(--background),0 0 0 4px var(--primary)}
+.lim-store .psk-icard.is-selected .psk-gcheck{border-color:var(--card);background:var(--card);color:var(--primary)}
+.lim-store .psk-icard.is-disabled .psk-icard-img{filter:saturate(.4);opacity:.7}
+.lim-store .psk-icard.is-disabled .psk-icard-copy{opacity:.6}
+.lim-store .psk-icard:active .psk-icard-img{transform:scale(.98)}
+.lim-store .psk-icard:focus-visible{outline:none}
+.lim-store .psk-icard:focus-visible .psk-icard-img{outline:3px solid rgb(0 90 89 / .5);outline-offset:2px}
+@media (hover:hover){
+  .lim-store .psk-icard:not(.is-disabled):hover .psk-gcheck{background:rgb(255 255 255 / .4)}
+  .lim-store .psk-icard:not(.is-selected):not(.is-disabled):hover .psk-icard-img{box-shadow:0 0 0 2px var(--background),0 0 0 4px var(--border)}
+}
+
+/* F3 focus card */
+.lim-store .psk-fcard-cell{display:flex;min-width:0;height:290px}
+.lim-store .psk-fcard-cell.is-lead{height:360px}
+.lim-store .psk-fcard{position:relative;display:flex;flex:1;flex-direction:column;justify-content:flex-end;min-width:0;padding:0;overflow:hidden;border:0;border-radius:var(--radius-feature);background:var(--muted);color:#fff;font:inherit;text-align:left;cursor:pointer;isolation:isolate;-webkit-tap-highlight-color:transparent;transition:transform .15s var(--psk-ease)}
+.lim-store .psk-fcard-img{position:absolute;inset:0;z-index:-2;background:center/cover no-repeat;transition:transform .4s var(--psk-ease)}
+.lim-store .psk-fcard-scrim{position:absolute;inset:0;z-index:-1;background:var(--psk-scrim)}
+.lim-store .psk-fcard-tag{position:absolute;top:16px;left:var(--psk-card)}
+.lim-store .psk-fcard-copy{display:flex;flex-direction:column;gap:4px;padding:0 24px 16px}
+.lim-store .psk-fcard-eyebrow{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:rgb(255 255 255 / .8)}
+.lim-store .psk-fcard-title{max-width:640px;color:#fff}
+.lim-store .psk-fcard.is-lead .psk-fcard-title{max-width:760px}
+.lim-store .psk-fcard-title em{font-style:normal;color:var(--secondary)}
+.lim-store .psk-band{display:flex;align-items:center;gap:8px;min-height:64px;padding:12px 24px;border-top:1px solid rgb(255 255 255 / .18);background:rgb(12 12 9 / .22);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+.lim-store .psk-band-logo{display:grid;place-items:center;flex:none;width:36px;height:36px;overflow:hidden;border-radius:var(--radius-lg);background:var(--card)}
+.lim-store .psk-band-logo .bgp-product-logo{width:28px;height:28px;background:none}
+.lim-store .psk-band-logo img{width:28px;height:28px;object-fit:contain}
+.lim-store .psk-band-more{font-size:12px;line-height:16px;font-weight:500;color:rgb(255 255 255 / .85)}
+.lim-store .psk-band-chev{margin-left:auto;opacity:.85;transition:transform .15s var(--psk-ease)}
+.lim-store .psk-fcard:active{transform:scale(.99)}
+.lim-store .psk-fcard:focus-visible{outline:3px solid rgb(0 90 89 / .5);outline-offset:2px}
+@media (hover:hover){
+  .lim-store .psk-fcard:hover .psk-fcard-img{transform:scale(1.03)}
+  .lim-store .psk-fcard:hover .psk-band-chev{transform:translateX(2px);opacity:1}
+}
+
+/* F4 grid */
+.lim-store .psk-fgrid{display:grid;grid-template-columns:2fr 1fr;gap:var(--psk-gap);margin:0;padding:0;list-style:none}
+.lim-store .psk-fgrid>.is-lead{grid-column:1 / -1}
+.lim-store .psk-fgrid--2{grid-template-columns:minmax(0,1fr)}
+
+/* F5 challenge banner */
+.lim-store .psk-cbanner{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:220px;overflow:hidden;border-radius:var(--radius-feature);background:var(--muted) center 35%/cover no-repeat;color:#fff;isolation:isolate}
+.lim-store .psk-cbanner .psk-fcard-copy{padding:0 24px 24px}
+
+/* F6 solution list + top pick art */
+.lim-store .psk-slist{display:flex;flex-direction:column;gap:12px}
+.lim-store .psk-slist-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.lim-store .psk-slist-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin:0;padding:0;list-style:none}
+.lim-store .bgp-listing .psk-toppick-art,.lim-store .bgp-listing:hover .psk-toppick-art,.lim-store .bgp-listing.is-active .psk-toppick-art{position:relative;background-color:var(--muted);background-size:cover;background-position:center;background-repeat:no-repeat}
+.lim-store .psk-toppick-logo{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--radius-xl);background:var(--card);box-shadow:0 2px 8px rgb(0 0 0 / .15)}
+.lim-store .bgp-listing-art .psk-toppick-logo .bgp-product-logo,.lim-store .bgp-listing-art .psk-toppick-logo .bgp-product-logo img{width:36px;height:36px}
+.lim-store .psk-toppick-art .psk-glass{position:absolute;left:6px;bottom:6px}
+
+/* F7 experimental shelf */
+.lim-store .psk-pshelf{display:flex;flex-direction:column;gap:12px}
+.lim-store .psk-xtag{display:inline-flex;align-items:center;height:20px;margin-left:8px;padding:0 8px;border-radius:var(--radius-pill);box-shadow:inset 0 0 0 1px var(--border);color:var(--muted-foreground);font-family:Inter,system-ui,sans-serif;font-size:12px;line-height:16px;font-weight:500;vertical-align:2px}
+.lim-store .psk-pshelf-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin:0;padding:0;list-style:none}
+.lim-store .psk-arow{display:flex;align-items:center;gap:12px;width:100%;min-height:80px;padding:12px 0;border:0;border-bottom:1px solid var(--border);background:none;color:var(--foreground);font:inherit;text-align:left;cursor:pointer}
+.lim-store .psk-arow-icon{display:grid;place-items:center;flex:none;width:56px;height:56px;overflow:hidden;border-radius:var(--radius-xl);background:var(--card);box-shadow:var(--ring-card)}
+.lim-store .psk-arow-icon .bgp-product-logo,.lim-store .psk-arow-icon img{width:40px;height:40px;background:none;object-fit:contain}
+.lim-store .psk-arow-copy{display:flex;flex:1;flex-direction:column;min-width:0}
+.lim-store .psk-arow-name,.lim-store .psk-arow-line{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lim-store .psk-arow-pill{display:inline-flex;align-items:center;flex:none;height:32px;padding:0 16px;border-radius:var(--radius-pill);background:var(--muted);color:var(--primary);font-size:14px;line-height:20px;font-weight:600;transition:background-color .15s ease}
+.lim-store .psk-arow:active .psk-arow-pill{background:var(--border)}
+.lim-store .psk-arow:focus-visible{outline:3px solid rgb(0 90 89 / .5);outline-offset:2px;border-radius:var(--radius-lg)}
+@media (hover:hover){.lim-store .psk-arow:hover .psk-arow-pill{background:var(--border)}}
+
+/* Tablet */
+@media (max-width:1023px){
+  .lim-store .psk-icards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lim-store .psk-fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lim-store .psk-fgrid--2{grid-template-columns:minmax(0,1fr)}
+  .lim-store .psk-fcard-cell{height:260px}
+  .lim-store .psk-fcard-cell.is-lead{height:320px}
+  .lim-store .psk-pshelf-list,.lim-store .psk-slist-rows{grid-template-columns:minmax(0,1fr)}
+  .lim-store .psk-arow-pill{height:44px;padding:0 20px}
+}
+
+/* Phone */
+@media (max-width:639px){
+  .lim-store .psk-icards{gap:16px 12px}
+  .lim-store .psk-icard-img{aspect-ratio:4/3}
+  .lim-store .psk-icard-line{display:none}
+  .lim-store .psk-icard .psk-card-title{font-size:14px;line-height:20px}
+  .lim-store .psk-gcheck{top:8px;right:8px}
+  .lim-store .psk-icard-img .psk-glass{left:8px;bottom:8px}
+  .lim-store .psk-fgrid{grid-template-columns:minmax(0,1fr)}
+  .lim-store .psk-fcard-cell{height:240px}
+  .lim-store .psk-fcard-cell.is-lead{height:340px}
+  .lim-store .psk-fcard-copy{padding:0 16px 12px}
+  .lim-store .psk-fcard-tag{left:16px}
+  .lim-store .psk-band{min-height:56px;padding:10px 16px}
+  .lim-store .psk-band-logo{width:32px;height:32px}
+  .lim-store .psk-band-logo .bgp-product-logo,.lim-store .psk-band-logo img{width:24px;height:24px}
+  .lim-store .psk-cbanner{height:200px}
+  .lim-store .psk-cbanner .psk-fcard-copy{padding:0 16px 16px}
+}
+@media (max-width:639px){
+  .lim-store .psk-toppick-logo{width:40px;height:40px;border-radius:var(--radius-lg)}
+  .lim-store .bgp-listing-art .psk-toppick-logo .bgp-product-logo,.lim-store .bgp-listing-art .psk-toppick-logo .bgp-product-logo img{width:30px;height:30px}
+}

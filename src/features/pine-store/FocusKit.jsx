@@ -1,0 +1,109 @@
+// Focus cards layout: the components it adds (design harness, section 7, "Focus cards").
+// Shared pieces stay in PineStoreKit: page header, solution row, offer badge, side panel, compare.
+import { Check, ChevronRight } from 'reicon-react'
+import { Logo } from '../merchant-marketplace/BusinessGrowthPlan'
+import './tokens.css'
+import './kit.css'
+import './focus.css'
+
+const images = import.meta.glob('../../assets/focus/*.jpg', { eager: true, import: 'default' })
+export const focusImage = id => images[`../../assets/focus/${id}.jpg`]
+
+const cx = (...names) => names.filter(Boolean).join(' ')
+
+// F1. Glass tag: the frosted pill from the Figma product card. Only ever sits on an image.
+export const GlassTag = ({ children, small, className }) =>
+  <span className={cx('psk-glass', small && 'psk-glass--sm', className)}>{children}</span>
+
+// F2. Landing image card. Tap anywhere to pick. Glass check top right, optional glass tag.
+export function ImageChallengeCard({ id, title, line, tag, selected = false, disabled = false, onToggle }) {
+  return <li className="psk-icard-cell">
+    <button type="button" className={cx('psk-icard', selected && 'is-selected', disabled && 'is-disabled')}
+      aria-pressed={selected} aria-disabled={disabled || undefined} onClick={() => onToggle?.(id)}>
+      <span className="psk-icard-img" style={{ backgroundImage: `url(${focusImage(id)})` }}>
+        <span className="psk-gcheck" aria-hidden="true"><Check size={16} /></span>
+        {tag && <GlassTag small>{tag}</GlassTag>}
+      </span>
+      <span className="psk-icard-copy">
+        <span className="psk-card-title">{title}</span>
+        {line && <span className="psk-body psk-muted psk-icard-line">{line}</span>}
+      </span>
+    </button>
+  </li>
+}
+
+export const ImageCardGrid = ({ children, collapsed }) =>
+  <ul className={cx('psk-icards', collapsed && 'psk-icards--collapsed')}>{children}</ul>
+
+// F3. Focus card on plan home. The whole card opens the challenge. Logos only signal that
+// there are several solutions inside; they are not buttons.
+export function FocusCard({ id, eyebrow, outcome, logos = [], more = 0, lead = false, onOpen }) {
+  const [plain, highlight] = outcome
+  return <li className={cx('psk-fcard-cell', lead && 'is-lead')}>
+    <button type="button" className={cx('psk-fcard', lead && 'is-lead')} onClick={() => onOpen?.(id)}
+      aria-label={`${lead ? 'Start here. ' : ''}${eyebrow}. ${plain} ${highlight}. ${logos.length + more} solutions`}>
+      <span className="psk-fcard-img" style={{ backgroundImage: `url(${focusImage(id)})` }} aria-hidden="true" />
+      <span className="psk-fcard-scrim" aria-hidden="true" />
+      {lead && <GlassTag className="psk-fcard-tag">Start here</GlassTag>}
+      <span className="psk-fcard-copy">
+        <span className="psk-fcard-eyebrow">{eyebrow}</span>
+        <span className={cx('psk-fcard-title', lead ? 'psk-display' : 'psk-title')}>{plain} <em>{highlight}</em></span>
+      </span>
+      <span className="psk-band" aria-hidden="true">
+        {logos.map(logo => <span key={logo} className="psk-band-logo"><Logo logo={logo} /></span>)}
+        {more > 0 && <span className="psk-band-more">+{more}</span>}
+        <ChevronRight className="psk-band-chev" size={20} />
+      </span>
+    </button>
+  </li>
+}
+
+// F4. Plan home grid: Start here full width, then wide + narrow. 1 to 3 cards.
+export function FocusGrid({ children }) {
+  const count = Array.isArray(children) ? children.filter(Boolean).length : 1
+  return <ul className={`psk-fgrid psk-fgrid--${count}`}>{children}</ul>
+}
+
+// F5. Challenge banner: the challenge and its outcome only, shorter than the card.
+export function ChallengeBanner({ id, eyebrow, outcome }) {
+  const [plain, highlight] = outcome
+  return <header className="psk-cbanner" style={{ backgroundImage: `url(${focusImage(id)})` }}>
+    <span className="psk-fcard-scrim" aria-hidden="true" />
+    <span className="psk-fcard-copy">
+      <span className="psk-fcard-eyebrow">{eyebrow}</span>
+      <h2 className="psk-fcard-title psk-title">{plain} <em>{highlight}</em></h2>
+    </span>
+  </header>
+}
+
+// F6. Solutions list inside a challenge: heading with Compare, then the PineOne listing rows.
+export function SolutionList({ title, onCompare, children }) {
+  return <section className="psk-slist" aria-labelledby="psk-slist-title">
+    <header className="psk-slist-head">
+      <h2 id="psk-slist-title" className="psk-h2">{title}</h2>
+      {onCompare && <button type="button" className="psk-link" onClick={onCompare}>Compare</button>}
+    </header>
+    <ul className="psk-slist-rows bgp-products">{children}</ul>
+  </section>
+}
+
+// F7. Experimental shelf below the challenge cards, App Store style. Switchable.
+export function PopularShelf({ items, onView, note = 'Sample data for the demo.' }) {
+  return <section className="psk-pshelf" aria-labelledby="psk-pshelf-title">
+    <h2 id="psk-pshelf-title" className="psk-h2">Popular with restaurants like yours <span className="psk-xtag">Experiment</span></h2>
+    <ul className="psk-pshelf-list">
+      {items.map(({ key, name, logo, challenge, line }) => <li key={key}>
+        <button type="button" className="psk-arow" onClick={() => onView?.(key)} aria-label={`${name}, for ${challenge}. View`}>
+          <span className="psk-arow-icon"><Logo logo={logo} /></span>
+          <span className="psk-arow-copy">
+            <span className="psk-caption">{challenge}</span>
+            <span className="psk-card-title psk-arow-name">{name}</span>
+            <span className="psk-body psk-muted psk-arow-line">{line}</span>
+          </span>
+          <span className="psk-arow-pill" aria-hidden="true">View</span>
+        </button>
+      </li>)}
+    </ul>
+    {note && <p className="psk-caption">{note}</p>}
+  </section>
+}
