@@ -7,8 +7,8 @@ import '../merchant-marketplace/osmosis-tokens.css'
 import '../merchant-marketplace/less-is-more.css'
 import '../merchant-marketplace/osmosis-overrides.css'
 import '../merchant-marketplace/marketplace-layouts.css'
-import { BuilderCard, PageHeader, ContextLine, ViewAll, PickButton, SolutionRow, SidePanel, CompareGrid } from './PineStoreKit'
-import { GlassTag, ImageChallengeCard, ImageCardGrid, FocusPickBar, FocusCard, FocusGrid, ChallengeBanner, SolutionList, PopularShelf, focusImage } from './FocusKit'
+import { PageHeader, ContextLine, ViewAll, PickButton, SolutionRow, SidePanel, CompareGrid } from './PineStoreKit'
+import { GlassTag, ImageChallengeCard, ImageCardGrid, FocusPickBar, FocusCard, FocusGrid, ChallengeBanner, SolutionList, PopularShelf, focusImage, FocusBuilder } from './FocusKit'
 import './sheet.css'
 
 const titles = {
@@ -105,7 +105,7 @@ function BuilderDemo() {
     const t = setTimeout(() => setStage(s => s + 1), 900)
     return () => clearTimeout(t)
   }, [stage])
-  return <BuilderCard items={builderItems} stage={Math.min(stage, builderItems.length)} />
+  return <FocusBuilder items={builderItems} stage={Math.min(stage, builderItems.length)} />
 }
 
 export default function FocusSheet() {
@@ -117,7 +117,7 @@ export default function FocusSheet() {
       <h1 className="psk-title">Components for review</h1>
       <p className="psk-body psk-muted">The new pieces for the Focus cards layout, in every state. Review at 360, 393, 768, 1024, 1280 and 1440. Images are sample imagery from the Figma references; all data is sample data.</p>
       <nav className="psk-sheet-nav" aria-label="Components">
-        {['f0', 'f1', 'f2', 's3', 'f3', 'f4', 'f5', 'f6', 'f7', 's1', 's2'].map(id => <a key={id} href={`#${id}`}>{id.toUpperCase()}</a>)}
+        {['f0', 'f1', 'f2', 'f2b', 'f3', 'f4', 'f5', 'f6', 'f7', 's1', 's2'].map(id => <a key={id} href={`#${id}`}>{id.toUpperCase()}</a>)}
       </nav>
     </header>
 
@@ -137,12 +137,12 @@ export default function FocusSheet() {
       <Frame height={760}><PickerDemo /></Frame>
     </Section>
 
-    <Section id="s3" shared title="Building your plan" states="first item, middle, done, live" notes="Shown right after Build my plan, before plan home. Same as Guided journey: the checklist on the gradient card with the round icon. Each picked challenge ticks off in turn, then it moves on to plan home by itself.">
-      <div className="psk-sheet-row psk-sheet-row--builder psk-sheet-row--two">
-        <div className="psk-sheet-state"><BuilderCard items={builderItems} stage={0} /><Label>First item</Label></div>
-        <div className="psk-sheet-state"><BuilderCard items={builderItems} stage={2} /><Label>Middle</Label></div>
-        <div className="psk-sheet-state"><BuilderCard items={builderItems} stage={3} /><Label>Done</Label></div>
-        <div className="psk-sheet-state"><BuilderDemo /><Label>Live</Label></div>
+    <Section id="f2b" title="Building your plan" states="first item, middle, done, live" notes="Shown right after Build my plan, before plan home. No card around it: it is the page, with a dot field rising from the bottom edge, full width. The Pine logo spins in the middle; each challenge shows its own image instead of an icon. Guided journey keeps its own builder.">
+      <Frame height={560}><BuilderDemo /></Frame>
+      <div className="psk-sheet-row psk-sheet-row--builder">
+        <div className="psk-sheet-state"><Frame height={520}><FocusBuilder items={builderItems} stage={0} /></Frame><Label>First item</Label></div>
+        <div className="psk-sheet-state"><Frame height={520}><FocusBuilder items={builderItems} stage={2} /></Frame><Label>Middle</Label></div>
+        <div className="psk-sheet-state"><Frame height={520}><FocusBuilder items={builderItems} stage={3} /></Frame><Label>Done</Label></div>
       </div>
     </Section>
 

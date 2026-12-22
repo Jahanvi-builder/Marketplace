@@ -5,6 +5,8 @@ import { Logo } from '../merchant-marketplace/BusinessGrowthPlan'
 import './tokens.css'
 import './kit.css'
 import './focus.css'
+import pineLogo from '../../assets/focus/pine-logo.svg'
+import dots from '../../assets/focus/dots.svg'
 
 const images = import.meta.glob('../../assets/focus/*.jpg', { eager: true, import: 'default' })
 export const focusImage = id => images[`../../assets/focus/${id}.jpg`]
@@ -116,5 +118,27 @@ export function PopularShelf({ items, onView, note }) {
       </li>)}
     </ul>
     {note && <p className="psk-caption">{note}</p>}
+  </section>
+}
+
+// F2b. Building your plan, Focus cards style. No card around it: the page itself, with a dot field
+// rising from the bottom edge. The Pine logo spins in the middle; each picked challenge shows its image.
+export function FocusBuilder({ items, stage }) {
+  const done = stage >= items.length
+  const state = index => index < stage ? 'done' : index === stage ? 'active' : 'waiting'
+  return <section className={cx('psk-fbuild', done && 'is-done')} aria-busy={!done} aria-labelledby="psk-fbuild-title">
+    <span className="psk-fbuild-dots" style={{ backgroundImage: `url(${dots})` }} aria-hidden="true" />
+    <span className="psk-fbuild-logo" aria-hidden="true">
+      <span className="psk-builder-ring" />
+      <img src={pineLogo} alt="" />
+    </span>
+    <h2 id="psk-fbuild-title" className="psk-h2" aria-live="polite">{done ? 'Your growth plan is ready' : 'Building your growth plan'}</h2>
+    <ul className="psk-fbuild-list">
+      {items.map(({ id, label }, index) => <li key={id} className={`is-${state(index)}`}>
+        <span className="psk-fbuild-img" style={{ backgroundImage: `url(${focusImage(id)})` }} aria-hidden="true" />
+        <span className="psk-fbuild-label">{label}</span>
+        <span className="psk-builder-mark">{state(index) === 'done' ? <Check size={14} aria-label="Done" /> : state(index) === 'active' ? <span className="psk-spinner" aria-hidden="true" /> : null}</span>
+      </li>)}
+    </ul>
   </section>
 }
