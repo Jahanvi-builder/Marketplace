@@ -155,7 +155,7 @@ export default function FocusSheet() {
       <div className="psk-sheet-card"><PageHeader sub title="Online orders" crumbs={[['Growth plan', () => {}], ['Online orders']]} onBack={() => {}} /></div>
     </Section>
 
-    <Section id="s2" shared title="Compare grid (Square, as built)" notes="Reached from Compare on the challenge page.">
+    <Section id="s2" shared title="Compare grid (Square, as built)" notes="Reached from Compare on the challenge page. On phones: header to selectors on white (sticky), details on the grey page, View details as a teal link, one thin line between sections.">
       <CompareGrid challenge={challenges.find(([id]) => id === 'orders')} chosen={['orders', 'customers', 'kitchen'].map(id => challenges.find(([c]) => c === id))} onOpenProduct={() => {}} />
     </Section>
   </div>

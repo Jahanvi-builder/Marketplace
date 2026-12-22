@@ -244,3 +244,19 @@
   .lim-store .psk-link{padding:12px;margin:-12px}
   .lim-store .psk-reveal-actions .psk-btn{height:44px}
 }
+
+/* C16 on phones (option A, 22 Dec): header to selectors on white, details on the grey page.
+   "View details" becomes a teal text link; sections split by one thin line; no lines between rows. */
+@media (max-width:767px){
+  .lim-store .bgp-cmpp-intro,.lim-store .bgp-cmpp-heads{background:var(--card);box-shadow:0 0 0 100vmax var(--card)}
+  .lim-store .bgp-cmpp-intro{clip-path:inset(-16px -100vmax 0 -100vmax)}
+  .lim-store .bgp-cmpp-heads{clip-path:inset(0 -100vmax -1px -100vmax);border-bottom:1px solid var(--border);padding-bottom:4px}
+  .lim-store .bgp-cmpp-head .lim-primary{justify-self:start;width:auto;height:44px;min-height:44px;padding:0;border:0;background:none;color:var(--primary);font-size:14px;font-weight:600;box-shadow:none}
+  .lim-store .bgp-cmpp-head .lim-primary::after{content:" ›"}
+  .lim-store .bgp-cmpp-head .lim-primary:hover{background:none;text-decoration:underline}
+  .lim-store .bgp-cmpp-group{padding-top:28px}
+  .lim-store .bgp-cmpp-group+.bgp-cmpp-group{margin-top:8px;border-top:1px solid var(--border)}
+  .lim-store .bgp-cmpp-group h3{margin-bottom:12px;font-size:18px;line-height:24px}
+  .lim-store .bgp-cmpp-row{padding:0 0 20px;border-bottom:0}
+  .lim-store .bgp-cmpp-label{margin-bottom:6px}
+}
