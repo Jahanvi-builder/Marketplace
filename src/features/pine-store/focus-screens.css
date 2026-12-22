@@ -113,3 +113,5 @@
 .lim-store .psk-pickbar-row .psk-btn{flex:1;min-width:0!important;width:auto!important}
 .lim-store .psk-pickbar-clear{flex:none;height:44px;padding:0 16px;border:0;border-radius:var(--radius-lg);background:none;color:var(--primary);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .lim-store .psk-pickbar-clear:active{background:var(--muted)}
+/* Phone: the challenge banner already names the challenge, so the top bar keeps only back and Guide (title stays for screen readers) */
+@media (max-width:1023px){.lim-store .psk-focus-store.is-step-challenge .ps-header #lim-page-title{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}
