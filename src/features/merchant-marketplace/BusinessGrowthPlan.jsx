@@ -254,6 +254,8 @@ export function ComparePage({ challenge, chosen, onOpenProduct, image }) {
         {/* A swap menu only helps when there are more tools than columns */}
         {products.length > columns.length ? <label className="bgp-cmpp-switch">
           <span className="sr-only">Tool {index + 1}</span>
+          {/* Phones show the full name (it wraps); the native menu sits over it to swap */}
+          <span className="bgp-cmpp-switch-name" aria-hidden="true">{name}</span>
           <select value={key} onChange={event => swap(index, event.target.value)}>
             {products.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
           </select>
