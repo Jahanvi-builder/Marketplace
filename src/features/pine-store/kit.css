@@ -260,3 +260,6 @@
   .lim-store .bgp-cmpp-row{padding:0 0 20px;border-bottom:0}
   .lim-store .bgp-cmpp-label{margin-bottom:6px}
 }
+/* C16 on desktop too: no lines between rows, one thin line between sections. */
+.lim-store .bgp-cmpp-row{border-bottom:0}
+.lim-store .bgp-cmpp-group+.bgp-cmpp-group{margin-top:8px;border-top:1px solid var(--border)}
