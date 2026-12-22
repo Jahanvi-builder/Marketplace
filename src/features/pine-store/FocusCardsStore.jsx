@@ -118,7 +118,7 @@ export default function FocusCardsStore({ onOpenProduct, onGuide, startedIds = [
       compare: { sub: true, title: 'Compare', crumbs: [...(single ? [] : [homeCrumb]), [label, () => setStep('challenge')], ['Compare']], back: () => setStep('challenge') },
     }[step]
 
-  return <div className={`psk-focus-store${header.sub ? '' : ' is-top'}`}>
+  return <div className={`psk-focus-store${header.sub ? '' : ' is-top'}${panel && !closing ? ' has-panel' : ''}`}>
     <StoreHeader sub={header.sub} title={header.title} crumbs={header.crumbs} onBack={header.back} action={header.action} titleRef={title} onGuide={onGuide} />
     {step === 'landing' && <Landing selected={selected} setSelected={setSelected} onBuild={build} />}
     {step === 'building' && <Building picked={picked} onDone={() => setStep(picked.length === 1 ? 'challenge' : 'plan')} />}

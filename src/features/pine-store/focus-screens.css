@@ -7,30 +7,22 @@
 /* Builder: the page itself, tall enough that the dot field sits on the bottom edge */
 .lim-store .psk-fscreen--build{min-height:calc(100dvh - 140px);padding:0}
 .lim-store .psk-fscreen--build .psk-fbuild{flex:1}
-/* The top-level landing keeps the floating bottom bar below 1024, so the pick bar sits above it */
+@media (max-width:1023px){.lim-store .psk-fscreen--build{min-height:calc(100dvh - 56px)}}
+/* Pick bar: part of the page flow and sticky at the bottom on every width, so the page ends right
+   after the last card (no empty scroll) and the bar is always in view while picking. */
+.lim-store .psk-fscreen--landing{padding-bottom:0}
+.lim-store .psk-fscreen--landing .psk-focus-pick{position:sticky;bottom:0;z-index:3;margin:0 calc(-1 * var(--psk-page))}
+.lim-store .psk-fscreen--landing .psk-focus-pick .psk-pickbar{position:static;gap:8px;padding:16px var(--psk-page) 20px;border:0;background:#fff;box-shadow:0 -16px 16px -2px #fff}
+/* Phones, top level: the pick bar carries 96px of white at its foot for the floating bottom bar to sit on,
+   so the button stays above it and no cards peek through. */
 @media (max-width:1023px){
-  .lim-store .psk-focus-store.is-top{--psk-shell-bottom:96px}
-  .lim-store .psk-focus-store.is-top .psk-fscreen--landing{padding-bottom:180px}
-  .lim-store .psk-fscreen--landing{padding-bottom:110px}
-  .lim-store .psk-fscreen--build{min-height:calc(100dvh - 56px)}
-}
-/* Desktop: the pick bar stays in view at the bottom of the page while the cards scroll */
-@media (min-width:1024px){
-  .lim-store .psk-fscreen--landing .psk-focus-pick{position:sticky;bottom:0;z-index:3;margin-top:-24px}
-  .lim-store .psk-fscreen--landing .psk-focus-pick .psk-pickbar{position:static;padding:24px 0 20px;background:linear-gradient(180deg,rgb(255 255 255 / 0),#fff 45%)}
-  .lim-store .psk-fscreen--landing{padding-bottom:0}
-}
-@media (max-width:1023px){.lim-store .psk-fscreen .bgp-cmpp-head .lim-primary{min-height:44px;height:44px}}
-/* The store page is white in the app, so the pick bar fades to white, not to the grey token */
-@media (max-width:1023px){.lim-store .psk-fscreen--landing .psk-focus-pick .psk-pickbar{background:linear-gradient(180deg,rgb(255 255 255 / 0),#fff 40%)}}
-/* Phones: the pick bar is a solid white strip with room above and below, so the button and the limit note always read.
-   On the top-level landing it runs under the floating bottom bar, so no cards peek between them. */
-@media (max-width:1023px){
-  .lim-store .psk-fscreen--landing .psk-focus-pick .psk-pickbar{gap:8px;padding:16px var(--psk-page) calc(16px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -12px 16px -4px rgb(255 255 255 / .95)}
-  .lim-store .psk-focus-store.is-top .psk-fscreen--landing .psk-focus-pick .psk-pickbar{bottom:0;padding-bottom:calc(96px + 8px + env(safe-area-inset-bottom))}
+  .main-panel:has(.psk-focus-store.is-top .psk-fscreen--landing){padding-bottom:0}
+  .lim-store .psk-focus-store.is-top .psk-fscreen--landing .psk-focus-pick .psk-pickbar{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .lim-store .psk-focus-store.is-top{--psk-shell-bottom:0px}
-  .lim-store .psk-focus-store.is-top .psk-fscreen--landing{padding-bottom:220px}
 }
+/* Disabled pick button reads as a solid, calm button, not a faded teal one */
+.lim-store .psk-focus-pick .psk-btn:disabled{opacity:1;background:var(--muted);color:var(--muted-foreground);box-shadow:none}
+@media (max-width:1023px){.lim-store .psk-fscreen .bgp-cmpp-head .lim-primary{min-height:44px;height:44px}}
 /* Challenge page: sections spaced out so the page breathes and fills the screen */
 .lim-store .psk-fscreen--challenge{gap:48px;padding-top:24px;padding-bottom:48px}
 .lim-store .psk-fscreen--challenge .psk-slist{gap:24px}
@@ -48,3 +40,16 @@
   .lim-store .psk-focus-store .ps-header.has-action .ps-action{height:44px;padding:0 14px;border-radius:var(--radius-full,999px);background:var(--card)}
   .lim-store .psk-focus-store .ps-header.has-action + .psk-fscreen{padding-top:16px}
 }
+.lim-store .psk-focus-pick .psk-pickbar-note:empty{display:none}
+/* Web: the quick look splits the page (menu | page | panel) instead of covering it, so nothing is cut off */
+@media (min-width:1280px){
+  .lim-store .psk-focus-store{transition:padding-right var(--psk-overlay,.25s) var(--psk-ease,ease)}
+  .lim-store .psk-focus-store.has-panel{padding-right:400px}
+}
+/* Smaller web widths have no room to split, so the panel sits over a dimmed page instead */
+@media (min-width:1024px) and (max-width:1279px){
+  .lim-store .psk-focus-store.has-panel::after{content:"";position:fixed;inset:0;z-index:39;background:rgb(0 0 0 / .24)}
+}
+/* Tool rows size to the space they get (two columns only when each row has ~380px),
+   so they reflow cleanly when the quick look takes part of the page */
+.lim-store .psk-slist .psk-slist-rows.bgp-products{grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}
