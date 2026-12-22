@@ -90,7 +90,7 @@ export function SolutionList({ title, onCompare, children }) {
 // F7. Experimental shelf below the challenge cards, App Store style. Switchable.
 export function PopularShelf({ items, onView, note = 'Sample data for the demo.' }) {
   return <section className="psk-pshelf" aria-labelledby="psk-pshelf-title">
-    <h2 id="psk-pshelf-title" className="psk-h2">Popular with restaurants like yours <span className="psk-xtag">Experiment</span></h2>
+    <h2 id="psk-pshelf-title" className="psk-h2">Popular with restaurants like yours</h2>
     <ul className="psk-pshelf-list">
       {items.map(({ key, name, logo, challenge, line }) => <li key={key}>
         <button type="button" className="psk-arow" onClick={() => onView?.(key)} aria-label={`${name}, for ${challenge}. View`}>

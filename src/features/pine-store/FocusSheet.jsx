@@ -146,7 +146,7 @@ export default function FocusSheet() {
         {panel && <SidePanel product={panel} facts={facts(panel[0])} onRequest={() => {}} onFullPage={() => {}} onClose={() => setPanel(null)} />}</Frame>
     </Section>
 
-    <Section id="f7" title="Popular shelf (experiment)" states="rows: default, hover, pressed, focus" notes="Sits below the fold on plan home, after the challenge cards. One product per challenge, 3 rows at most. Marked Experiment and labelled sample data; the claim needs real usage data before launch. View opens the quick look. Try it.">
+    <Section id="f7" title="Popular shelf (experiment)" states="rows: default, hover, pressed, focus" notes="Sits below the fold on plan home, after the challenge cards. One product per challenge, 3 rows at most. No tag on screen; labelled sample data; the claim needs real usage data before launch. View opens the quick look. Try it.">
       <Frame height={460}><QuickLookDemo /></Frame>
     </Section>
 
