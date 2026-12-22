@@ -54,7 +54,7 @@ function Landing({ selected, setSelected, onBuild, editing }) {
   return <div className="psk-fscreen psk-fscreen--landing">
     <div className="psk-fscreen-introrow">
       <div className="psk-fscreen-intro">
-        <h2 className="psk-display">What’s slowing your <span className="psk-hl">restaurant down?</span></h2>
+        <h2 className="psk-display">What’s slowing your <span className="psk-hl-line"><span className="psk-hl">restaurant</span> down?</span></h2>
         <p className="psk-body psk-muted">{editing ? 'Change your picks and your plan updates to match.' : 'Pick up to 3 and we’ll build a plan around them.'}</p>
       </div>
       {/* Web: the button sits beside the heading, where the eye already is */}

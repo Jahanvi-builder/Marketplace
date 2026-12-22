@@ -46,4 +46,4 @@
 }
 /* Display heading highlight: the key words in light teal; on phones they start their own line */
 .lim-store .psk-display .psk-hl{color:var(--psk-highlight)}
-@media (max-width:639px){.lim-store .psk-display .psk-hl{display:block}}
+@media (max-width:639px){.lim-store .psk-display .psk-hl-line{display:block}}
