@@ -32,7 +32,7 @@
   .psk-frame-page .psk-pickbar{position:sticky;left:auto;right:auto;margin:0 calc(var(--psk-page) * -1) calc(var(--psk-page) * -1);padding:12px var(--psk-page)}
   .psk-frame .psk-split .psk-photo{height:140px}
   .psk-sheet-behind{max-width:none}
-  .psk-sheet-row--builder{grid-template-columns:minmax(0,1fr)}
+  .psk-sheet-row--builder,.psk-sheet-row--buttons{grid-template-columns:minmax(0,1fr)}
   .psk-frame .psk-overlay--side{inset:0}
 }
 @media (max-width:639px){
