@@ -87,3 +87,8 @@
   /* Room above the sticky product heads so the badges and dropdowns never touch the top bar */
   .lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-heads{padding-top:20px;padding-bottom:12px}
 }
+/* Phones: the app's white fade above the bottom bar would wash over the Build button,
+   so it is switched off on the picker; the pick bar's own white strip does that job */
+@media (max-width:1023px){
+  .app-shell:has(.psk-fscreen--landing .psk-focus-pick--bottom) .m-bottom-fade{display:none}
+}
