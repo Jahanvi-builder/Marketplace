@@ -75,3 +75,15 @@
 .lim-store .psk-focus-pick--top .psk-pickbar-note{margin:0;text-align:right}
 @media (max-width:1023px){.lim-store .psk-focus-pick--top{display:none}}
 @media (min-width:1024px){.lim-store .psk-focus-pick--bottom{display:none}}
+/* Web: the limit note sits beside the button, to its left (her call, Dec 22) */
+.lim-store .psk-fscreen--landing .psk-focus-pick--top .psk-pickbar{flex-direction:row;align-items:center;gap:16px}
+/* Phones: a little more room between sections on plan home and challenge pages */
+@media (max-width:1023px){
+  .lim-store .psk-focus-store .psk-fscreen:not(.psk-fscreen--landing):not(.psk-fscreen--build){gap:40px}
+}
+/* Compare (her rule): no lines between rows, one thin line between sections, on every width */
+.lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-row{border-bottom:0}
+@media (max-width:1023px){
+  /* Room above the sticky product heads so the badges and dropdowns never touch the top bar */
+  .lim-store .psk-fscreen .bgp-cmpp .bgp-cmpp-heads{padding-top:20px;padding-bottom:12px}
+}
