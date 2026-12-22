@@ -101,8 +101,8 @@ const builderItems = ['orders', 'customers', 'kitchen'].map(id => { const c = ch
 function BuilderDemo() {
   const [stage, setStage] = useState(0)
   useEffect(() => {
-    if (stage > builderItems.length + 2) { const t = setTimeout(() => setStage(0), 400); return () => clearTimeout(t) }
-    const t = setTimeout(() => setStage(s => s + 1), 900)
+    if (stage > builderItems.length + 2) { const t = setTimeout(() => setStage(0), 1200); return () => clearTimeout(t) }
+    const t = setTimeout(() => setStage(s => s + 1), 1400)
     return () => clearTimeout(t)
   }, [stage])
   return <FocusBuilder items={builderItems} stage={Math.min(stage, builderItems.length)} />

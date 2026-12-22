@@ -129,10 +129,13 @@ export function FocusBuilder({ items, stage }) {
   return <section className={cx('psk-fbuild', done && 'is-done')} aria-busy={!done} aria-labelledby="psk-fbuild-title">
     <span className="psk-fbuild-dots" style={{ backgroundImage: `url(${dots})` }} aria-hidden="true" />
     <span className="psk-fbuild-logo" aria-hidden="true">
-      <span className="psk-builder-ring" />
+      <svg className="psk-fbuild-ring" viewBox="0 0 76 76"><circle cx="38" cy="38" r="35" /><circle cx="38" cy="38" r="35" pathLength="100" style={{ strokeDashoffset: 100 - Math.max(6, (Math.min(stage + 0.5, items.length) / items.length) * 100) * (done ? 1 : 0.92) }} /></svg>
       <img src={pineLogo} alt="" />
     </span>
-    <h2 id="psk-fbuild-title" className="psk-h2" aria-live="polite">{done ? 'Your growth plan is ready' : 'Building your growth plan'}</h2>
+    <h2 id="psk-fbuild-title" className="psk-h2 psk-fbuild-title" aria-live="polite">
+      <span className={cx(!done && 'is-on')}>Building your growth plan</span>
+      <span className={cx(done && 'is-on')}>Your growth plan is ready</span>
+    </h2>
     <ul className="psk-fbuild-list">
       {items.map(({ id, label }, index) => <li key={id} className={`is-${state(index)}`}>
         <span className="psk-fbuild-img" style={{ backgroundImage: `url(${focusImage(id)})` }} aria-hidden="true" />
