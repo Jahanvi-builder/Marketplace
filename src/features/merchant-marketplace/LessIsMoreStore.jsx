@@ -7,6 +7,7 @@ import play from '../../assets/figma/growth-plan/4da34.svg'
 import campaign from '../../assets/figma/growth-plan/0243f.svg'
 import meta from '../../assets/figma/visual-store/096de.png'
 import BusinessGrowthPlan from './BusinessGrowthPlan'
+import FocusCardsStore from '../pine-store/FocusCardsStore'
 import './osmosis-tokens.css'
 import './less-is-more.css'
 import './osmosis-overrides.css'
@@ -53,6 +54,8 @@ export default function LessIsMoreStore({ onOpenProduct, onGuide, lookupProduct,
   useEffect(() => {
     if (planning) document.getElementById('lim-page-title')?.focus()
   }, [planning])
+
+  if (landing === 'focus') return <div className="lim-store"><FocusCardsStore onOpenProduct={onOpenProduct} onGuide={onGuide} startedIds={startedIds} /></div>
 
   return <div className="lim-store">
     {planning

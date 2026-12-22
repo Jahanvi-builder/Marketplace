@@ -1,0 +1,23 @@
+/* Focus cards screens inside the PineOne shell */
+.lim-store .psk-fscreen{display:flex;flex-direction:column;gap:var(--psk-section);padding:var(--psk-page);padding-top:8px}
+.lim-store .psk-fscreen-intro{display:flex;flex-direction:column;gap:8px}
+.lim-store .psk-fscreen-intro h2{margin:0}
+.lim-store .psk-fscreen-intro p{margin:0}
+.lim-store .psk-fscreen--landing{gap:24px}
+/* Builder: the page itself, tall enough that the dot field sits on the bottom edge */
+.lim-store .psk-fscreen--build{min-height:calc(100dvh - 140px);padding:0}
+.lim-store .psk-fscreen--build .psk-fbuild{flex:1}
+/* The top-level landing keeps the floating bottom bar below 1024, so the pick bar sits above it */
+@media (max-width:1023px){
+  .lim-store .psk-focus-store.is-top{--psk-shell-bottom:96px}
+  .lim-store .psk-focus-store.is-top .psk-fscreen--landing{padding-bottom:180px}
+  .lim-store .psk-fscreen--landing{padding-bottom:110px}
+  .lim-store .psk-fscreen--build{min-height:calc(100dvh - 56px)}
+}
+/* Desktop: the pick bar stays in view at the bottom of the page while the cards scroll */
+@media (min-width:1024px){
+  .lim-store .psk-fscreen--landing .psk-focus-pick{position:sticky;bottom:0;z-index:3;margin-top:-24px}
+  .lim-store .psk-fscreen--landing .psk-focus-pick .psk-pickbar{position:static;padding:24px 0 20px;background:linear-gradient(180deg,rgb(248 248 246 / 0),var(--background) 45%)}
+  .lim-store .psk-fscreen--landing{padding-bottom:0}
+}
+@media (max-width:1023px){.lim-store .psk-fscreen .bgp-cmpp-head .lim-primary{min-height:44px;height:44px}}
