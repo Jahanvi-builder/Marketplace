@@ -263,3 +263,5 @@
 /* C16 on desktop too: no lines between rows, one thin line between sections. */
 .lim-store .bgp-cmpp-row{border-bottom:0}
 .lim-store .bgp-cmpp-group+.bgp-cmpp-group{margin-top:8px;border-top:1px solid var(--border)}
+/* Quick look: what happens after the merchant asks for a callback */
+.lim-store .psk-panel-done{margin:0 0 16px;padding:12px 14px;border-radius:10px;background:var(--secondary);color:var(--secondary-foreground);font-size:14px;line-height:20px}

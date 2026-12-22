@@ -21,12 +21,12 @@ export const challenges = [
 ]
 
 const catalog = {
-  'petpooja-pos': ['Petpooja - Restaurant manager', 'Send orders straight to the kitchen and track ingredient stock from your POS.', '0c6f1.png', 'First month Free'],
+  'petpooja-pos': ['Petpooja - Restaurant manager', 'Send orders straight to the kitchen and track ingredient stock from your POS.', '0c6f1.png', 'First month free'],
   pagarbook: ['PagarBook', 'Plan shifts, track attendance, and use staff hours to run payroll.', 'e6d42.png', 'Free'],
   restroworks: ['Restroworks', 'Manage recipes, ingredient stock, and kitchen orders in one system.', 'b7d8f.png', 'Paid'],
-  'google-ads': ['Google Ads for Business', 'Reach people searching for restaurants like yours on Google Search and Maps.', '9c031.png', 'First month Free'],
+  'google-ads': ['Google Ads for Business', 'Reach people searching for restaurants like yours on Google Search and Maps.', '9c031.png', 'First month free'],
   'meta-ads': ['Meta Ads', 'Promote your menu and offers to nearby diners on Instagram and Facebook.', 'meta', 'Free'],
-  urbanpiper: ['UrbanPiper', 'Send delivery orders straight into your existing POS.', '9e9fc.png', 'First month Free'],
+  urbanpiper: ['UrbanPiper', 'Send delivery orders straight into your existing POS.', '9e9fc.png', 'First month free'],
   'petpooja-orders': ['Petpooja - Online Order Management', 'Handle Swiggy and Zomato orders from the same POS you use for billing.', '0c6f1.png', 'Free'],
   limetray: ['LimeTray Merge', 'Bring delivery orders into your POS and update menus from one place.', '64929.png', 'Free'],
   shipping: ['Shiprocket', 'Coordinate deliveries and keep track of your orders.', '1779f.png', 'Custom pricing'],
@@ -242,21 +242,21 @@ export function ComparePage({ challenge, chosen, onOpenProduct }) {
   return <section className="bgp-cmpp" aria-labelledby="bgp-cmpp-title" style={{ '--cols': columns.length }}>
     <header className="bgp-cmpp-intro">
       <h2 id="bgp-cmpp-title">{label}</h2>
-      <p>{products.length} solutions for this challenge. Use the dropdowns to swap one in.</p>
+      <p>{products.length > columns.length ? `Showing ${columns.length} of ${products.length} tools. Use the menus to swap one in.` : `${products.length} tools for this challenge.`}</p>
     </header>
-    <div className="bgp-cmpp-heads" role="group" aria-label="Solutions being compared">
+    <div className="bgp-cmpp-heads" role="group" aria-label="Tools being compared">
       <span className="bgp-cmpp-gutter" aria-hidden="true" />
       {columns.map(([key, name, summary, logo], index) => <div key={index} className="bgp-cmpp-head">
         <span className="bgp-cmpp-art"><Logo logo={logo} /></span>
         <label className="bgp-cmpp-switch">
-          <span className="sr-only">Solution {index + 1}</span>
+          <span className="sr-only">Tool {index + 1}</span>
           <select value={key} onChange={event => swap(index, event.target.value)}>
             {products.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
           </select>
           <ChevronDown size={16} aria-hidden="true" />
         </label>
         <p>{summary}</p>
-        <button className="lim-primary" onClick={() => onOpenProduct(key, 'compare')}>View details</button>
+        <button className="lim-primary" onClick={() => onOpenProduct(key, 'compare')}>Full details</button>
       </div>)}
     </div>
     {groups.map(([title, rows]) => <div key={title} className="bgp-cmpp-group" role="table" aria-label={title}>
@@ -266,7 +266,7 @@ export function ComparePage({ challenge, chosen, onOpenProduct }) {
         {columns.map((product, index) => <span key={index} className="bgp-cmpp-cell" role="cell" data-label={rowLabel}>{value(product)}</span>)}
       </div>)}
     </div>)}
-    <p className="bgp-cmpp-note">All details on this page are sample data for the demo.</p>
+    <p className="bgp-cmpp-note">Details on this page are sample data for the demo.</p>
   </section>
 }
 

@@ -5,13 +5,13 @@ export const focusOrder = ['orders', 'customers', 'kitchen', 'staff', 'waste', '
 export const focusTitles = {
   orders: ['Manage online orders', 'All your delivery apps in one place'],
   customers: ['Attract new customers', 'More people through your door'],
-  kitchen: ['Run kitchen more efficiently', 'Fewer mistakes, faster tickets'],
-  staff: ['Hire and retain staff', 'Plan shifts and pay with ease'],
-  waste: ['Manage food wastage', 'Better stock, less waste'],
+  kitchen: ['Run your kitchen more efficiently', 'Fewer mistakes, faster tickets'],
+  staff: ['Manage your staff', 'Plan shifts and pay on time'],
+  waste: ['Cut food waste', 'Order only what you use'],
   posters: ['Create banners and posters', 'Eye-catching ads in minutes'],
   bookings: ['Get more table bookings', 'Fill tables on slow nights'],
   stock: ['Keep track of ingredient stock', 'Know what to reorder'],
-  dispatch: ['Keep up with delivery pickups', 'Riders on time, every time'],
+  dispatch: ['Keep up with delivery pickups', 'Riders ready when orders are'],
 }
 
 // Short name used as the eyebrow on cards and banners, and in the context line.

@@ -186,7 +186,7 @@ export function FactRow({ label, children, open }) {
 }
 
 // C14. Product quick look. 400px from the right from 1024px; a full-screen sheet below.
-export function SidePanel({ product, facts = [], requested = false, closing = false, onRequest, onFullPage, onClose }) {
+export function SidePanel({ product, facts = [], action = { label: 'Request a callback', done: 'Requested' }, requested = false, closing = false, onRequest, onFullPage, onClose }) {
   const [key, name, summary, logo, offer] = product
   const close = useRef(null)
   useOverlay(onClose, close)
@@ -201,13 +201,14 @@ export function SidePanel({ product, facts = [], requested = false, closing = fa
         <p className="psk-body">{summary}</p>
         <p className="psk-panel-meta">
           <span className="bgp-listing-users"><Users size={12} aria-hidden="true" /></span>{activeUsers(key)} active users
-          {requested ? <StartedChip>Requested</StartedChip> : <OfferBadge>{offer}</OfferBadge>}
+          {requested ? <StartedChip>{action.done}</StartedChip> : <OfferBadge>{offer}</OfferBadge>}
         </p>
+        {requested && action.note && <p className="psk-panel-done" role="status">{action.note}</p>}
         <div className="psk-facts">{facts.map(([label, value, open]) => <FactRow key={label} label={label} open={open}>{value}</FactRow>)}</div>
       </div>
       <footer className="psk-panel-foot">
-        <Button variant="secondary" onClick={() => onFullPage(key)}>More details</Button>
-        <Button disabled={requested} onClick={() => onRequest(key)}>{requested ? 'Requested' : 'Request a callback'}</Button>
+        <Button variant="secondary" onClick={() => onFullPage(key)}>Full details</Button>
+        <Button disabled={requested} onClick={() => onRequest(key)}>{requested ? action.done : action.label}</Button>
       </footer>
     </aside>
   </div>
