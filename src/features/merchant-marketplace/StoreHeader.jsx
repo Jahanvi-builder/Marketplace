@@ -6,9 +6,9 @@ export const merchantProfile = { type: 'Restaurant', area: 'Mehrauli', device: '
 
 // Same page header as the rest of PineOne: title, a muted facts row, Ask Guide top right.
 // Subpages add a back button and breadcrumbs above the title.
-export default function StoreHeader({ title, crumbs, onBack, titleRef, onGuide, sub = false, action }) {
+export default function StoreHeader({ title, crumbs, onBack, titleRef, onGuide, sub = false, action, hideGuide = false }) {
   const guide = () => onGuide ? onGuide('Help me grow my restaurant') : window.dispatchEvent(new CustomEvent('guide:open'))
-  const guideButton = <button className="ps-guide" aria-label="Ask Guide" onClick={guide}><img src={guideLogo} alt="" /><span>Ask Guide</span></button>
+  const guideButton = hideGuide ? null : <button className="ps-guide" aria-label="Ask Guide" onClick={guide}><img src={guideLogo} alt="" /><span>Ask Guide</span></button>
 
   // Subpages: one row. Back, where you are, Ask Guide. The page name is the last breadcrumb.
   if (sub) return <header className="ps-header ps-header--sub bgp-header">

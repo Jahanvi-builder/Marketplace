@@ -1,3 +1,6 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter";
+@import "../features/guide-kit/guide-theme.css";
 
 @import "../design-system/tokens.css";

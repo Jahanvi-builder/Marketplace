@@ -6,7 +6,10 @@ import './styles/index.css'
 // ?sheet=components opens the Growth plan component sheet; ?sheet=focus the Focus cards one.
 const wantsSheet = import.meta.env.VITE_SHEET === '1' || /sheet=components/.test(window.location.search + window.location.hash)
 const wantsFocusSheet = import.meta.env.VITE_SHEET === 'focus' || /sheet=focus/.test(window.location.search + window.location.hash)
-const ComponentSheet = wantsFocusSheet
+const wantsGuideSheet = /sheet=guide/.test(window.location.search + window.location.hash)
+const ComponentSheet = wantsGuideSheet
+  ? (await import('./features/guide-kit/GuideSheet.tsx')).default
+  : wantsFocusSheet
   ? (await import('./features/pine-store/FocusSheet.jsx')).default
   : wantsSheet ? (await import('./features/pine-store/ComponentSheet.jsx')).default : null
 

@@ -1,0 +1,261 @@
+/* Guide kit: PineOne (Pine-one repo) tokens and Guide styles, scoped to .pine-guide so the Store keeps its own. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-payout-surface: var(--payout-surface);
+}
+.pine-guide {
+  --primary: oklch(0.423 0.072 193.5); /* Pine Labs teal #005A59 */
+  --accent: oklch(0.966 0.005 106.498);
+  --background: oklch(0.978 0.003 106.5);
+  --border: oklch(0.93 0.007 106.529);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.153 0.006 107.118);
+  --destructive: oklch(0.577 0.215 27.325);
+  --destructive-foreground: oklch(0.971 0.013 17.38);
+  --accent-foreground: oklch(0.228 0.013 107.388);
+  --foreground: oklch(0.153 0.006 107.118);
+  --input: oklch(0.93 0.007 106.529);
+  --muted: oklch(0.966 0.005 106.498);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.153 0.006 107.118);
+  --primary-foreground: oklch(0.988 0.003 106.448);
+  --ring: oklch(0.737 0.021 106.906);
+  --secondary: oklch(0.966 0.08 118.4); /* tint of Pine Labs lime #BBF500 */
+  --secondary-foreground: oklch(0.228 0.013 107.388);
+  --muted-foreground: oklch(0.58 0.031 107.327);
+  --chart-1: oklch(0.553 0.174 38.402);
+  --chart-2: oklch(0.514 0.198 16.935);
+  --chart-3: oklch(0.518 0.226 323.949);
+  --chart-4: oklch(0.511 0.086 186.391);
+  --chart-5: oklch(0.457 0.215 277.023);
+  --sidebar: oklch(0.988 0.003 106.448);
+  --sidebar-foreground: oklch(0.153 0.006 107.118);
+  --sidebar-primary: oklch(0.228 0.013 107.388);
+  --sidebar-primary-foreground: oklch(0.988 0.003 106.448);
+  --sidebar-accent: oklch(0.966 0.005 106.498);
+  --sidebar-accent-foreground: oklch(0.228 0.013 107.388);
+  --sidebar-border: oklch(0.93 0.007 106.529);
+  --sidebar-ring: oklch(0.737 0.021 106.906);
+  --payout-surface: oklch(0.968 0.01 216.5);
+  /* PineOne loads Inter as a web font; Guide does the same so it never falls back to a system font. */
+  --font-sans: "Inter Variable", "Inter", sans-serif;
+  --font-serif: "Sentient", serif;
+  --font-mono: "Geist Mono", monospace;
+  --radius-sm: 0.375rem;
+  --radius-xs: 0.25rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.75rem;
+  --radius-md: 0.5rem;
+  --radius-2xl: 1.125rem;
+  --radius-3xl: 1.625rem;
+  --radius-4xl: 2rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.43;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.56;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.33;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.33;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 1.11;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 1.2;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 1;
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 1;
+  --text-7xl: 4.5rem;
+  --text-7xl--line-height: 1;
+  --text-8xl: 6rem;
+  --text-8xl--line-height: 1;
+  --text-9xl: 8rem;
+  --text-9xl--line-height: 1;
+  --font-weight-thin: 100;
+  --font-weight-extralight: 200;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+  --blur-xs: 4px;
+  --blur-sm: 8px;
+  --blur-md: 12px;
+  --blur-lg: 16px;
+  --blur-xl: 24px;
+  --blur-2xl: 40px;
+  --blur-3xl: 64px;
+  --shadow-2xs: 0 1px 0 0 oklch(0.228 0.013 107.388 / 0.05);
+  --shadow-xs: 0 1px 2px 0 oklch(0.228 0.013 107.388 / 0.05);
+  --shadow-sm:
+    0 1px 3px 0 oklch(0.228 0.013 107.388 / 0.1),
+    0 1px 2px -1px oklch(0.228 0.013 107.388 / 0.1);
+  --shadow-md:
+    0 4px 6px -1px oklch(0.228 0.013 107.388 / 0.1),
+    0 2px 4px -2px oklch(0.228 0.013 107.388 / 0.1);
+  --shadow-lg:
+    0 10px 15px -3px oklch(0.228 0.013 107.388 / 0.1),
+    0 4px 6px -4px oklch(0.228 0.013 107.388 / 0.1);
+  --shadow-xl:
+    0 20px 25px -5px oklch(0.228 0.013 107.388 / 0.1),
+    0 8px 10px -6px oklch(0.228 0.013 107.388 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px oklch(0.228 0.013 107.388 / 0.25);
+  --drop-shadow-xs: 0 1px 1px 0 oklch(0 0 0 / 0.05);
+  --drop-shadow-sm: 0 1px 2px 0 oklch(0 0 0 / 0.15);
+  --drop-shadow-md: 0 3px 3px 0 oklch(0 0 0 / 0.12);
+  --drop-shadow-lg: 0 4px 4px 0 oklch(0 0 0 / 0.15);
+  --drop-shadow-xl: 0 9px 7px 0 oklch(0 0 0 / 0.1);
+  --drop-shadow-2xl: 0 25px 25px 0 oklch(0 0 0 / 0.15);
+  --inset-shadow-2xs: inset 0 1px 0 0 oklch(0 0 0 / 0.05);
+  --inset-shadow-xs: inset 0 1px 1px 0 oklch(0 0 0 / 0.05);
+  --inset-shadow-sm: inset 0 2px 4px 0 oklch(0 0 0 / 0.05);
+  font-family: var(--font-sans); color: var(--foreground);
+}
+/* Like PineOne's base layer: a default border colour that any border-* class overrides. */
+.pine-guide { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+:where(.pine-guide) *, :where(.pine-guide) *::before, :where(.pine-guide) *::after { border-color: var(--border); }
+/* The Guide panel's edge: a lime gradient border with a soft inner glow that
+   brightens as the panel opens, then settles. Display toggles replay it on
+   every open. */
+.guide-panel-edge {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.guide-panel-edge::before,
+.guide-panel-edge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.guide-panel-edge::before {
+  padding: 1.5px;
+  background: linear-gradient(
+    160deg,
+    #8fe000 0%,
+    #d9f8a6 22%,
+    color-mix(in oklab, var(--border), #b8f24c 25%) 45%,
+    color-mix(in oklab, var(--border), #b8f24c 25%) 60%,
+    #a2ee12 85%,
+    #6cc400 100%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box xor,
+    linear-gradient(#000 0 0);
+}
+
+.guide-panel-edge::after {
+  box-shadow: inset 0 0 28px rgb(162 238 18 / 0.14);
+  animation: guide-panel-glow 1.6s ease-out;
+}
+
+@keyframes guide-panel-glow {
+  0% {
+    box-shadow: inset 0 0 0 rgb(162 238 18 / 0);
+  }
+  35% {
+    box-shadow: inset 0 0 44px rgb(162 238 18 / 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-panel-edge::after {
+    animation: none;
+  }
+}
+
+/* Guide on phones: small text steps up a size for legibility (14 -> 15px,
+   12 -> 13px). Message text and the composer use 16px directly, which also
+   keeps iOS from zooming in when the input is focused. */
+@media (max-width: 1023px) {
+  .guide-scope {
+    --text-xs: 0.8125rem;
+    --text-sm: 0.9375rem;
+  }
+}
+
+/* Guide uses the olive green from its Figma ("Guide - AI Assistant") for its
+   send and confirm buttons; dark mode keeps the app's lime. */
+@layer base {
+  .guide-scope {
+    --primary: #365314;
+    --primary-foreground: #ffffff;
+    --ring: #365314;
+    --color-primary: #365314;
+    --color-primary-foreground: #ffffff;
+    --color-ring: #365314;
+  }
+}
+
+/* Market Agent ---------------------------------------------------------
+   Token names used by the ported Market Agent screens, mapped onto the Osmosis
+   palette so they match the rest of the app. Highlights are neutral; green
+   is kept for buttons. */
+
+/* As in PineOne: the page makes room for the open Guide panel on desktop. */
+@media (min-width: 64rem) {
+  html[data-guide-open="true"] .main-panel { padding-right: 500px; transition: padding-right 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+}
+@media (min-width: 80rem) {
+  html[data-guide-open="true"] .main-panel { padding-right: 540px; }
+}
+/* The prototype's layout switcher stays out of Guide's way. */
+html[data-guide-open="true"] .store-layout-fab { display: none; }
+
+/* While Guide is open on web, the Store page gets ~440–600px. The Store switches to the layouts it already
+   uses at those widths (phone up to 1439px, tablet from 1440px) so cards never squeeze.
+   Only the content reflows: the web menu and header stay as they are. */
+@media (min-width:1024px){
+  html[data-guide-open="true"] .lim-store .psk-icards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html[data-guide-open="true"] .lim-store .psk-fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html[data-guide-open="true"] .lim-store .psk-fgrid--2,
+  html[data-guide-open="true"] .lim-store .psk-plan-more,
+  html[data-guide-open="true"] .lim-store .psk-pshelf-list,
+  html[data-guide-open="true"] .lim-store .psk-pshelf--page .psk-pshelf-list,
+  html[data-guide-open="true"] .lim-store .psk-slist-rows{grid-template-columns:minmax(0,1fr)}
+  html[data-guide-open="true"] .lim-store .psk-fcard-cell{height:260px}
+  html[data-guide-open="true"] .lim-store .psk-fcard-cell.is-lead{height:320px}
+}
+@media (min-width:1024px) and (max-width:1439px){
+  html[data-guide-open="true"] .lim-store .psk-fgrid{grid-template-columns:minmax(0,1fr)}
+  html[data-guide-open="true"] .lim-store .psk-fcard-cell{height:240px}
+  html[data-guide-open="true"] .lim-store .psk-fcard-cell.is-lead{height:300px}
+}
+/* Picker: the Build button moves under the heading so the heading keeps its width */
+@media (min-width:1024px) and (max-width:1439px){
+  html[data-guide-open="true"] .lim-store .psk-fscreen-introrow{flex-direction:column;align-items:stretch}
+  html[data-guide-open="true"] .lim-store .psk-fscreen--landing .psk-focus-pick--top .psk-pickbar{flex-direction:column-reverse;align-items:flex-start}
+  html[data-guide-open="true"] .lim-store .psk-focus-pick--top .psk-pickbar-note{text-align:left}
+}
