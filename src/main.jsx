@@ -7,7 +7,10 @@ import './styles/index.css'
 const wantsSheet = import.meta.env.VITE_SHEET === '1' || /sheet=components/.test(window.location.search + window.location.hash)
 const wantsFocusSheet = import.meta.env.VITE_SHEET === 'focus' || /sheet=focus/.test(window.location.search + window.location.hash)
 const wantsGuideSheet = /sheet=guide/.test(window.location.search + window.location.hash)
-const ComponentSheet = wantsGuideSheet
+// ?sheet=guide-audit renders every Store Guide reply with real data, to catch rows that wrap, get cut or scroll.
+const ComponentSheet = /sheet=guide-audit/.test(window.location.search)
+  ? (await import('./features/guide-kit/GuideAudit.tsx')).default
+  : wantsGuideSheet
   ? (await import('./features/guide-kit/GuideSheet.tsx')).default
   : wantsFocusSheet
   ? (await import('./features/pine-store/FocusSheet.jsx')).default
