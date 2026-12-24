@@ -1,3 +1,5 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "../features/guide-kit/guide-theme.css";
 
 @import "../design-system/tokens.css";
