@@ -1,6 +1,8 @@
 // Focus cards layout: pick challenges on image cards, watch the plan build, then work on one
 // challenge at a time from the plan home. Built from the Focus components (see ?sheet=focus).
 import { useEffect, useRef, useState } from 'react'
+import { ChevronRight, X, CheckCircle2, CircleDashed } from 'lucide-react'
+import { Logo } from '../merchant-marketplace/BusinessGrowthPlan'
 import { outcomes, productsFor, compareFacts } from '../merchant-marketplace/BusinessGrowthPlan'
 import StoreHeader from '../merchant-marketplace/StoreHeader'
 import { PickButton, SolutionRow, SidePanel, CompareGrid } from './PineStoreKit'
@@ -122,9 +124,43 @@ function PlanHome({ picked, statuses, requests, onOpen, onView, onAllRequests })
   </div>
 }
 
-function Requests({ picked, requests, onView }) {
-  return <div className="psk-fscreen">
-    <ToolShelf id="psk-requests-all" className="psk-pshelf--page" title="All in progress" items={requestRows(requests, picked)} onView={onView} />
+// In progress page: follows PineOne's Support tickets (table, details panel with a trail).
+const STALE_DAYS = 14
+const fmtDate = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+const fmtTime = d => `${fmtDate(d)}, ${new Date(d).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).toLowerCase()}`
+function Requests({ requests, onView }) {
+  const [open, setOpen] = useState(null)
+  const rows = requests.map(({ key, status, at }) => {
+    const p = allTools().find(([k]) => k === key)
+    const setup = status === 'Setup started'
+    return p && { key, name: p[1], logo: p[3], pitch: shelfLines[key] || p[2], status: setup ? 'Setup started' : 'Requested', at, leaves: new Date(new Date(at).getTime() + STALE_DAYS * 864e5) }
+  }).filter(Boolean)
+  const row = rows.find(r => r.key === open)
+  return <div className="psk-fscreen psk-prog">
+    <div className="psk-prog-table" role="table" aria-label="Tools in progress">
+      <div className="psk-prog-tr psk-prog-th" role="row"><span role="columnheader">Tool</span><span role="columnheader">Status</span><span role="columnheader">Started</span></div>
+      {rows.map(r => <button key={r.key} type="button" className="psk-prog-tr" role="row" onClick={() => setOpen(r.key)}>
+        <span className="psk-prog-tool" role="cell"><span className="psk-prog-logo"><Logo logo={r.logo} /></span><span><b>{r.name}</b><small>{r.pitch}</small></span></span>
+        <span role="cell"><span className="psk-prog-chip">{r.status}</span></span>
+        <span role="cell" className="psk-prog-muted">{fmtTime(r.at)}</span>
+        <ChevronRight className="psk-prog-chev" size={16} aria-hidden="true" />
+      </button>)}
+    </div>
+    {row && <div className="psk-prog-scrim" onClick={() => setOpen(null)}>
+      <aside className="psk-prog-panel" role="dialog" aria-label={row.name} onClick={e => e.stopPropagation()}>
+        <header><div><p className="psk-prog-ptitle">{row.name} <span className="psk-prog-chip">{row.status}</span></p><p className="psk-prog-muted">{row.pitch}</p></div>
+          <button type="button" className="psk-prog-x" aria-label="Close" onClick={() => setOpen(null)}><X size={16} /></button></header>
+        <div className="psk-prog-pbody">
+          <dl>{[["Started", fmtTime(row.at)]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <p className="psk-prog-h">Trail of changes</p>
+          <ol className="psk-prog-trail">{(row.status === 'Setup started'
+            ? [[1, fmtTime(row.at), 'Setup started', 'You began setting up ' + row.name + '.'], [0, 'Next', 'Finish setup', 'Complete the remaining steps with ' + row.name + '.'], [0, 'Then', 'Live', 'It moves to My products once it is running.']]
+            : [[1, fmtTime(row.at), 'Requested', 'Your callback request was sent.'], [0, 'Next', 'Partner gets in touch', 'They call you to take it forward.'], [0, 'Then', 'Live', 'It moves to My products once it is running.']]
+          ).map(([done, when, label, detail]) => <li key={label} className={done ? 'is-done' : ''}><span className="psk-prog-dot">{done ? <CheckCircle2 size={16} /> : <CircleDashed size={16} />}</span><div><small>{when}</small><b>{label}</b><p>{detail}</p></div></li>)}</ol>
+        </div>
+        <footer><button type="button" className="psk-btn psk-btn--primary" onClick={() => onView(row.key)}>{row.status === 'Setup started' ? 'Continue setup' : 'View tool'}</button></footer>
+      </aside>
+    </div>}
   </div>
 }
 
