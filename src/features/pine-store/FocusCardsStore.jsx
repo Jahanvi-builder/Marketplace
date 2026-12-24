@@ -115,7 +115,7 @@ function PlanHome({ picked, statuses, requests, onOpen, onView, onAllRequests })
   return <div className="psk-fscreen">
     <FocusGrid>{order.map((id, i) => <FocusCard key={id} id={id} lead={i === 0} startHere={i === 0 && !started} status={progressFor(id, statuses)} eyebrow={focusEyebrow[id]} outcome={outcomes[id]} {...logosFor(id)} onOpen={onOpen} />)}</FocusGrid>
     {rows.length ? <div className="psk-plan-more">
-      <ToolShelf id="psk-requests-title" className="psk-pshelf--card" title="Your requests" items={rows.slice(0, 3)} onView={onView}
+      <ToolShelf id="psk-requests-title" className="psk-pshelf--card" title="In progress" items={rows.slice(0, 3)} onView={onView}
         more={rows.length > 3 ? [`View all (${rows.length})`, onAllRequests] : undefined} />
       {popular}
     </div> : popular}
@@ -124,7 +124,7 @@ function PlanHome({ picked, statuses, requests, onOpen, onView, onAllRequests })
 
 function Requests({ picked, requests, onView }) {
   return <div className="psk-fscreen">
-    <ToolShelf id="psk-requests-all" className="psk-pshelf--page" title="All requests" items={requestRows(requests, picked)} onView={onView} />
+    <ToolShelf id="psk-requests-all" className="psk-pshelf--page" title="All in progress" items={requestRows(requests, picked)} onView={onView} />
   </div>
 }
 
@@ -183,7 +183,7 @@ export default function FocusCardsStore({ onOpenProduct, onStartProduct, onGuide
     ? { title: step === 'landing' ? 'Pine Store' : step === 'plan' ? 'Growth plan' : label, action: picked.length ? editAction : undefined }
     : {
       landing: { sub: true, title: fresh ? 'New plan' : 'Edit challenges', crumbs: [single ? ['Growth plan', toHome] : homeCrumb, [fresh ? 'New plan' : 'Edit challenges']], back: toHome },
-      requests: { sub: true, title: 'Your requests', crumbs: [homeCrumb, ['Your requests']], back: toHome },
+      requests: { sub: true, title: 'In progress', crumbs: [homeCrumb, ['In progress']], back: toHome },
       building: { sub: true, title: 'Building your plan', crumbs: [['Pine Store', edit], ['Building your plan']], back: edit },
       challenge: { sub: true, title: label, crumbs: [homeCrumb, [label]], back: toHome },
       compare: { sub: true, title: 'Compare', crumbs: [...(single ? [] : [homeCrumb]), [label, () => setStep('challenge')], ['Compare']], back: () => setStep('challenge') },
