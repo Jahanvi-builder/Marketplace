@@ -158,14 +158,26 @@ function Challenge({ id, statuses, onView, onCompare }) {
   </div>
 }
 
+const PLAN_KEY = 'pine-store-plan'
+function loadPlan() {
+  try { const v = JSON.parse(sessionStorage.getItem(PLAN_KEY)); if (v && Array.isArray(v.picked)) return v } catch { /* no saved plan */ }
+  return { picked: [] }
+}
+function savePlan(v) { try { sessionStorage.setItem(PLAN_KEY, JSON.stringify(v)) } catch { /* storage off */ } }
+
 export default function FocusCardsStore({ onOpenProduct, onStartProduct, onGuide, statuses = {}, requests = [] }) {
   // A link from elsewhere in PineOne (the dashboard nudge) can open one challenge straight away.
   const [deepLink] = useState(() => { const id = window.__pineOpenChallenge; window.__pineOpenChallenge = null; return id })
-  const [step, setStep] = useState(deepLink ? 'challenge' : 'landing')
+  // The plan outlives the Store screen: leaving for My products, a product page or a setup flow and
+  // coming back from another PineOne section opens the plan again, never a fresh picker.
+  const [saved] = useState(loadPlan)
+  const savedHome = saved.picked.length === 1 ? 'challenge' : saved.picked.length ? 'plan' : 'landing'
+  const [step, setStep] = useState(deepLink ? 'challenge' : savedHome)
   const [fresh, setFresh] = useState(false)
   const [selected, setSelected] = useState([])
-  const [picked, setPicked] = useState([])
-  const [active, setActive] = useState(deepLink || null)
+  const [picked, setPicked] = useState(saved.picked)
+  const [active, setActive] = useState(deepLink || (saved.picked.length === 1 ? saved.picked[0] : null))
+  useEffect(() => { savePlan({ picked }) }, [picked])
   const [panel, setPanel] = useState(null)
   const [closing, setClosing] = useState(false)
   const title = useRef(null)
