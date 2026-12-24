@@ -1,10 +1,11 @@
 // Focus cards layout: pick challenges on image cards, watch the plan build, then work on one
 // challenge at a time from the plan home. Built from the Focus components (see ?sheet=focus).
 import { useEffect, useRef, useState } from 'react'
+import { Logo } from '../merchant-marketplace/BusinessGrowthPlan'
 import { outcomes, productsFor, compareFacts } from '../merchant-marketplace/BusinessGrowthPlan'
 import StoreHeader from '../merchant-marketplace/StoreHeader'
 import { PickButton, SolutionRow, SidePanel, CompareGrid } from './PineStoreKit'
-import { ImageChallengeCard, ImageCardGrid, FocusPickBar, FocusCard, FocusGrid, ChallengeBanner, SolutionList, PopularShelf, FocusBuilder, focusImage } from './FocusKit'
+import { ImageChallengeCard, ImageCardGrid, FocusPickBar, FocusCard, FocusGrid, ChallengeBanner, SolutionList, PopularShelf, ToolShelf, FocusBuilder, focusImage } from './FocusKit'
 import { focusOrder, focusTitles, focusEyebrow, shelfLines } from './focusData'
 import './focus-screens.css'
 
@@ -33,8 +34,9 @@ const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce
 const STEP_MS = 1400
 
 // One product per picked challenge, never the same product twice.
-function popularFor(picked) {
-  const seen = new Set()
+// Popular skips tools the merchant has already started on.
+function popularFor(picked, statuses = {}) {
+  const seen = new Set(Object.keys(statuses))
   return picked.map(id => {
     const product = productsFor(id).find(([key]) => !seen.has(key))
     if (!product) return null
@@ -43,7 +45,7 @@ function popularFor(picked) {
   }).filter(Boolean)
 }
 
-function Landing({ selected, setSelected, onBuild, editing }) {
+function Landing({ selected, setSelected, onBuild, editing, fresh, statuses }) {
   const [note, setNote] = useState('')
   const full = selected.length >= 3
   const toggle = id => {
@@ -55,13 +57,14 @@ function Landing({ selected, setSelected, onBuild, editing }) {
     <div className="psk-fscreen-introrow">
       <div className="psk-fscreen-intro">
         <h2 className="psk-display">What’s slowing your <span className="psk-hl-line"><span className="psk-hl">restaurant</span> down?</span></h2>
-        <p className="psk-body psk-muted">{editing ? 'Change your picks and your plan updates to match.' : 'Pick up to 3 and we’ll build a plan around them.'}</p>
+        <p className="psk-body psk-muted">{fresh ? 'Pick up to 3 for your next plan.' : editing ? 'Change your picks and your plan updates to match.' : 'Pick up to 3 and we’ll build a plan around them.'}</p>
       </div>
       {/* Web: the button sits beside the heading, where the eye already is */}
       <div className="psk-focus-pick psk-focus-pick--top"><PickButton count={selected.length} note={note} onClick={onBuild} /></div>
     </div>
     <ImageCardGrid>
-      {focusOrder.map(id => <ImageChallengeCard key={id} id={id} title={focusTitles[id][0]} line={focusTitles[id][1]}
+      {/* A challenge with a live tool is solved and leaves the picker. Requested ones stay, with no tag. */}
+      {focusOrder.filter(id => rankFor(id, statuses) < 2 || selected.includes(id)).map(id => <ImageChallengeCard key={id} id={id} title={focusTitles[id][0]} line={focusTitles[id][1]}
         selected={selected.includes(id)} disabled={full && !selected.includes(id)} onToggle={toggle} />)}
     </ImageCardGrid>
     <FocusPickBar className="psk-focus-pick--bottom"><PickButton count={selected.length} note={note} onClick={onBuild} onClear={() => { setNote(''); setSelected([]) }} /></FocusPickBar>
@@ -89,10 +92,59 @@ const progressFor = (id, statuses) => {
   return live ? `${live} live` : s.length ? `${s.length} requested` : undefined
 }
 
-function PlanHome({ picked, statuses, onOpen, onView }) {
+// Returning to a plan: challenges still to start lead, requested ones move down, live ones go last.
+const rankFor = (id, statuses) => { const p = progressFor(id, statuses) || ''; return p.endsWith('live') ? 2 : p ? 1 : 0 }
+
+const allStarted = (picked, statuses) => picked.length > 0 && picked.every(id => rankFor(id, statuses) > 0)
+
+// Every tool across all challenges, so a request from an earlier plan can still be opened.
+const allTools = () => focusOrder.flatMap(productsFor)
+// A tool can help more than one challenge: name the one it was requested from, if we know it.
+const requestedFrom = {}
+const challengeOf = (key, picked) => requestedFrom[key] || [...picked, ...focusOrder].find(id => productsFor(id).some(([k]) => k === key))
+const ago = at => { const d = Math.max(0, Math.floor((Date.now() - new Date(at)) / 864e5)); return d === 0 ? 'today' : d === 1 ? '1 day ago' : `${d} days ago` }
+const requestRows = (requests, picked) => requests.map(({ key, status, at }) => {
+  const product = allTools().find(([k]) => k === key)
+  return product && { key, name: product[1], logo: product[3], challenge: focusEyebrow[challengeOf(key, picked)], line: `${status === 'Setup started' ? 'Setup started' : 'Requested'} ${ago(at)}` }
+}).filter(Boolean)
+
+function PlanHome({ picked, statuses, requests, onOpen, onView, onAllRequests }) {
+  const order = picked.map((id, i) => [id, rankFor(id, statuses), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(([id]) => id)
+  const started = allStarted(picked, statuses)
+  const rows = requestRows(requests, picked)
+  const popular = <PopularShelf items={popularFor(picked, statuses)} onView={onView} className={rows.length ? 'psk-pshelf--card' : ''} />
   return <div className="psk-fscreen">
-    <FocusGrid>{picked.map((id, i) => <FocusCard key={id} id={id} lead={i === 0} status={progressFor(id, statuses)} eyebrow={focusEyebrow[id]} outcome={outcomes[id]} {...logosFor(id)} onOpen={onOpen} />)}</FocusGrid>
-    <PopularShelf items={popularFor(picked)} onView={onView} />
+    <FocusGrid>{order.map((id, i) => <FocusCard key={id} id={id} lead={i === 0} startHere={i === 0 && !started} status={progressFor(id, statuses)} eyebrow={focusEyebrow[id]} outcome={outcomes[id]} {...logosFor(id)} onOpen={onOpen} />)}</FocusGrid>
+    {rows.length ? <div className="psk-plan-more">
+      <ToolShelf id="psk-requests-title" className="psk-pshelf--card" title="In progress" items={rows.slice(0, 3)} onView={onView}
+        more={rows.length > 3 ? [`View all (${rows.length})`, onAllRequests] : undefined} />
+      {popular}
+    </div> : popular}
+  </div>
+}
+
+// In progress page: PineOne's operations table (Settlements style: bordered container, muted head row,
+// status pill, an action column with a small outline button only where the merchant has something to do).
+// Tapping a row opens the same product side panel the Store uses everywhere.
+const fmtDate = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+const fmtTime = d => `${fmtDate(d)}, ${new Date(d).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).toLowerCase()}`
+function Requests({ requests, onView, onStart }) {
+  const rows = requests.map(({ key, status, at }) => {
+    const p = allTools().find(([k]) => k === key)
+    return p && { key, name: p[1], logo: p[3], pitch: shelfLines[key] || p[2], setup: status === 'Setup started', at }
+  }).filter(Boolean)
+  return <div className="psk-fscreen psk-prog">
+    <div className="psk-prog-table">
+      <table>
+        <thead><tr><th>Tool</th><th>Status</th><th>Started</th><th aria-label="Actions" /></tr></thead>
+        <tbody>{rows.map(r => <tr key={r.key} tabIndex={0} onClick={() => onView(r.key)} onKeyDown={e => { if (e.key === 'Enter') onView(r.key) }}>
+          <td><span className="psk-prog-tool"><span className="psk-prog-logo"><Logo logo={r.logo} /></span><span><b>{r.name}</b><small>{r.pitch}</small></span></span></td>
+          <td><span className="psk-prog-chip">{r.setup ? 'Setup started' : 'Requested'}</span></td>
+          <td className="psk-prog-muted">{fmtTime(r.at)}</td>
+          <td className="psk-prog-act">{r.setup && <button type="button" className="psk-prog-btn" onClick={e => { e.stopPropagation(); onStart(r.key) }}>Continue setup</button>}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
   </div>
 }
 
@@ -106,11 +158,14 @@ function Challenge({ id, statuses, onView, onCompare }) {
   </div>
 }
 
-export default function FocusCardsStore({ onOpenProduct, onStartProduct, onGuide, statuses = {} }) {
-  const [step, setStep] = useState('landing')
+export default function FocusCardsStore({ onOpenProduct, onStartProduct, onGuide, statuses = {}, requests = [] }) {
+  // A link from elsewhere in PineOne (the dashboard nudge) can open one challenge straight away.
+  const [deepLink] = useState(() => { const id = window.__pineOpenChallenge; window.__pineOpenChallenge = null; return id })
+  const [step, setStep] = useState(deepLink ? 'challenge' : 'landing')
+  const [fresh, setFresh] = useState(false)
   const [selected, setSelected] = useState([])
   const [picked, setPicked] = useState([])
-  const [active, setActive] = useState(null)
+  const [active, setActive] = useState(deepLink || null)
   const [panel, setPanel] = useState(null)
   const [closing, setClosing] = useState(false)
   const title = useRef(null)
@@ -129,22 +184,26 @@ export default function FocusCardsStore({ onOpenProduct, onStartProduct, onGuide
   const build = () => {
     const unchanged = picked.length && picked.join() === selected.join()
     setPicked(selected)
+    setFresh(false)
     if (!unchanged) setActive(selected[0])
     setStep(unchanged ? (selected.length === 1 ? 'challenge' : 'plan') : 'building')
   }
   const open = id => { setActive(id); setStep('challenge') }
-  const edit = () => { setSelected(picked); setStep('landing') }
-  const view = key => { setClosing(false); setPanel(picked.flatMap(productsFor).find(([k]) => k === key)) }
+  const edit = () => { setFresh(false); setSelected(picked); setStep('landing') }
+  const startNew = () => { setFresh(true); setSelected([]); setStep('landing') }
+  const view = key => { setClosing(false); setPanel(allTools().find(([k]) => k === key)) }
   const close = () => { setClosing(true); setTimeout(() => { setPanel(null); setClosing(false) }, reducedMotion() ? 0 : 200) }
   const toHome = () => { if (single) setActive(picked[0]); setStep(home) }
-  const editAction = ['Edit challenges', edit]
+  // Once every challenge has a request, the header offers a new plan instead of editing this one.
+  const editAction = allStarted(picked, statuses) ? ['Start a new plan', startNew, 'primary'] : ['Edit challenges', edit]
 
   const label = active && nameOf(active)
-  const homeCrumb = single ? [label, toHome] : ['Growth plan', toHome]
+  const homeCrumb = !picked.length ? ['Pine Store', toHome] : single ? [label, toHome] : ['Growth plan', toHome]
   const header = step === home
     ? { title: step === 'landing' ? 'Pine Store' : step === 'plan' ? 'Growth plan' : label, action: picked.length ? editAction : undefined }
     : {
-      landing: { sub: true, title: 'Edit challenges', crumbs: [single ? ['Growth plan', toHome] : homeCrumb, ['Edit challenges']], back: toHome },
+      landing: { sub: true, title: fresh ? 'New plan' : 'Edit challenges', crumbs: [single ? ['Growth plan', toHome] : homeCrumb, [fresh ? 'New plan' : 'Edit challenges']], back: toHome },
+      requests: { sub: true, title: 'In progress', crumbs: [homeCrumb, ['In progress']], back: toHome },
       building: { sub: true, title: 'Building your plan', crumbs: [['Pine Store', edit], ['Building your plan']], back: edit },
       challenge: { sub: true, title: label, crumbs: [homeCrumb, [label]], back: toHome },
       compare: { sub: true, title: 'Compare', crumbs: [...(single ? [] : [homeCrumb]), [label, () => setStep('challenge')], ['Compare']], back: () => setStep('challenge') },
@@ -152,14 +211,15 @@ export default function FocusCardsStore({ onOpenProduct, onStartProduct, onGuide
 
   return <div className={`psk-focus-store is-step-${step}${header.sub ? '' : ' is-top'}${panel && !closing ? ' has-panel' : ''}`}>
     <StoreHeader sub={header.sub} title={header.title} crumbs={header.crumbs} onBack={header.back} action={header.action} titleRef={title} onGuide={onGuide} />
-    {step === 'landing' && <Landing selected={selected} setSelected={setSelected} onBuild={build} editing={!!picked.length} />}
+    {step === 'landing' && <Landing selected={selected} setSelected={setSelected} onBuild={build} editing={!!picked.length} fresh={fresh} statuses={statuses} />}
     {step === 'building' && <Building picked={picked} onDone={() => setStep(picked.length === 1 ? 'challenge' : 'plan')} />}
-    {step === 'plan' && <PlanHome picked={picked} statuses={statuses} onOpen={open} onView={view} />}
+    {step === 'plan' && <PlanHome picked={picked} statuses={statuses} requests={requests} onOpen={open} onView={view} onAllRequests={() => setStep('requests')} />}
+    {step === 'requests' && <Requests requests={requests} onView={view} onStart={key => onStartProduct?.(key)} />}
     {step === 'challenge' && <Challenge id={active} statuses={statuses} onView={view} onCompare={() => { setPanel(null); setStep('compare') }} />}
     {step === 'compare' && <div className="psk-fscreen"><CompareGrid image={focusImage(active)} challenge={[active, nameOf(active)]} chosen={picked.map(id => [id, focusEyebrow[id]])} onOpenProduct={onOpenProduct} /></div>}
     {panel && <SidePanel product={panel} facts={facts(panel[0], panel[1])} action={action(panel[0])} closing={closing}
       requested={!!statuses[panel[0]]} status={statuses[panel[0]]} demo={demoNote(panel[0])}
-      onRequest={key => { setPanel(null); onStartProduct?.(key) }}
+      onRequest={key => { if (step === 'challenge' && active) requestedFrom[key] = active; setPanel(null); onStartProduct?.(key) }}
       onFullPage={key => { setPanel(null); onOpenProduct(key, 'plan') }} onClose={close} />}
   </div>
 }

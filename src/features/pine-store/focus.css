@@ -206,3 +206,12 @@
   .lim-store .psk-band-logo .bgp-product-logo,.lim-store .psk-band-logo img{width:24px;height:24px}
 }
 .lim-store .psk-fcard-tags{display:flex;gap:8px}
+/* Shelf heading row: title left, an optional link right (View all) */
+.lim-store .psk-pshelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.lim-store .psk-arow-chevron{flex:none;color:var(--muted-foreground)}
+/* Returning to a plan: Your requests and Popular sit side by side as two cards on web, stacked on phone */
+.lim-store .psk-plan-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.lim-store .psk-pshelf--card{min-width:0;padding:20px 24px 8px;border-radius:var(--radius-xl);background:var(--card);box-shadow:var(--ring-card)}
+.lim-store .psk-pshelf--card .psk-pshelf-list,.lim-store .psk-pshelf--page .psk-pshelf-list{grid-template-columns:minmax(0,1fr)}
+@media (min-width:1024px){.lim-store .psk-pshelf--page .psk-pshelf-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1023px){.lim-store .psk-plan-more{grid-template-columns:minmax(0,1fr)}.lim-store .psk-pshelf--card{padding:16px 16px 4px}}

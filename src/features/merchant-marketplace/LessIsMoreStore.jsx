@@ -48,14 +48,14 @@ function StoreHero({ onExplore, onOpenProduct }) {
   </section>
 }
 
-export default function LessIsMoreStore({ onOpenProduct, onStartProduct, statuses = {}, onGuide, lookupProduct, startedIds = [], landing = 'banner' }) {
+export default function LessIsMoreStore({ onOpenProduct, onStartProduct, statuses = {}, requests = [], onGuide, lookupProduct, startedIds = [], landing = 'banner' }) {
   const [planning, setPlanning] = useState(false)
 
   useEffect(() => {
     if (planning) document.getElementById('lim-page-title')?.focus()
   }, [planning])
 
-  if (landing === 'focus') return <div className="lim-store"><FocusCardsStore onOpenProduct={onOpenProduct} onStartProduct={onStartProduct} statuses={statuses} onGuide={onGuide} /></div>
+  if (landing === 'focus') return <div className="lim-store"><FocusCardsStore onOpenProduct={onOpenProduct} onStartProduct={onStartProduct} statuses={statuses} requests={requests} onGuide={onGuide} /></div>
 
   return <div className="lim-store">
     {planning

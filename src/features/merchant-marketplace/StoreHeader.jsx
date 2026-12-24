@@ -31,6 +31,6 @@ export default function StoreHeader({ title, crumbs, onBack, titleRef, onGuide, 
         <span><MapPoint size={16} aria-hidden="true" />{merchantProfile.area}</span>
       </div>
     </div>
-    {action ? <div className="ps-actions"><button className="ps-guide ps-action" onClick={action[1]}>{action[0]}</button>{guideButton}</div> : guideButton}
+    {action ? <div className="ps-actions"><button className={`ps-guide ps-action${action[2] === 'primary' ? ' ps-action--primary' : ''}`} onClick={action[1]}>{action[0]}</button>{guideButton}</div> : guideButton}
   </header>
 }

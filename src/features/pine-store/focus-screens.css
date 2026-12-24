@@ -37,6 +37,7 @@
   .lim-store .psk-focus-store .ps-header.has-action .ps-meta,.lim-store .psk-focus-store .ps-header.has-action .ps-guide:not(.ps-action){display:none}
   .lim-store .psk-focus-store .ps-header.has-action h1{white-space:normal;font-size:20px;line-height:28px}
   .lim-store .psk-focus-store .ps-header.has-action .ps-action{height:44px;padding:0 14px;border-radius:var(--radius-full,999px);background:var(--card)}
+  .lim-store .psk-focus-store .ps-header.has-action .ps-action--primary{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground,#fff)}
   /* same 24px top spacing as every other screen */
 }
 .lim-store .psk-focus-pick .psk-pickbar-note:empty{display:none}
@@ -115,3 +116,41 @@
 .lim-store .psk-pickbar-clear:active{background:var(--muted)}
 /* Phone: the challenge banner already names the challenge, so the top bar keeps only back and Guide (title stays for screen readers) */
 @media (max-width:1023px){.lim-store .psk-focus-store.is-step-challenge .ps-header #lim-page-title{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}
+.lim-store .psk-plan-note{margin:0 0 16px;color:var(--muted-foreground);font-size:14px;line-height:20px}
+/* In progress page — PineOne Support tickets pattern */
+/* In progress: PineOne operations table (ops-ui.tsx OPS_TABLE / OPS_HEAD / OPS_CELL, StatusPill warning, Button sm outline) */
+.lim-store .psk-prog{gap:16px}
+.lim-store .psk-prog-table{overflow-x:auto;border:1px solid var(--muted);border-radius:var(--radius-md,8px);background:var(--card)}
+.lim-store .psk-prog-table table{width:100%;min-width:640px;border-collapse:collapse}
+.lim-store .psk-prog-table th{height:40px;padding:0 8px 0 12px;background:var(--muted);text-align:left;font-size:14px;font-weight:500;white-space:nowrap;color:var(--muted-foreground)}
+.lim-store .psk-prog-table td{padding:12px 8px 12px 12px;border-bottom:1px solid var(--border);vertical-align:middle;font-size:14px;line-height:20px;color:var(--foreground)}
+.lim-store .psk-prog-table tr:last-child td{border-bottom:0}
+.lim-store .psk-prog-table tbody tr{cursor:pointer;transition:background-color .15s ease}
+.lim-store .psk-prog-table tbody tr:focus-visible{outline:3px solid rgb(0 90 89 / .5);outline-offset:-3px}
+@media (hover:hover){.lim-store .psk-prog-table tbody tr:hover{background:color-mix(in srgb,var(--muted) 50%,transparent)}}
+.lim-store .psk-prog-tool{display:flex;align-items:center;gap:12px;min-width:0}
+.lim-store .psk-prog-tool>span:last-child{display:flex;flex-direction:column;min-width:0}
+.lim-store .psk-prog-tool b{font-weight:500;color:var(--foreground)}
+.lim-store .psk-prog-tool small{font-size:14px;color:var(--muted-foreground)}
+.lim-store .psk-prog-logo{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;background:var(--card);box-shadow:var(--ring-card);overflow:hidden}
+.lim-store .psk-prog-logo .bgp-product-logo,.lim-store .psk-prog-logo img{width:24px;height:24px;background:none;border-radius:0;overflow:visible;object-fit:contain}
+.lim-store .psk-prog-chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:500;white-space:nowrap}
+.lim-store .psk-prog-table td.psk-prog-muted,.lim-store .psk-prog-muted{color:var(--muted-foreground);white-space:nowrap}
+.lim-store .psk-prog-act{text-align:right;white-space:nowrap}
+.lim-store .psk-prog-btn{display:inline-flex;align-items:center;height:28px;padding:0 10px;border:1px solid var(--border);border-radius:8px;background:var(--background);color:var(--foreground);font:inherit;font-size:.8rem;font-weight:500;cursor:pointer}
+@media (hover:hover){.lim-store .psk-prog-btn:hover{background:var(--muted)}}
+/* Phone: each row becomes a card (tool, status, date) with the action full width underneath */
+@media (max-width:767px){
+  .lim-store .psk-prog-table{overflow:visible;border:0;background:none}
+  .lim-store .psk-prog-table table{min-width:0}
+  .lim-store .psk-prog-table thead{display:none}
+  .lim-store .psk-prog-table tbody{display:flex;flex-direction:column;gap:12px}
+  .lim-store .psk-prog-table tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"tool chip" "tool date" "act act";gap:4px 12px;padding:16px;border:1px solid var(--muted);border-radius:12px;background:var(--card)}
+  .lim-store .psk-prog-table td{padding:0;border:0}
+  .lim-store .psk-prog-table td:nth-child(1){grid-area:tool}
+  .lim-store .psk-prog-table td:nth-child(2){grid-area:chip;justify-self:end}
+  .lim-store .psk-prog-table td:nth-child(3){grid-area:date;justify-self:end;font-size:12px}
+  .lim-store .psk-prog-act{grid-area:act}
+  .lim-store .psk-prog-act:empty{display:none}
+  .lim-store .psk-prog-btn{width:100%;height:44px;justify-content:center;margin-top:8px;font-size:14px}
+}

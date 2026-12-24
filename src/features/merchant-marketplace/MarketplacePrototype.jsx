@@ -327,7 +327,7 @@ function Compare({ ids, category, onBack, onOpen, onRemove }) {
   </section>
 }
 
-export default function MarketplacePrototype({section='Marketplace',onSectionChange=()=>{},visual=false,lessIsMore=false,storeLanding='banner',separatePages=false,category,onCategoryChange,categoryNavigation}) { const [view,setView]=useState(section==='My products'?'my':'discover'),[product,setProduct]=useState(null),[items,setItems]=useState(()=>[products[3],products[5],products[2],products[0]].map(item=>({...item,status:'Active',sample:true}))),[requests,setRequests]=useState([]),[enquiryHistory,setEnquiryHistory]=useState(()=>{try{const saved=JSON.parse(localStorage.getItem('pine-store-enquiry-history')||'{}');return saved&&typeof saved==='object'&&!Array.isArray(saved)?saved:{}}catch{return {}}}),[compare,setCompare]=useState([]),[compareToast,setCompareToast]=useState(null),[notice,setNotice]=useState(''),[guideRequest,setGuideRequest]=useState(null),[detailOrigin,setDetailOrigin]=useState('discover'),[openCallback,setOpenCallback]=useState(false),[focusStarts,setFocusStarts]=useState({});const focus=lessIsMore&&storeLanding==='focus';const addItem=(p,status,extra)=>{if(focus&&status!=='Active'){setFocusStarts(a=>({...a,[p.id]:status==='Callback requested'?'Requested':'Setup started'}));return}setItems(a=>[...a.filter(x=>x.id!==p.id),{...p,status,...extra}])},[lessIsMoreOrigin,setLessIsMoreOrigin]=useState('Pine Store'); useEffect(()=>{setView(section==='My products'?'my':'discover')},[section,categoryNavigation]);useEffect(()=>{try{localStorage.setItem('pine-store-enquiry-history',JSON.stringify(enquiryHistory))}catch{}},[enquiryHistory]);useEffect(()=>{const openGuide=()=>{setGuideRequest({text:'Help me grow my restaurant'});setView('guide');document.querySelector('.main-panel')?.scrollTo(0,0)};window.addEventListener('guide:open',openGuide);return()=>window.removeEventListener('guide:open',openGuide)},[]);const navigate=v=>{setView(v);if(v==='discover')onSectionChange('Marketplace');if(v==='my')onSectionChange('My products');document.querySelector('.main-panel')?.scrollTo(0,0)};
+export default function MarketplacePrototype({section='Marketplace',onSectionChange=()=>{},visual=false,lessIsMore=false,storeLanding='banner',separatePages=false,category,onCategoryChange,categoryNavigation}) { const [view,setView]=useState(section==='My products'?'my':'discover'),[product,setProduct]=useState(null),[items,setItems]=useState(()=>[products[3],products[5],products[2],products[0]].map(item=>({...item,status:'Active',sample:true}))),[requests,setRequests]=useState([]),[enquiryHistory,setEnquiryHistory]=useState(()=>{try{const saved=JSON.parse(localStorage.getItem('pine-store-enquiry-history')||'{}');return saved&&typeof saved==='object'&&!Array.isArray(saved)?saved:{}}catch{return {}}}),[compare,setCompare]=useState([]),[compareToast,setCompareToast]=useState(null),[notice,setNotice]=useState(''),[guideRequest,setGuideRequest]=useState(null),[detailOrigin,setDetailOrigin]=useState('discover'),[openCallback,setOpenCallback]=useState(false),[focusStarts,setFocusStarts]=useState({}),[startedAt,setStartedAt]=useState({});const focus=lessIsMore&&storeLanding==='focus';const addItem=(p,status,extra)=>{if(focus&&status!=='Active'){setFocusStarts(a=>({...a,[p.id]:status==='Callback requested'?'Requested':'Setup started'}));setStartedAt(a=>({...a,[p.id]:new Date().toISOString()}));return}setItems(a=>[...a.filter(x=>x.id!==p.id),{...p,status,...extra}])},[lessIsMoreOrigin,setLessIsMoreOrigin]=useState('Pine Store'); useEffect(()=>{setView(section==='My products'?'my':'discover')},[section,categoryNavigation]);useEffect(()=>{try{localStorage.setItem('pine-store-enquiry-history',JSON.stringify(enquiryHistory))}catch{}},[enquiryHistory]);useEffect(()=>{const openGuide=()=>{setGuideRequest({text:'Help me grow my restaurant'});setView('guide');document.querySelector('.main-panel')?.scrollTo(0,0)};window.addEventListener('guide:open',openGuide);return()=>window.removeEventListener('guide:open',openGuide)},[]);const navigate=v=>{setView(v);if(v==='discover')onSectionChange('Marketplace');if(v==='my')onSectionChange('My products');document.querySelector('.main-panel')?.scrollTo(0,0)};
 useEffect(() => {
   if (!compareToast) return
   const timer = window.setTimeout(() => setCompareToast(null), 4200)
@@ -347,6 +347,15 @@ const toggle = product => {
   setCompare(current => current.includes(product.id) ? current.filter(id => id !== product.id)
     : current.length < 3 && shareStoreCategory([...current, product.id]) ? [...current, product.id] : current)
 }
+;
+// Focus cards: what the merchant has started, from what we can actually see. A request or setup with nothing
+// live after 14 days counts as stale: it leaves the store and the challenge is open again.
+const STALE_DAYS=14
+const focusStatuses=()=>{const fresh=id=>{const at=enquiryHistory[id]||startedAt[id];return !at||Date.now()-new Date(at)<STALE_DAYS*864e5}
+  const base={...Object.fromEntries(Object.keys(enquiryHistory).map(id=>[id,'Requested'])),...focusStarts}
+  const pending=Object.fromEntries(Object.entries(base).filter(([id])=>fresh(id)))
+  return {...pending,...Object.fromEntries(items.filter(item=>!item.sample).map(item=>[item.id,item.status==='Active'?'Live':item.status==='Callback requested'?'Requested':'Setup started']))}}
+const focusRequests=()=>Object.entries(focusStatuses()).filter(([,status])=>status!=='Live').map(([key,status])=>({key,status,at:enquiryHistory[key]||startedAt[key]||new Date().toISOString()})).sort((a,b)=>new Date(b.at)-new Date(a.at))
 ;const open=p=>{setOpenCallback(false);setDetailOrigin(view==='guide'?'guide':view==='compare'?'compare':'discover');setProduct(p);navigate('detail')};const complete=(p,status,extra)=>{addItem(p,status,extra);setNotice(status==='Callback requested'?'Callback request received':status==='Active'?'Your agent is active':'Setup started');navigate('success')};return <div className={`mp-shell${visual ? ' mp-shell--visual' : ''}`}>{view==='discover'&&!visual&&!lessIsMore&&<Top/>}{view==='discover'&&!lessIsMore&&<Discover visual={visual} separatePages={separatePages} category={category} categoryNavigation={categoryNavigation} onCategoryChange={onCategoryChange} onOpen={open} compare={compare} onCompare={toggle} onGuide={(text,goal)=>{setGuideRequest({text,goal});navigate('guide')}}/ >}{lessIsMore && section === 'Marketplace' && <div hidden={view !== 'discover'} style={{ minHeight: 'inherit' }}>
   <LessIsMoreStore
     onOpenProduct={(id, from) => {
@@ -368,11 +377,8 @@ const toggle = product => {
       setProduct(match)
       if (match.partnerPage) { setOpenCallback(true); navigate('detail') } else { setOpenCallback(false); navigate('flow') }
     }}
-    statuses={{
-      ...Object.fromEntries(Object.keys(enquiryHistory).map(id => [id, 'Requested'])),
-      ...focusStarts,
-      ...Object.fromEntries(items.filter(item => !item.sample).map(item => [item.id, item.status === 'Active' ? 'Live' : item.status === 'Callback requested' ? 'Requested' : 'Setup started'])),
-    }}
+    statuses={focusStatuses()}
+    requests={focusRequests()}
     lookupProduct={id => discoverProducts.find(item => item.id === id) || partnerProducts[id]}
     startedIds={Object.keys(enquiryHistory)}
     key={storeLanding}
