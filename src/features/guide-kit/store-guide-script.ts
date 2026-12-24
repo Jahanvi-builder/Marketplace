@@ -6,7 +6,8 @@ import type { StoreGuideScript } from "./guide-panel"
 // Answers point back to the page (Open, Compare, In progress) so the page stays the
 // place to decide; Guide never runs the whole journey in chat.
 
-type Tool = { key: string; name: string; pitch: string; logo: string; how: string; status: string }
+type Facts = { start?: string; time?: string; pos?: string; price?: string; support?: string }
+type Tool = { key: string; name: string; pitch: string; about?: string; logo: string; how: string; status: string; offer?: string; facts?: Facts }
 export type StoreGuideContext = {
   screen: string
   plan: { id: string; name: string; progress: string }[]
@@ -23,6 +24,25 @@ const shortNames = (names: string[]) => {
   return names.map((n, i) => (base.filter((b) => b === base[i]).length > 1 ? `${base[i]} ${(n.split(" - ")[1] || "").split(" ")[0]}`.trim() : base[i]))
 }
 const shortHow = (how: string) => (/callback/i.test(how) ? "Callback" : /setup/i.test(how) ? "Setup" : how)
+
+const cap = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+// "Tell me about <tool>": the description is the message, and the facts table holds only short values.
+const factRows = (tool: Tool): KvRow[] => {
+  const f = tool.facts || {}
+  const start = f.start ? (/^callback/i.test(f.start) ? "Partner calls you" : /^self setup/i.test(f.start) ? "Set up in PineOne" : f.start) : ""
+  const pos = f.pos ? (/^connects/i.test(f.pos) ? "Yes" : /^imports/i.test(f.pos) ? "Imports settlements" : f.pos) : ""
+  const support = f.support ? cap(f.support.includes(",") ? f.support.split(",").slice(1).join(",").trim() : f.support.replace(/ support$/i, "")) : ""
+  const rows: [string, string | undefined][] = [
+    ["Status", tool.status],
+    ["Pricing", f.price],
+    ["Offer", tool.offer && /free|trial/i.test(tool.offer) && tool.offer !== "Free" ? tool.offer : ""],
+    ["How you start", tool.status ? "" : start],
+    ["Live in", f.time],
+    ["Works with your POS", pos],
+    ["Support", support],
+  ]
+  return rows.filter((r): r is [string, string] => !!r[1]).map(([label, value]) => ({ label, value }))
+}
 
 export function storeScript(ctx: StoreGuideContext, requests: Request[]): StoreGuideScript {
   const challenge = ctx?.challenge
@@ -88,8 +108,8 @@ export function storeScript(ctx: StoreGuideContext, requests: Request[]): StoreG
       }
       const match = tool(t)
       if (match) return {
-        text: match.pitch,
-        card: { kind: "kv", rows: [{ label: "How it starts", value: match.how }, ...(match.status ? [{ label: "Status", value: match.status }] : [])], footer: { logo: match.logo, label: match.name } },
+        text: `${match.about || match.pitch}\n\nHere’s ${shortNames([match.name])[0]} at a glance:`,
+        card: { kind: "kv", rows: factRows(match), footer: { logo: match.logo, label: match.name }, footerTop: true },
         actions: [{ label: `View ${match.name}`, tone: "primary", to: "tool", id: match.key }],
       }
       return {

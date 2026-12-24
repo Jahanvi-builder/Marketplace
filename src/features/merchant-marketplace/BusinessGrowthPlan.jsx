@@ -7,6 +7,8 @@ import './business-growth-plan.css'
 
 const files = import.meta.glob('../../assets/figma/growth-plan/*', { eager: true, query: '?url', import: 'default' })
 const asset = filename => files[`../../assets/figma/growth-plan/${filename}`]
+// A tool's logo as an image URL, for places that show a plain <img> (Guide's facts card).
+export const logoUrl = logo => (logo === 'meta' ? meta : asset(logo))
 
 export const challenges = [
   ['customers', 'Attract new customers', 'f0fdd.svg', 'marketing'],

@@ -379,8 +379,15 @@ export function GuideCardView({
     case "kv":
       return (
         <div className={cn(CARD, "w-[304px] max-w-full")}>
+          {/* Store tool facts name the tool first, so its logo row sits on top. */}
+          {card.footer && card.footerTop ? (
+            <div className="flex items-center gap-2.5 border-b border-muted py-3 pr-2 pl-2.5 text-sm leading-5 font-medium text-foreground">
+              <img src={card.footer.logo} alt="" width={16} height={16} className="size-4" />
+              {card.footer.label}
+            </div>
+          ) : null}
           <KvRows rows={card.rows} />
-          {card.footer ? (
+          {card.footer && !card.footerTop ? (
             <div className="flex items-center gap-2.5 border-t border-muted py-3 pr-2 pl-2.5 text-sm leading-5 font-medium text-foreground">
               <img src={card.footer.logo} alt="" width={16} height={16} className="size-4" />
               {card.footer.label}

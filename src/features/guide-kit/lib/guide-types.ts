@@ -1,7 +1,7 @@
 export type HealthCheckKey = "battery" | "printer" | "software" | "connectivity"
 
 export type GuideCard =
-  | { kind: "kv"; rows: KvRow[]; footer?: { logo: string; label: string } }
+  | { kind: "kv"; rows: KvRow[]; footer?: { logo: string; label: string }; footerTop?: boolean }
   | { kind: "options"; options: string[] }
   | { kind: "health"; checks: { key: HealthCheckKey; ok: boolean }[] }
   | { kind: "device"; rows: KvRow[] }
