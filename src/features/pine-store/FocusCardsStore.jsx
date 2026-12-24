@@ -209,6 +209,35 @@ export default function FocusCardsStore({ onOpenProduct, onStartProduct, onGuide
   // Once every challenge has a request, the header offers a new plan instead of editing this one.
   const editAction = allStarted(picked, statuses) ? ['Start a new plan', startNew, 'primary'] : ['Edit challenges', edit]
 
+  // What Guide needs to know about the screen it was asked from (its first question and answer fit this screen).
+  const guideContext = () => {
+    const plan = picked.map(id => ({ id, name: nameOf(id), progress: progressFor(id, statuses) || '' }))
+    const next = picked.find(id => rankFor(id, statuses) === 0)
+    return {
+      screen: step,
+      plan,
+      startHere: next ? { id: next, name: nameOf(next) } : null,
+      challenge: step === 'challenge' || step === 'compare' ? { id: active, name: nameOf(active), tools: productsFor(active).map(p => ({ key: p[0], name: p[1], pitch: shelfLines[p[0]] || p[2], logo: p[3], how: action(p[0]).label, status: statuses[p[0]] || '' })) } : null,
+    }
+  }
+  // The phone opens Guide from the bottom bar, so it asks the page for the same context.
+  useEffect(() => {
+    window.__pineStoreGuideContext = guideContext
+    return () => { if (window.__pineStoreGuideContext === guideContext) window.__pineStoreGuideContext = null }
+  })
+  // Guide's buttons move the page (open a challenge, compare, In progress); the page stays the place to act.
+  useEffect(() => {
+    const go = e => {
+      const { to, id } = e.detail || {}
+      if (to === 'challenge' && id) open(id)
+      if (to === 'compare') { setPanel(null); setStep('compare') }
+      if (to === 'requests') setStep('requests')
+      if (to === 'plan') toHome()
+      if (to === 'tool' && id) view(id)
+    }
+    window.addEventListener('store:guide-go', go)
+    return () => window.removeEventListener('store:guide-go', go)
+  })
   const label = active && nameOf(active)
   const homeCrumb = !picked.length ? ['Pine Store', toHome] : single ? [label, toHome] : ['Growth plan', toHome]
   const header = step === home
@@ -222,7 +251,7 @@ export default function FocusCardsStore({ onOpenProduct, onStartProduct, onGuide
     }[step]
 
   return <div className={`psk-focus-store is-step-${step}${header.sub ? '' : ' is-top'}${panel && !closing ? ' has-panel' : ''}`}>
-    <StoreHeader sub={header.sub} title={header.title} crumbs={header.crumbs} onBack={header.back} action={header.action} titleRef={title} onGuide={() => onGuide?.({ picked: picked.map(id => focusEyebrow[id].toLowerCase()) })} />
+    <StoreHeader sub={header.sub} title={header.title} crumbs={header.crumbs} onBack={header.back} action={header.action} titleRef={title} hideGuide={step === 'landing' || step === 'building'} onGuide={() => onGuide?.(guideContext())} />
     {step === 'landing' && <Landing selected={selected} setSelected={setSelected} onBuild={build} editing={!!picked.length} fresh={fresh} statuses={statuses} />}
     {step === 'building' && <Building picked={picked} onDone={() => setStep(picked.length === 1 ? 'challenge' : 'plan')} />}
     {step === 'plan' && <PlanHome picked={picked} statuses={statuses} requests={requests} onOpen={open} onView={view} onAllRequests={() => setStep('requests')} />}

@@ -29,6 +29,9 @@ export type GuideAction = {
   label: string
   tone?: "neutral" | "primary" | "support" | "danger"
   icon?: "ticket"
+  /** Pine Store only: the page this button moves to (a challenge, compare, In progress, a tool). */
+  to?: "challenge" | "compare" | "requests" | "plan" | "tool"
+  id?: string
 }
 
 export type GuideReply = {
@@ -45,3 +48,18 @@ export type GuideReply = {
   /** The Shuffle and Need support row under the chips. */
   extras?: boolean
 }
+
+// PineOne's empty-state starters and support opener (Pine-one lib/guide/guide-script.ts), unchanged.
+export const STARTER_POOL = [
+  "What’s my total sales today",
+  "How many transactions failed today",
+  "Where is my last settlement",
+  "Give me transaction trends",
+  "Show my payment method split",
+  "Check my payment failures for the past 3 hours",
+  "Find a transaction by ID",
+  "Show today’s sales by payment method",
+  "Aaj ka total collection kitna hai?",
+  "How am I doing in comparison to other business",
+]
+export const SUPPORT_OPENER = "I need support assistance on a Pine product or service"

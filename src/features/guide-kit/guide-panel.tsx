@@ -2,19 +2,19 @@ import * as React from "react"
 
 import { ExtraChips, FollowUpChip, GuideActions, GuideCardView, GuideChips, RichText } from "./guide-cards"
 import { GuideComposer } from "./guide-composer"
-import type { GuideAction, GuideChip, GuideReply } from "./lib/guide-types"
+import { STARTER_POOL, SUPPORT_OPENER, type GuideAction, type GuideChip, type GuideReply } from "./lib/guide-types"
 import { ArrowLeft, PanelLeft, Plus, X } from "./lib/reicon"
 import { cn } from "./lib/utils"
 
 // Guide for Pine Store. The panel, header, empty state, messages, chips, cards
 // and composer are copied from PineOne (Pine-one repo: components/guide/*) so
-// Guide looks the same here as everywhere else in PineOne. Only the script,
-// what Guide says, belongs to the Store.
+// Guide looks the same here as everywhere else in PineOne, landing included.
+// Only the script belongs to the Store: like PineOne's page launches, Ask Guide
+// on a Store page sends one question that fits that page, and Guide answers it.
 
 export type StoreGuideScript = {
-  /** Second line of the empty state, written for the screen Guide opened on. */
-  intro: string
-  starters: string[]
+  /** Sent for the merchant when Guide is opened from a Store page. None: PineOne's normal landing. */
+  opener?: string
   reply: (text: string) => GuideReply
 }
 
@@ -39,7 +39,8 @@ export function StoreGuidePanel({
   /** Changes on every open, so each open starts from the screen it came from. */
   launchKey: number
   onClose: () => void
-  onAction?: (action: GuideAction) => void
+  /** Returns true when the Store handled the button (it moves the page). */
+  onAction?: (action: GuideAction) => boolean
 }) {
   const [hasOpened, setHasOpened] = React.useState(false)
   if (open && !hasOpened) setHasOpened(true)
@@ -65,7 +66,7 @@ export function StoreGuidePanel({
   )
 }
 
-function StoreGuideChat({ script, onClose, onAction }: { script: StoreGuideScript; onClose: () => void; onAction?: (action: GuideAction) => void }) {
+function StoreGuideChat({ script, onClose, onAction }: { script: StoreGuideScript; onClose: () => void; onAction?: (action: GuideAction) => boolean }) {
   const [messages, setMessages] = React.useState<GuideMessage[]>([])
   const [busy, setBusy] = React.useState(false)
   const scrollRef = React.useRef<HTMLDivElement>(null)
@@ -87,7 +88,26 @@ function StoreGuideChat({ script, onClose, onAction }: { script: StoreGuideScrip
   }
   const onChip = (chip: GuideChip) => send(chip.label)
   const isLatest = (index: number) => index === messages.length - 1
-  const support = "I need support"
+  const support = SUPPORT_OPENER
+  const [starterOffset, setStarterOffset] = React.useState(0)
+  const shuffle = () => setStarterOffset((current) => (current + 3) % STARTER_POOL.length)
+  const starters = [0, 1, 2].map((index) => STARTER_POOL[(starterOffset + index) % STARTER_POOL.length])
+
+  const shuffleInChat = () => {
+    if (busy) return
+    const offset = (starterOffset + 3) % STARTER_POOL.length
+    setStarterOffset(offset)
+    setMessages((current) => [...current, { id: nextId(), role: "guide", reply: { text: "Here are a few things you can ask me", chips: [0, 1, 2].map((index) => ({ label: STARTER_POOL[(offset + index) % STARTER_POOL.length] })), extras: true } }])
+  }
+
+  // Opened from a Store page: ask that page's question straight away (PineOne does the same from Support pages).
+  React.useEffect(() => {
+    if (!script.opener) return
+    const timer = window.setTimeout(() => send(script.opener as string), 250)
+    return () => window.clearTimeout(timer)
+    // Runs once per launch; the chat remounts on every launch.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   return (
     <div className="guide-scope relative flex h-full min-h-0 flex-col bg-card text-foreground">
@@ -122,7 +142,7 @@ function StoreGuideChat({ script, onClose, onAction }: { script: StoreGuideScrip
           {empty ? (
             <div className="flex h-full flex-col items-center justify-center gap-2.5 px-4 text-center">
               <p className="text-4xl leading-10 font-semibold tracking-tight">Hi {MERCHANT_FIRST_NAME} 👋</p>
-              <p className="text-lg leading-none">{script.intro}</p>
+              <p className="text-lg leading-none">How can I help with your business today?</p>
             </div>
           ) : (
             <div className="flex min-h-full flex-col justify-end gap-6 px-2 py-6">
@@ -137,9 +157,9 @@ function StoreGuideChat({ script, onClose, onAction }: { script: StoreGuideScrip
                     latest={isLatest(index)}
                     active={active}
                     onChip={onChip}
-                    onAction={(action) => (onAction ? onAction(action) : send(action.label))}
+                    onAction={(action) => { if (!onAction?.(action)) send(action.label) }}
                     onPick={(option) => !busy && send(option)}
-                    onShuffle={() => {}}
+                    onShuffle={shuffleInChat}
                     onSupport={() => !busy && send(support)}
                   />
                 )
@@ -152,10 +172,10 @@ function StoreGuideChat({ script, onClose, onAction }: { script: StoreGuideScrip
       <div className="flex shrink-0 flex-col gap-4 p-4">
         {empty ? (
           <div className="flex flex-col gap-3">
-            {script.starters.map((starter) => (
+            {starters.map((starter) => (
               <FollowUpChip key={starter} label={starter} onClick={() => send(starter)} />
             ))}
-            <ExtraChips onShuffle={() => {}} onSupport={() => send(support)} />
+            <ExtraChips onShuffle={shuffle} onSupport={() => send(support)} />
           </div>
         ) : null}
         <GuideComposer disabled={busy} onSend={(text) => send(text)} onSendAudio={({ transcript }) => send(transcript)} />
