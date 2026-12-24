@@ -55,7 +55,8 @@
   --sidebar-border: oklch(0.93 0.007 106.529);
   --sidebar-ring: oklch(0.737 0.021 106.906);
   --payout-surface: oklch(0.968 0.01 216.5);
-  --font-sans: "Inter", sans-serif;
+  /* PineOne loads Inter as a web font; Guide does the same so it never falls back to a system font. */
+  --font-sans: "Inter Variable", "Inter", sans-serif;
   --font-serif: "Sentient", serif;
   --font-mono: "Geist Mono", monospace;
   --radius-sm: 0.375rem;
@@ -134,7 +135,9 @@
   --inset-shadow-sm: inset 0 2px 4px 0 oklch(0 0 0 / 0.05);
   font-family: var(--font-sans); color: var(--foreground);
 }
-.pine-guide *, .pine-guide *::before, .pine-guide *::after { border-color: var(--border); }
+/* Like PineOne's base layer: a default border colour that any border-* class overrides. */
+.pine-guide { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+:where(.pine-guide) *, :where(.pine-guide) *::before, :where(.pine-guide) *::after { border-color: var(--border); }
 /* The Guide panel's edge: a lime gradient border with a soft inner glow that
    brightens as the panel opens, then settles. Display toggles replay it on
    every open. */
