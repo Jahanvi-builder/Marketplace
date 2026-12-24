@@ -66,7 +66,7 @@ export function storeScript(ctx: StoreGuideContext, requests: Request[]): StoreG
   const startWith = (): GuideReply => ctx?.startHere
     ? {
         text: `Start with **${ctx.startHere.name}**. It’s the first challenge in your plan you haven’t started yet.`,
-        actions: [{ label: `Open ${ctx.startHere.name}`, tone: "primary", to: "challenge", id: ctx.startHere.id }],
+        actions: [{ label: "Open challenge", tone: "primary", to: "challenge", id: ctx.startHere.id }],
         chips: [{ label: "Where does each challenge stand?" }, { label: "How do I change a challenge?" }],
       }
     : {
@@ -78,7 +78,7 @@ export function storeScript(ctx: StoreGuideContext, requests: Request[]): StoreG
   const toolsFor = (): GuideReply => ({
     text: `**${tools.length}** tools can help you ${lower(challenge!.name)}. Here’s what each costs and how soon you can be live:`,
     card: { kind: "table", head: ["Tool", "Pricing", "Live in"], rows: tableNames(tools.map((tool) => tool.name)).map((name, i) => [name, shortPrice(tools[i].facts?.price), tools[i].status || shortTime(tools[i].facts?.time)]) },
-    actions: tools.length > 1 ? [{ label: "Compare them", tone: "primary", to: "compare" }] : [{ label: `View ${tools[0].name}`, to: "tool", id: tools[0].key }],
+    actions: tools.length > 1 ? [{ label: "Compare them", tone: "primary", to: "compare" }] : [{ label: "View tool", to: "tool", id: tools[0].key }],
     chips: [{ label: "Which one should I pick?" }, { label: "What happens after a callback request?" }],
   })
 
@@ -162,7 +162,7 @@ export function storeScript(ctx: StoreGuideContext, requests: Request[]): StoreG
       if (match) return {
         text: `${match.about || match.pitch}\n\nHere’s ${shortNames([match.name])[0]} at a glance:`,
         card: { kind: "kv", rows: factRows(match), footer: { logo: match.logo, label: match.name }, footerTop: true },
-        actions: [{ label: `View ${match.name}`, tone: "primary", to: "tool", id: match.key }],
+        actions: [{ label: "View tool", tone: "primary", to: "tool", id: match.key }],
         chips: other ? [{ label: `Compare ${short[tools.indexOf(match)]} with ${short[tools.indexOf(other)]}` }] : undefined,
       }
       return {
