@@ -624,3 +624,5 @@
 }
 .lim-store .ps-actions{flex:none;display:flex;align-items:center;gap:8px}
 .lim-store .bgp-listing .bgp-started.bgp-started--meta,.bgp-started.bgp-started--meta{position:static;flex:none}
+.lim-store .ps-action--primary{border-color:var(--primary);background:var(--primary);color:var(--primary-foreground,#fff)}
+.lim-store .ps-action--primary:hover{background:var(--primary);filter:brightness(1.1)}

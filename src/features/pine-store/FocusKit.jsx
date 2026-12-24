@@ -53,14 +53,14 @@ export const FocusPickBar = ({ className, children }) => <div className={cx("psk
 
 // F3. Focus card on plan home. The whole card opens the challenge. Logos only signal that
 // there are several solutions inside; they are not buttons.
-export function FocusCard({ id, eyebrow, outcome, logos = [], more = 0, lead = false, status, onOpen }) {
+export function FocusCard({ id, eyebrow, outcome, logos = [], more = 0, lead = false, startHere = lead, status, onOpen }) {
   const [plain, highlight] = outcome
   return <li className={cx('psk-fcard-cell', lead && 'is-lead')}>
     <button type="button" className={cx('psk-fcard', lead && 'is-lead', lightImages.has(id) && 'is-light')} onClick={() => onOpen?.(id)}
-      aria-label={`${lead ? 'Start here. ' : ''}${status ? status + '. ' : ''}${eyebrow}. ${plain} ${highlight}. ${logos.length + more} tools`}>
+      aria-label={`${startHere ? 'Start here. ' : ''}${status ? status + '. ' : ''}${eyebrow}. ${plain} ${highlight}. ${logos.length + more} tools`}>
       <span className="psk-fcard-img" style={{ backgroundImage: `url(${focusWide(id)})` }} aria-hidden="true" />
       <span className="psk-fcard-scrim" aria-hidden="true" />
-      {(lead || status) && <span className="psk-fcard-tag psk-fcard-tags">{lead && <GlassTag>Start here</GlassTag>}{status && <GlassTag>{status}</GlassTag>}</span>}
+      {(startHere || status) && <span className="psk-fcard-tag psk-fcard-tags">{startHere && <GlassTag>Start here</GlassTag>}{status && <GlassTag>{status}</GlassTag>}</span>}
       <span className="psk-fcard-copy">
         <span className="psk-fcard-eyebrow">{eyebrow}</span>
         <span className={cx('psk-fcard-title', lead ? 'psk-display' : 'psk-title')}>{plain} <em>{highlight}</em></span>
@@ -104,25 +104,31 @@ export function SolutionList({ title, onCompare, children }) {
 }
 
 // F7. Experimental shelf below the challenge cards, App Store style. Switchable.
-export function PopularShelf({ items, onView, note }) {
-  return <section className="psk-pshelf" aria-labelledby="psk-pshelf-title">
-    <h2 id="psk-pshelf-title" className="psk-h2">Popular with restaurants like yours</h2>
+// A titled list of tool rows. Every row is one tap target with a chevron, like tool rows elsewhere.
+export function ToolShelf({ id, title, items, onView, note, more, className }) {
+  return <section className={cx('psk-pshelf', className)} aria-labelledby={id}>
+    <div className="psk-pshelf-head">
+      <h2 id={id} className="psk-h2">{title}</h2>
+      {more && <button type="button" className="psk-link" onClick={more[1]}>{more[0]}</button>}
+    </div>
     <ul className="psk-pshelf-list">
       {items.map(({ key, name, logo, challenge, line }) => <li key={key}>
-        <button type="button" className="psk-arow" onClick={() => onView?.(key)} aria-label={`${name}, for ${challenge}. View`}>
+        <button type="button" className="psk-arow" onClick={() => onView?.(key)} aria-label={`${name}, ${challenge}. ${line}`}>
           <span className="psk-arow-icon"><Logo logo={logo} /></span>
           <span className="psk-arow-copy">
             <span className="psk-caption">{challenge}</span>
             <span className="psk-card-title psk-arow-name">{name}</span>
             <span className="psk-body psk-muted psk-arow-line">{line}</span>
           </span>
-          <span className="psk-arow-pill" aria-hidden="true">View</span>
+          <ChevronRight className="psk-arow-chevron" size={18} aria-hidden="true" />
         </button>
       </li>)}
     </ul>
     {note && <p className="psk-caption">{note}</p>}
   </section>
 }
+
+export const PopularShelf = props => <ToolShelf id="psk-pshelf-title" title="Popular with restaurants like yours" {...props} />
 
 // F2b. Building your plan, Focus cards style. No card around it: the page itself, with a dot field
 // rising from the bottom edge. The Pine logo spins in the middle; each picked challenge shows its image.
