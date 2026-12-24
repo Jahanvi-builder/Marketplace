@@ -357,6 +357,44 @@ function MethodsTable({ rows }: { rows: { method: string; count: number; amount:
   )
 }
 
+function GridTable({ head, rows }: { head: string[]; rows: string[][] }) {
+  const cols = { gridTemplateColumns: `minmax(0,1fr) repeat(${head.length - 1}, auto)` }
+  return (
+    <div className={cn(CARD, "w-[304px] max-w-full")}>
+      <div className="grid h-10 items-center gap-4 bg-muted px-2 text-sm leading-5 text-foreground" style={cols}>
+        {head.map((h, i) => <span key={i} className={i ? "text-right" : "truncate"}>{h}</span>)}
+      </div>
+      {rows.map((row) => (
+        <div key={row[0]} className="grid h-10 items-center gap-4 border-b border-muted px-2 text-sm leading-5 text-foreground tabular-nums last:border-b-0" style={cols}>
+          {row.map((c, i) => <span key={i} className={i ? "text-right" : "truncate"}>{c}</span>)}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+// PineOne's agent output table (components/outputs/blocks/table-block.tsx): small caps
+// headers, left aligned cells, the first column in medium weight.
+const SECTION_LABEL = "text-[11px] font-medium tracking-[0.08em] text-muted-foreground uppercase"
+function OutputTable({ head, rows }: { head: string[]; rows: string[][] }) {
+  return (
+    <div className="w-full overflow-x-auto rounded-xl border border-border bg-card">
+      <table className="w-full text-left text-sm">
+        <thead>
+          <tr>{head.map((h, i) => <th key={i} className={cn(SECTION_LABEL, "border-b border-border px-4 py-2.5")}>{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row[0]} className="border-b border-border last:border-0">
+              {row.map((c, i) => <td key={i} className={cn("px-4 py-3 text-foreground", i === 0 && "font-medium whitespace-nowrap")}>{c}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 // ---- One card, by kind ----------------------------------------------------
 
 export function GuideCardView({
@@ -431,6 +469,8 @@ export function GuideCardView({
       return <NoticeCard tone="success" text={card.text} />
     case "methods":
       return <MethodsTable rows={card.rows} />
+    case "table":
+      return card.output ? <OutputTable head={card.head} rows={card.rows} /> : <GridTable head={card.head} rows={card.rows} />
     case "txn":
       return (
         <div className="flex w-fit flex-col gap-3 rounded-lg bg-muted px-3 py-3 text-sm leading-5 text-foreground">

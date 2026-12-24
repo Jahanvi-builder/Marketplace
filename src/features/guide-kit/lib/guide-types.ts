@@ -12,6 +12,8 @@ export type GuideCard =
   | { kind: "success"; text: string }
   | { kind: "devices"; devices: string[]; selected: string[] }
   | { kind: "methods"; rows: { method: string; count: number; amount: string }[] }
+  /** Same look as the methods table, with any headers: first column left, the rest right. */
+  | { kind: "table"; head: string[]; rows: string[][]; /** PineOne agent output table, for comparisons. */ output?: boolean }
   | { kind: "txn"; lines: string[] }
   | { kind: "donut" }
   | { kind: "trend" }

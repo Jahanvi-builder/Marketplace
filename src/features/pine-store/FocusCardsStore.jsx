@@ -2,7 +2,7 @@
 // challenge at a time from the plan home. Built from the Focus components (see ?sheet=focus).
 import { useEffect, useRef, useState } from 'react'
 import { Logo } from '../merchant-marketplace/BusinessGrowthPlan'
-import { outcomes, productsFor, compareFacts, logoUrl } from '../merchant-marketplace/BusinessGrowthPlan'
+import { outcomes, productsFor, compareFacts, logoUrl, activeUsers } from '../merchant-marketplace/BusinessGrowthPlan'
 import StoreHeader from '../merchant-marketplace/StoreHeader'
 import { partnerProducts } from '../merchant-marketplace/partnerProducts'
 import { PickButton, SolutionRow, SidePanel, CompareGrid } from './PineStoreKit'
@@ -218,7 +218,7 @@ export default function FocusCardsStore({ onOpenProduct, onStartProduct, onGuide
       screen: step,
       plan,
       startHere: next ? { id: next, name: nameOf(next) } : null,
-      challenge: step === 'challenge' || step === 'compare' ? { id: active, name: nameOf(active), tools: productsFor(active).map(p => ({ key: p[0], name: p[1], pitch: shelfLines[p[0]] || p[2], about: partnerProducts[p[0]]?.what, logo: logoUrl(p[3]), how: action(p[0]).label, status: statuses[p[0]] || '', offer: p[4], facts: compareFacts[p[0]] })) } : null,
+      challenge: step === 'challenge' || step === 'compare' ? { id: active, name: nameOf(active), tools: productsFor(active).map(p => ({ key: p[0], name: p[1], pitch: shelfLines[p[0]] || p[2], about: partnerProducts[p[0]]?.what, logo: logoUrl(p[3]), how: action(p[0]).label, status: statuses[p[0]] || '', offer: p[4], users: activeUsers(p[0]), facts: compareFacts[p[0]] })) } : null,
     }
   }
   // The phone opens Guide from the bottom bar, so it asks the page for the same context.

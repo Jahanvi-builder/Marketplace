@@ -7,7 +7,7 @@ import type { StoreGuideScript } from "./guide-panel"
 // place to decide; Guide never runs the whole journey in chat.
 
 type Facts = { start?: string; time?: string; pos?: string; price?: string; support?: string }
-type Tool = { key: string; name: string; pitch: string; about?: string; logo: string; how: string; status: string; offer?: string; facts?: Facts }
+type Tool = { key: string; name: string; pitch: string; about?: string; logo: string; how: string; status: string; offer?: string; users?: string; facts?: Facts }
 export type StoreGuideContext = {
   screen: string
   plan: { id: string; name: string; progress: string }[]
@@ -44,6 +44,21 @@ const factRows = (tool: Tool): KvRow[] => {
   return rows.filter((r): r is [string, string] => !!r[1]).map(([label, value]) => ({ label, value }))
 }
 
+// Table cells are narrow, so facts shrink: "From ₹1,500 a month" → "₹1,500/mo", "3 to 5 days" → "3–5 days".
+const shortPrice = (price = "") => price
+  .replace(/^From /, "").replace(/ a month$/, "/mo").replace(/ a year$/, "/yr")
+  .replace("You set a daily budget", "Your budget").replace("Free plan available", "Free plan").replace("Pay per delivery", "Per delivery") || "–"
+const shortTime = (time = "") => time
+  .replace(/^(About|Under) /, "").replace(/(\d+) to (\d+)/, "$1–$2").replace(" minutes", " min").replace(" weeks", " wks") || "–"
+const shortStart = (tool: Tool) => (/^callback/i.test(tool.facts?.start || "") ? "Callback" : /^self setup/i.test(tool.facts?.start || "") ? "Setup" : /^activate/i.test(tool.facts?.start || "") ? "Activate" : shortHow(tool.how))
+const shortSupport = (tool: Tool) => (factRows(tool).find((r) => r.label === "Support")?.value || "–").replace(" and ", " & ")
+// In a table, a two-word name keeps its first word when no other tool shares it ("LimeTray Merge" → "LimeTray").
+const tableNames = (names: string[]) => {
+  const short = shortNames(names)
+  const first = short.map((n) => n.split(" ")[0])
+  return short.map((n, i) => (first.filter((f) => f === first[i]).length === 1 ? first[i] : n))
+}
+
 export function storeScript(ctx: StoreGuideContext, requests: Request[]): StoreGuideScript {
   const challenge = ctx?.challenge
   const tools = challenge?.tools ?? []
@@ -61,8 +76,8 @@ export function storeScript(ctx: StoreGuideContext, requests: Request[]): StoreG
       }
 
   const toolsFor = (): GuideReply => ({
-    text: `**${tools.length}** tools can help you ${lower(challenge!.name)}. The main difference is how you get started:`,
-    card: { kind: "kv", rows: shortNames(tools.map((tool) => tool.name)).map((label, i): KvRow => ({ label, value: tools[i].status || shortHow(tools[i].how) })) },
+    text: `**${tools.length}** tools can help you ${lower(challenge!.name)}. Here’s what each costs and how soon you can be live:`,
+    card: { kind: "table", head: ["Tool", "Pricing", "Live in"], rows: tableNames(tools.map((tool) => tool.name)).map((name, i) => [name, shortPrice(tools[i].facts?.price), tools[i].status || shortTime(tools[i].facts?.time)]) },
     actions: tools.length > 1 ? [{ label: "Compare them", tone: "primary", to: "compare" }] : [{ label: `View ${tools[0].name}`, to: "tool", id: tools[0].key }],
     chips: [{ label: "Which one should I pick?" }, { label: "What happens after a callback request?" }],
   })
@@ -106,11 +121,49 @@ export function storeScript(ctx: StoreGuideContext, requests: Request[]): StoreG
         text: "Here’s where your plan stands.",
         card: { kind: "kv", rows: ctx.plan.map((c) => ({ label: c.name, value: c.progress ? c.progress.charAt(0).toUpperCase() + c.progress.slice(1) : "Not started" })) },
       }
+      // "Compare UrbanPiper with LimeTray Merge": the two tools side by side.
+      const short = shortNames(tools.map((x) => x.name))
+      const full = tools.filter((_, i) => t.toLowerCase().includes(short[i].toLowerCase()))
+      const named = full.length >= 2 ? full : tools.filter((x) => t.toLowerCase().includes(x.name.toLowerCase().split(/[ -]/)[0]))
+      if (/compare/.test(t) && named.length >= 2) {
+        const pair = named.slice(0, 2)
+        const [a, b] = tableNames(pair.map((x) => x.name))
+        const facts: [string, (x: Tool) => string][] = [
+          ["Pricing", (x) => shortPrice(x.facts?.price)],
+          ["Offer", (x) => (x.offer && /free|trial/i.test(x.offer) && x.offer !== "Free" ? x.offer.replace(/^First month/, "1st month") : "–")],
+          ["How you start", shortStart],
+          ["Live in", (x) => shortTime(x.facts?.time)],
+          ["Works with POS", (x) => factRows(x).find((r) => r.label === "Works with your POS")?.value || "–"],
+          ["Active users", (x) => x.users || "–"],
+          ["Support", shortSupport],
+        ]
+        const rows = facts.map(([label, get]) => [label, get(pair[0]), get(pair[1])])
+        const differ = rows.filter((r) => r[1] !== r[2])
+        // What both share goes in the message, so the table only holds what differs.
+        const same = rows.filter((r) => r[1] === r[2] && r[1] !== "–")
+        const shared = same.map(([label, value]) => {
+          const start = pair[0].facts?.start || ""
+          if (label === "How you start") return /^callback/i.test(start) ? "the partner calls you" : /^self setup/i.test(start) ? "you set it up yourself in PineOne" : `you ${lower(value)}`
+          if (label === "Live in") return `you can be live in ${lower(pair[0].facts?.time || value)}`
+          if (label === "Works with POS" && value === "Yes") return "it connects to your Pine Labs POS"
+          return ""
+        }).filter(Boolean)
+        const list = shared.length > 1 ? `${shared.slice(0, -1).join(", ")} and ${shared[shared.length - 1]}` : shared[0]
+        const intro = list ? `With both, ${list}.\n\n` : ""
+        return {
+          text: differ.length ? `${intro}Here’s where ${a} and ${b} differ:` : `${intro}${a} and ${b} match on everything I know about them.`,
+          card: differ.length ? { kind: "table", output: true, head: ["", a, b], rows: differ } : undefined,
+          actions: [{ label: "Compare them", tone: "primary", to: "compare" }],
+          chips: [{ label: "Which one should I pick?" }],
+        }
+      }
       const match = tool(t)
+      const other = match && tools.find((x) => x.key !== match.key)
       if (match) return {
         text: `${match.about || match.pitch}\n\nHere’s ${shortNames([match.name])[0]} at a glance:`,
         card: { kind: "kv", rows: factRows(match), footer: { logo: match.logo, label: match.name }, footerTop: true },
         actions: [{ label: `View ${match.name}`, tone: "primary", to: "tool", id: match.key }],
+        chips: other ? [{ label: `Compare ${short[tools.indexOf(match)]} with ${short[tools.indexOf(other)]}` }] : undefined,
       }
       return {
         text: "I can help with your growth plan: where to start, what the tools do, or where your requests are.",
