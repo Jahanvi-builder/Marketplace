@@ -365,8 +365,8 @@ function GridTable({ head, rows }: { head: string[]; rows: string[][] }) {
         {head.map((h, i) => <span key={i} className={i ? "text-right" : "truncate"}>{h}</span>)}
       </div>
       {rows.map((row) => (
-        <div key={row[0]} className="grid h-10 items-center gap-4 border-b border-muted px-2 text-sm leading-5 text-foreground tabular-nums last:border-b-0" style={cols}>
-          {row.map((c, i) => <span key={i} className={i ? "text-right" : "truncate"}>{c}</span>)}
+        <div key={row[0]} className="grid min-h-10 items-center gap-4 border-b border-muted px-2 py-2.5 text-sm leading-5 text-foreground tabular-nums last:border-b-0" style={cols}>
+          {row.map((c, i) => <span key={i} className={i ? "text-right whitespace-nowrap" : "min-w-0"}>{c}</span>)}
         </div>
       ))}
     </div>
@@ -381,12 +381,12 @@ function OutputTable({ head, rows }: { head: string[]; rows: string[][] }) {
     <div className="w-full overflow-x-auto rounded-xl border border-border bg-card">
       <table className="w-full text-left text-sm">
         <thead>
-          <tr className="bg-muted">{head.map((h, i) => <th key={i} className={cn(SECTION_LABEL, "border-b border-border px-4 py-2.5")}>{h}</th>)}</tr>
+          <tr className="bg-muted">{head.map((h, i) => <th key={i} className={cn(SECTION_LABEL, "border-b border-border px-3 py-2.5 sm:px-4")}>{h}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((row) => (
             <tr key={row[0]} className="border-b border-border last:border-0">
-              {row.map((c, i) => <td key={i} className={cn("px-4 py-3 text-foreground", i === 0 && "font-medium whitespace-nowrap")}>{c}</td>)}
+              {row.map((c, i) => <td key={i} className={cn("px-3 py-3 text-foreground sm:px-4", i === 0 && "font-medium")}>{c}</td>)}
             </tr>
           ))}
         </tbody>
