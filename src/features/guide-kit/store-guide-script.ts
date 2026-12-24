@@ -10,7 +10,7 @@ type Facts = { start?: string; time?: string; pos?: string; price?: string; supp
 type Tool = { key: string; name: string; pitch: string; about?: string; logo: string; how: string; status: string; offer?: string; users?: string; facts?: Facts }
 export type StoreGuideContext = {
   screen: string
-  plan: { id: string; name: string; progress: string }[]
+  plan: { id: string; name: string; short?: string; progress: string }[]
   startHere: { id: string; name: string } | null
   challenge: { id: string; name: string; tools: Tool[] } | null
 } | null
@@ -38,7 +38,7 @@ const factRows = (tool: Tool): KvRow[] => {
     ["Offer", tool.offer && /free|trial/i.test(tool.offer) && tool.offer !== "Free" ? tool.offer : ""],
     ["How you start", tool.status ? "" : start],
     ["Live in", f.time],
-    ["Works with your POS", pos],
+    ["Works with POS", pos],
     ["Support", support],
   ]
   return rows.filter((r): r is [string, string] => !!r[1]).map(([label, value]) => ({ label, value }))
@@ -77,7 +77,7 @@ export function storeScript(ctx: StoreGuideContext, requests: Request[]): StoreG
 
   const toolsFor = (): GuideReply => ({
     text: `**${tools.length}** tools can help you ${lower(challenge!.name)}. Here’s what each costs and how soon you can be live:`,
-    card: { kind: "table", head: ["Tool", "Pricing", "Live in"], rows: tableNames(tools.map((tool) => tool.name)).map((name, i) => [name, shortPrice(tools[i].facts?.price), tools[i].status || shortTime(tools[i].facts?.time)]) },
+    card: { kind: "table", head: ["Tool", "Pricing", "Live in"], rows: tableNames(tools.map((tool) => tool.name)).map((name, i) => [name, shortPrice(tools[i].facts?.price), shortTime(tools[i].facts?.time)]) },
     actions: tools.length > 1 ? [{ label: "Compare them", tone: "primary", to: "compare" }] : [{ label: "View tool", to: "tool", id: tools[0].key }],
     chips: [{ label: "Which one should I pick?" }, { label: "What happens after a callback request?" }],
   })
@@ -119,21 +119,22 @@ export function storeScript(ctx: StoreGuideContext, requests: Request[]): StoreG
       }
       if (/each challenge|stand/.test(t) && ctx?.plan.length) return {
         text: "Here’s where your plan stands.",
-        card: { kind: "kv", rows: ctx.plan.map((c) => ({ label: c.name, value: c.progress ? c.progress.charAt(0).toUpperCase() + c.progress.slice(1) : "Not started" })) },
+        card: { kind: "kv", rows: ctx.plan.map((c) => ({ label: c.short || c.name, value: c.progress ? c.progress.charAt(0).toUpperCase() + c.progress.slice(1) : "Not started" })) },
       }
       // "Compare UrbanPiper with LimeTray Merge": the two tools side by side.
       const short = shortNames(tools.map((x) => x.name))
       const full = tools.filter((_, i) => t.toLowerCase().includes(short[i].toLowerCase()))
       const named = full.length >= 2 ? full : tools.filter((x) => t.toLowerCase().includes(x.name.toLowerCase().split(/[ -]/)[0]))
       if (/compare/.test(t) && named.length >= 2) {
-        const pair = named.slice(0, 2)
+        const at = (x: Tool) => { const i = t.toLowerCase().indexOf(short[tools.indexOf(x)].toLowerCase()); return i < 0 ? t.toLowerCase().indexOf(x.name.toLowerCase().split(/[ -]/)[0]) : i }
+        const pair = [...named].sort((x, y) => at(x) - at(y)).slice(0, 2)
         const [a, b] = tableNames(pair.map((x) => x.name))
         const facts: [string, (x: Tool) => string][] = [
           ["Pricing", (x) => shortPrice(x.facts?.price)],
           ["Offer", (x) => (x.offer && /free|trial/i.test(x.offer) && x.offer !== "Free" ? x.offer.replace(/^First month/, "1st month") : "–")],
           ["How you start", shortStart],
           ["Live in", (x) => shortTime(x.facts?.time)],
-          ["Works with POS", (x) => factRows(x).find((r) => r.label === "Works with your POS")?.value || "–"],
+          ["Works with POS", (x) => factRows(x).find((r) => r.label === "Works with POS")?.value || "–"],
           ["Active users", (x) => x.users || "–"],
           ["Support", shortSupport],
         ]

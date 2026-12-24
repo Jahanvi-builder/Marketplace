@@ -212,7 +212,7 @@ export default function FocusCardsStore({ onOpenProduct, onStartProduct, onGuide
 
   // What Guide needs to know about the screen it was asked from (its first question and answer fit this screen).
   const guideContext = () => {
-    const plan = picked.map(id => ({ id, name: nameOf(id), progress: progressFor(id, statuses) || '' }))
+    const plan = picked.map(id => ({ id, name: nameOf(id), short: focusEyebrow[id], progress: progressFor(id, statuses) || '' }))
     const next = picked.find(id => rankFor(id, statuses) === 0)
     return {
       screen: step,
