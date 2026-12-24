@@ -230,3 +230,29 @@
 }
 /* The prototype's layout switcher stays out of Guide's way. */
 html[data-guide-open="true"] .store-layout-fab { display: none; }
+
+/* While Guide is open on web, the Store page gets ~440–600px. The Store switches to the layouts it already
+   uses at those widths (phone up to 1439px, tablet from 1440px) so cards never squeeze.
+   Only the content reflows: the web menu and header stay as they are. */
+@media (min-width:1024px){
+  html[data-guide-open="true"] .lim-store .psk-icards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html[data-guide-open="true"] .lim-store .psk-fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html[data-guide-open="true"] .lim-store .psk-fgrid--2,
+  html[data-guide-open="true"] .lim-store .psk-plan-more,
+  html[data-guide-open="true"] .lim-store .psk-pshelf-list,
+  html[data-guide-open="true"] .lim-store .psk-pshelf--page .psk-pshelf-list,
+  html[data-guide-open="true"] .lim-store .psk-slist-rows{grid-template-columns:minmax(0,1fr)}
+  html[data-guide-open="true"] .lim-store .psk-fcard-cell{height:260px}
+  html[data-guide-open="true"] .lim-store .psk-fcard-cell.is-lead{height:320px}
+}
+@media (min-width:1024px) and (max-width:1439px){
+  html[data-guide-open="true"] .lim-store .psk-fgrid{grid-template-columns:minmax(0,1fr)}
+  html[data-guide-open="true"] .lim-store .psk-fcard-cell{height:240px}
+  html[data-guide-open="true"] .lim-store .psk-fcard-cell.is-lead{height:300px}
+}
+/* Picker: the Build button moves under the heading so the heading keeps its width */
+@media (min-width:1024px) and (max-width:1439px){
+  html[data-guide-open="true"] .lim-store .psk-fscreen-introrow{flex-direction:column;align-items:stretch}
+  html[data-guide-open="true"] .lim-store .psk-fscreen--landing .psk-focus-pick--top .psk-pickbar{flex-direction:column-reverse;align-items:flex-start}
+  html[data-guide-open="true"] .lim-store .psk-focus-pick--top .psk-pickbar-note{text-align:left}
+}
